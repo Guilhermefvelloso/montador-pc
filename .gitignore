@@ -1,0 +1,17 @@
+# Java
+target/
+
+# Tela
+frontend/node_modules/
+frontend/dist/
+# gerado pelo "npm run build"
+src/main/resources/static/
+
+# Editores e sistema
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Segredos
+.env

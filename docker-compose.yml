@@ -1,0 +1,20 @@
+# Banco PostgreSQL local. Porta 5433 para nao brigar com outro PostgreSQL na 5432.
+services:
+  banco:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: montador
+      POSTGRES_USER: montador
+      POSTGRES_PASSWORD: montador
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck: # o iniciar.bat espera o banco responder antes de ligar o projeto
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U montador -d montador"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  dados:
