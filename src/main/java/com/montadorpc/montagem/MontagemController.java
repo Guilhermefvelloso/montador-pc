@@ -35,4 +35,10 @@ public class MontagemController {
                                       @Valid @ParameterObject Selecao selecao) {
         return service.opcoes(tipo, selecao);
     }
+
+    @Operation(summary = "Montagens prontas da página inicial, da mais simples para a mais completa")
+    @GetMapping("/prontas")
+    public List<MontagemProntaResponse> prontas() {
+        return service.prontas();
+    }
 }

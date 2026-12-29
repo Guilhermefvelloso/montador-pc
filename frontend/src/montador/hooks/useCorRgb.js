@@ -18,12 +18,11 @@ function salva() {
   }
 }
 
-// A cor do RGB do PC também é a cor de destaque do site.
+// A cor das luzes do PC em 3D, guardada para a próxima visita.
 export function useCorRgb() {
   const [cor, setCor] = useState(salva)
 
   useEffect(() => {
-    document.documentElement.style.setProperty('--rgb', cor)
     try {
       localStorage.setItem('cor-rgb', cor)
     } catch {

@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/montador.png" alt="O PC montado em 3D, ligado, e a lista das peças escolhidas" width="900"/>
+  <img src="docs/montador.webp" alt="O montador com um PC completo e aceso no meio e as peças escolhidas em volta, com foto e preço" width="900"/>
 </p>
 
 ## O projeto
@@ -23,15 +23,34 @@ Comprar peça que não encaixa é um erro caro. O montador confere cada escolha,
 
 **Principais funcionalidades:**
 
-- **PC montado em foto real:** a foto começa apagada, e cada parte acende quando a peça é escolhida. Ao lado, ficam as fotos das peças, com uma cor que mostra se combinam.
-- **PC em 3D (opcional):** em "Ver a montagem em 3D", dá para girar o gabinete e ver cada peça entrar no lugar. Quando tudo combina, o PC liga: as ventoinhas giram e o RGB acende na cor que a pessoa escolher.
-- **Vitrine com fotos reais:** cada peça tem foto grande, detalhes e o crédito de quem fotografou.
-- **Compatibilidade em tempo real:** cada peça tem um LED que mostra se está tudo certo, se pede atenção ou se não combina.
-- **Motivo explicado:** em vez de só bloquear, o sistema diz o porquê, como "O processador usa soquete AM5 e a placa-mãe é AM4".
-- **Lista inteligente:** as peças que não servem aparecem marcadas antes da escolha e podem ser escondidas.
+- **PC montado em foto real:** a foto começa apagada, e cada parte acende quando a peça é escolhida. Cada peça fica ao lado do lugar dela, e clicar em uma parte do PC leva à peça.
+- **Três montagens prontas:** entrada, intermediária e avançada, completas e já conferidas. Abrem no montador para trocar o que quiser.
+- **Vitrine com fotos reais:** foto grande, o que importa em cada peça, filtro por marca, ordem por preço e o aviso de compatibilidade antes da escolha.
+- **Motivo explicado:** em vez de só bloquear, o sistema diz o porquê, como "O processador usa soquete AM5 e a placa-mãe é AM4", e leva para as peças que resolvem.
 - **Cálculo da fonte:** estima o consumo e recomenda a potência com folga.
 - **Link da montagem:** a seleção fica no endereço da página, então dá para recarregar ou mandar para alguém.
 - **Minhas montagens:** com uma conta, dá para salvar, abrir, renomear e apagar montagens. O total usa sempre o preço atual e, se uma peça sair do catálogo, o site avisa qual falta. Montar e ver peças continua aberto, sem login.
+- **PC em 3D (opcional):** em "Ver em 3D", dá para girar o gabinete e ver cada peça entrar no lugar. Quando tudo encaixa, o PC liga: as ventoinhas giram e o RGB acende na cor que a pessoa escolher.
+- **Funciona sem internet:** fotos, letras e peças ficam no projeto.
+
+## Telas
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/inicio.webp" alt="Página inicial, com a foto de um PC iluminado e o botão Montar meu PC"/><br/><b>Página inicial</b><br/>Leva ao montador ou a uma das três montagens prontas.</td>
+    <td width="50%"><img src="docs/vitrine.webp" alt="Vitrine de placas de vídeo, com duas peças grandes, preço e o aviso de que encaixam"/><br/><b>Vitrine</b><br/>Cada peça diz se encaixa no que já foi escolhido.</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/problema.webp" alt="Montador com peças que não funcionam juntas e o motivo de cada problema"/><br/><b>Quando não encaixa</b><br/>O motivo aparece junto do PC, com o link para trocar a peça.</td>
+    <td width="50%"><img src="docs/minhas-montagens.webp" alt="Lista de montagens salvas, com as peças, o total e a situação de cada uma"/><br/><b>Minhas montagens</b><br/>As peças, o total de hoje e se tudo encaixa.</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/celular.webp" alt="Página inicial, montador, vitrine e página da peça no celular" width="900"/>
+</p>
+
+O porquê de cada cor, letra e tela está em [`docs/visual.md`](docs/visual.md).
 
 ## Regras de compatibilidade
 
@@ -54,7 +73,7 @@ Cada regra é uma classe que implementa `RegraDeCompatibilidade`. O Spring entre
 
 ## Como rodar
 
-Precisa do **JDK 21**, do **Node.js 22** (ou mais novos) e do **Docker**, que roda o banco PostgreSQL.
+Precisa do **JDK 21**, do **Node.js 22.22** (ou mais novos) e do **Docker**, que roda o banco PostgreSQL.
 
 **No Windows:** com o Docker Desktop aberto, dê dois cliques em `iniciar.bat`. Ele liga o banco, prepara a tela e abre <http://localhost:8080>.
 
@@ -82,6 +101,7 @@ A documentação interativa fica em <http://localhost:8080/swagger-ui.html>.
 | GET | `/api/pecas/{codigo}` | Mostra uma peça |
 | GET | `/api/montagem?processador=...&placaMae=...` | Confere a montagem |
 | GET | `/api/montagem/opcoes/{tipo}?...` | Diz quais peças de um tipo servem na montagem |
+| GET | `/api/montagem/prontas` | Mostra as três montagens prontas, com o preço atual |
 | POST | `/api/conta` | Cria a conta e já entra nela |
 | POST | `/api/conta/exclusao` | Apaga a conta e as montagens dela, confirmando a senha |
 | GET, POST, DELETE | `/api/sessao` | Diz quem está logado, entra e sai |
@@ -109,23 +129,32 @@ Os erros saem em português, no formato `application/problem+json`.
 montador-pc/
 ├── src/main/java/com/montadorpc/
 │   ├── peca/          catálogo: um tipo de peça por classe
-│   ├── montagem/      verificação, com uma classe por regra em regras/
+│   ├── montagem/      verificação, com uma classe por regra em regras/, e montagens prontas
 │   ├── conta/         cadastro, login e sessão
 │   ├── salvas/        montagens guardadas na conta
-│   └── web/           segurança e formato dos erros
+│   └── web/           segurança, endereços das telas e formato dos erros
 ├── src/main/resources/db/migration/   tabelas e catálogo inicial (Flyway)
 ├── frontend/          telas em React, compiladas para dentro do Java
-│   ├── src/conta/           login, cadastro e "Minhas montagens"
-│   ├── src/montador/cena/   o PC em 3D (Three.js)
-│   └── src/fotos/           endereço e crédito das fotos
+│   ├── src/paginas/         página inicial, login, "Minhas montagens" e créditos
+│   ├── src/montador/        o montador, a vitrine e a página da peça
+│   │   └── cena/            o PC em 3D (Three.js)
+│   ├── src/conta/           quem está logado e os formulários da conta
+│   ├── src/componentes/     o que várias telas usam: topo, foto, crédito, janela
+│   ├── src/estilos/         cores, letras e o desenho de cada tela
+│   └── src/fotos/           fotos das peças e o crédito de cada uma
+├── docs/              decisões do visual e prints
 └── iniciar.bat
 ```
+
+Tela nova precisa entrar em dois lugares: `App.jsx`, no React, e `Paginas.java`, para o endereço também abrir direto pelo Java.
 
 Testes: `./mvnw test`
 
 ## Fotos
 
-As fotos vêm do [Wikimedia Commons](https://commons.wikimedia.org), com licenças livres. O autor e a licença de cada uma aparecem no detalhe da peça e em "Créditos das fotos", no fim da lista, e estão em [`creditos.json`](frontend/src/fotos/creditos.json). As poucas peças sem foto mostram uma imagem feita do modelo 3D, marcada como ilustrativa.
+As fotos vêm do [Wikimedia Commons](https://commons.wikimedia.org), com licenças livres, e ficam guardadas no projeto. Nas das peças, o fundo foi removido, e cada uma continua com a licença da original. O autor e a licença aparecem na página da peça e em "Créditos das fotos", no rodapé, e estão em [`creditos.json`](frontend/src/fotos/creditos.json). Valem também para as fotos que aparecem nos prints acima.
+
+As poucas peças sem foto livre mostram uma imagem feita do modelo 3D, marcada como ilustrativa. Para usar uma foto sua, veja o [guia da pasta de fotos](frontend/src/fotos/LEIA-ME.md).
 
 ## Próximos passos
 

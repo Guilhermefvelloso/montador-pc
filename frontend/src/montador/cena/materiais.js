@@ -115,7 +115,7 @@ export const pcb = (atx) => {
       c.fillRect(r() * w, r() * h, 3, 3)
     }
     c.fillStyle = 'rgba(225,230,236,.6)'
-    c.font = '600 13px Barlow, sans-serif'
+    c.font = '600 13px "Archivo Variable", sans-serif'
     for (let i = 0; i < 90; i++) {
       c.fillText(`${'RCLUQ'[Math.floor(r() * 5)]}${Math.floor(r() * 900)}`, r() * w, r() * h)
     }
@@ -134,7 +134,7 @@ export function adesivo(linhas, { largura = 512, altura = 128, cor = '#dfe3e8', 
     c.textAlign = alinhar
     c.textBaseline = 'middle'
     linhas.forEach(({ texto, tamanho, y, peso = 700 }) => {
-      c.font = `${peso} ${tamanho}px "Barlow Semi Condensed", sans-serif`
+      c.font = `${peso} ${tamanho}px "Archivo Variable", sans-serif`
       c.fillText(texto, alinhar === 'center' ? largura / 2 : 24, y * altura, largura - 40)
     })
   })

@@ -29,17 +29,17 @@ export default function Salvar({ salva, selecao, onSalva, onFechar }) {
   }
 
   return (
-    <Janela titulo="Salvar montagem" tituloId="salvar-titulo" classe="estreita" comFormulario onFechar={onFechar}>
+    <Janela titulo="Salvar montagem" tituloId="salvar-titulo" comFormulario onFechar={onFechar}>
       <form className="formulario" noValidate onSubmit={e => { e.preventDefault(); salvar(Boolean(salva)) }}>
         <Campo rotulo="Nome da montagem" value={nome} onChange={e => setNome(e.target.value)} maxLength={80}
           placeholder="PC da sala" erro={erro} autoFocus />
         <button type="submit" className="botao" disabled={enviando}>{salva ? 'Salvar por cima' : 'Salvar'}</button>
         {salva && (
-          <button type="button" className="botao contorno-botao" disabled={enviando} onClick={() => salvar(false)}>
+          <button type="button" className="botao segundo" disabled={enviando} onClick={() => salvar(false)}>
             Salvar como nova
           </button>
         )}
-        <button type="button" className="botao-texto" onClick={onFechar}>Cancelar</button>
+        <button type="button" className="link" onClick={onFechar}>Cancelar</button>
       </form>
     </Janela>
   )

@@ -29,7 +29,7 @@ export default function FormularioDaConta({ criando, onTrocar, onPronto }) {
 
   return (
     <form ref={form} className="formulario" onSubmit={enviar} noValidate>
-      {erro && Object.keys(campos).length === 0 && <p className="erro-geral" role="alert">{erro.message}</p>}
+      {erro && Object.keys(campos).length === 0 && <p className="faixa erro" role="alert">{erro.message}</p>}
       {criando && <Campo rotulo="Nome" name="nome" autoComplete="name" maxLength={80} erro={campos.nome} autoFocus />}
       <Campo rotulo="E-mail" name="email" type="email" autoComplete="email" inputMode="email" erro={campos.email} autoFocus={!criando} />
       <Campo rotulo="Senha" name="senha" type="password" autoComplete={criando ? 'new-password' : 'current-password'}
@@ -39,7 +39,7 @@ export default function FormularioDaConta({ criando, onTrocar, onPronto }) {
       </button>
       <p className="formulario-troca">
         {criando ? 'Já tem conta?' : 'Ainda não tem conta?'}{' '}
-        <button type="button" className="botao-texto" onClick={() => { setErro(null); onTrocar() }}>
+        <button type="button" className="link" onClick={() => { setErro(null); onTrocar() }}>
           {criando ? 'Entrar' : 'Criar conta'}
         </button>
       </p>

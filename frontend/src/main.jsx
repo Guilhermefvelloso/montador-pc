@@ -1,17 +1,20 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource/barlow/400.css'
-import '@fontsource/barlow/600.css'
-import '@fontsource/barlow-semi-condensed/500.css'
-import '@fontsource/barlow-semi-condensed/700.css'
-import './index.css'
+import { RouterProvider } from 'react-router/dom'
+import '@fontsource-variable/archivo/standard.css'
+import './estilos/base.css'
+import './estilos/componentes.css'
+import './estilos/inicio.css'
+import './estilos/montador.css'
+import './estilos/vitrine.css'
+import './estilos/paginas.css'
+import { roteador } from './App'
 import ProvedorDaConta from './conta/ProvedorDaConta'
-import Montador from './montador/Montador'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ProvedorDaConta>
-      <Montador />
+      <RouterProvider router={roteador} />
     </ProvedorDaConta>
   </StrictMode>,
 )

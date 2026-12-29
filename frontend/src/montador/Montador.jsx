@@ -1,62 +1,58 @@
 import { useState } from 'react'
+import { Link, Outlet, useMatch, useNavigate } from 'react-router'
+import { avisar } from '../componentes/recado'
+import Topo from '../componentes/Topo'
 import { LoginCancelado, useConta } from '../conta/conta'
-import JanelaDaConta from '../conta/JanelaDaConta'
-import MinhasMontagens, { avisoDeFora } from '../conta/MinhasMontagens'
-import Barra from './componentes/Barra'
-import Gabinete from './componentes/Gabinete'
-import Lista from './componentes/Lista'
+import { avisoDeFora } from '../conta/avisoDeFora'
+import PcMontado from './componentes/PcMontado'
+import Resumo from './componentes/Resumo'
 import Salvar from './componentes/Salvar'
 import { useBusca } from './hooks/useBusca'
-import { CORES, useCorRgb } from './hooks/useCorRgb'
 import { useMontagemSalva } from './hooks/useMontagemSalva'
 import { useSelecao } from './hooks/useSelecao'
-import { proximoPasso, tipoPorId, TIPOS } from './tipos'
+import { proximoPasso, tipoPorId } from './tipos'
 
+// Casca das telas do montador: guarda a montagem e mostra o resumo, que nunca sai da tela.
 export default function Montador() {
-  const { selecao, query, salvaId, escolher, mudarKits, limpar, abrir, marcarSalva } = useSelecao()
-  const [aberto, setAberto] = useState(() => TIPOS.find(t => !selecao[t.campo])?.id ?? null)
-  const [pulados, setPulados] = useState([])
-  const [cor, setCor] = useCorRgb()
+  const { selecao, query, endereco, salvaId, escolher, mudarKits, abrir, marcarSalva } = useSelecao()
   const montagem = useBusca(`/montagem?${query}`)
-
-  const { conta, sair, comLogin } = useConta()
-  const [janela, setJanela] = useState(null) // "entrar", "criar", "montagens" ou "salvar"
-  const [recado, setRecado] = useState(null)
+  const [pulados, setPulados] = useState([])
+  const [salvando, setSalvando] = useState(false)
   const [salva, setSalva] = useMontagemSalva(salvaId)
+  const { comLogin } = useConta()
+  const navigate = useNavigate()
+  const noInicio = Boolean(useMatch('/montador'))
+
   // Peça que saiu do catálogo depois que a montagem foi salva; some quando a pessoa escolhe outra
   const fora = (salva?.foraDoCatalogo ?? []).filter(f => !selecao[tipoPorId(f.tipo).campo])
 
-  // Vindo do desenho ou da barra, a lista rola até o tipo pedido
-  function irPara(tipo) {
-    setAberto(tipo)
-    requestAnimationFrame(() => {
-      document.getElementById(`tipo-${tipo}`)?.scrollIntoView({ block: 'start' })
-    })
-  }
+  // Todo link daqui de dentro leva a montagem junto
+  const irPara = (tipo, codigo) => ({
+    pathname: ['/montador', tipo && tipoPorId(tipo).slug, codigo].filter(Boolean).join('/'),
+    search: endereco,
+  })
 
   function pular(tipo) {
     const novos = [...pulados, tipo]
     setPulados(novos)
-    const proximo = proximoPasso(montagem.dados, novos)
-    if (proximo) irPara(proximo.id)
-    else setAberto(null)
+    navigate(irPara(proximoPasso(montagem.dados, novos)?.id))
   }
 
   function recomecar() {
-    limpar()
+    const antes = { selecao, salvaId, pulados }
+    abrir({ kits: 1 })
     setPulados([])
-    setAberto(TIPOS[0].id)
-  }
-
-  function avisar(texto) {
-    setRecado(texto)
-    setTimeout(() => setRecado(atual => (atual === texto ? null : atual)), 6000)
+    if (!noInicio) navigate('/montador')
+    avisar('Montagem nova, sem nenhuma peça.', 'Desfazer', () => {
+      abrir(antes.selecao, antes.salvaId)
+      setPulados(antes.pulados)
+    })
   }
 
   async function pedirParaSalvar() {
     try {
       await comLogin(async () => {}, 'Entre para guardar esta montagem. As peças continuam aqui.')
-      setJanela('salvar')
+      setSalvando(true)
     } catch (e) {
       if (!(e instanceof LoginCancelado)) avisar(e.message)
     }
@@ -65,93 +61,67 @@ export default function Montador() {
   function aoSalvar(nova) {
     setSalva(nova)
     marcarSalva(nova.id)
-    setJanela(null)
-    avisar(`"${nova.nome}" está em Minhas montagens.`)
-  }
-
-  function abrirSalva(m) {
-    const pecas = { kits: m.montagem.kitsDeMemoria }
-    for (const p of m.montagem.pecas) pecas[tipoPorId(p.tipo).campo] = p.codigo
-    setSalva(m)
-    abrir(pecas, m.id)
-    setPulados([])
-    setAberto(TIPOS.find(t => !pecas[t.campo])?.id ?? null)
-    setJanela(null)
-  }
-
-  // Renomeada ou apagada em "Minhas montagens" enquanto estava aberta aqui
-  function aoMudarSalva(m) {
-    if (m.id !== salvaId) return
-    if (m.apagada) marcarSalva(null)
-    else setSalva(m)
+    setSalvando(false)
+    avisar(`Montagem "${nova.nome}" salva.`, 'Ver minhas montagens', () => navigate('/minhas-montagens'))
   }
 
   return (
-    <>
-      <header className="cabecalho">
-        <h1>Montador de PC</h1>
-        <fieldset className="cores">
-          <legend>Cor</legend>
-          {CORES.map(c => (
-            <label key={c.valor} style={{ '--cor': c.valor }} title={c.nome}>
-              <input type="radio" name="cor" checked={cor === c.valor} onChange={() => setCor(c.valor)} />
-              <span className="so-leitor">{c.nome}</span>
-            </label>
-          ))}
-        </fieldset>
-        <button type="button" className="botao-texto" onClick={recomecar} disabled={!query}>
-          Recomeçar
-        </button>
-        <nav className="menu-da-conta" aria-label="Conta">
-          {conta === null && (
-            <>
-              <button type="button" className="botao-texto" onClick={() => setJanela('entrar')}>Entrar</button>
-              <button type="button" className="botao contorno-botao" onClick={() => setJanela('criar')}>Criar conta</button>
-            </>
-          )}
-          {conta && (
-            <>
-              <span className="menu-nome">{conta.nome}</span>
-              <button type="button" className="botao-texto" onClick={() => setJanela('montagens')}>Minhas montagens</button>
-              <button type="button" className="botao-texto" onClick={() => sair().catch(e => avisar(e.message))}>Sair</button>
-            </>
-          )}
-        </nav>
-      </header>
+    <div className={`montador ${noInicio ? 'inteiro' : ''}`}>
+      <Topo>
+        {query && <CopiarLink query={query} />}
+        {query && <button type="button" onClick={recomecar}>Recomeçar</button>}
+      </Topo>
 
-      {montagem.erro && (
-        <div className="falha" role="alert">
-          <p>{montagem.erro}</p>
-          <button type="button" className="botao" onClick={montagem.tentarDeNovo}>Tentar de novo</button>
-          {query && (
-            <button type="button" className="botao-texto" onClick={recomecar}>Começar uma montagem nova</button>
-          )}
-        </div>
-      )}
-      {!montagem.erro && fora.length > 0 && (
-        <div className="falha" role="status">
-          <p>{fora.map(avisoDeFora).join(' ')} Escolha outra no lugar.</p>
-          <button type="button" className="botao" onClick={() => irPara(fora[0].tipo)}>Escolher outra</button>
-        </div>
-      )}
-      <p className="recado-flutuante" role="status">{recado}</p>
-
-      <main className="bancada">
-        <Gabinete montagem={montagem.dados} cor={cor} aberto={aberto} onAbrir={irPara} />
-        <Lista montagem={montagem.dados} selecao={selecao} query={query} aberto={aberto}
-          onAbrir={setAberto} onEscolher={escolher} onKits={mudarKits} onPular={pular} />
+      <main id="conteudo" tabIndex={-1}>
+        {montagem.erro ? <NaoAbriu erro={montagem.erro} onTentar={montagem.tentarDeNovo} onRecomecar={query ? recomecar : null} /> : (
+          <>
+            {fora.length > 0 && (
+              <div className="faixa aviso" role="status">
+                <p>{fora.map(avisoDeFora).join(' ')} Escolha outra peça no lugar.</p>
+                <Link className="botao segundo pequeno" to={irPara(fora[0].tipo)}>Escolher outra</Link>
+              </div>
+            )}
+            <Outlet context={{
+              montagem: montagem.dados, selecao, query, pulados, escolher, mudarKits, pular, irPara,
+            }} />
+          </>
+        )}
       </main>
 
-      <Barra montagem={montagem.dados} pulados={pulados} query={query} salva={salva} onAbrir={irPara} onSalvar={pedirParaSalvar} />
-
-      {(janela === 'entrar' || janela === 'criar') && (
-        <JanelaDaConta key={janela} criar={janela === 'criar'} onPronto={() => setJanela(null)} onFechar={() => setJanela(null)} />
+      {!montagem.erro && (
+        <Resumo montagem={montagem.dados} pulados={pulados} salva={salva} irPara={irPara} onSalvar={pedirParaSalvar} />
       )}
-      {janela === 'salvar' && <Salvar salva={salva} selecao={selecao} onSalva={aoSalvar} onFechar={() => setJanela(null)} />}
-      {janela === 'montagens' && (
-        <MinhasMontagens onAbrir={abrirSalva} onFechar={() => setJanela(null)}
-          onMudou={aoMudarSalva} />
-      )}
-    </>
+      {salvando && <Salvar salva={salva} selecao={selecao} onSalva={aoSalvar} onFechar={() => setSalvando(false)} />}
+    </div>
   )
+}
+
+// Servidor desligado, ou um código de peça que não existe no endereço
+function NaoAbriu({ erro, onTentar, onRecomecar }) {
+  return (
+    <div className="tela-vazia">
+      <div className="tela-vazia-foto"><PcMontado montagem={null} /></div>
+      <div role="alert">
+        <h1>Não deu para abrir a montagem</h1>
+        <p>{erro}</p>
+        <p className="acoes">
+          <button type="button" className="botao" onClick={onTentar}>Tentar de novo</button>
+          {onRecomecar && <button type="button" className="link" onClick={onRecomecar}>Começar uma montagem nova</button>}
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function CopiarLink({ query }) {
+  async function copiar() {
+    const link = `${window.location.origin}/montador?${query}`
+    try {
+      await navigator.clipboard.writeText(link)
+      avisar('Link copiado. Quem abrir vê esta montagem.')
+    } catch {
+      avisar(`Copie o link daqui: ${link}`)
+    }
+  }
+  return <button type="button" onClick={copiar}>Copiar link</button>
 }

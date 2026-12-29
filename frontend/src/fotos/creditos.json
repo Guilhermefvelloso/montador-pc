@@ -1,425 +1,356 @@
 {
-  "ryzen-5-5600g": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/AMD%407nm%40Zen3%40Cezanne%40Ryzen_5_5600G%40100-000000252_EF_2127SUS_9JP9827S10002_DSCx1.jpg/500px-AMD%407nm%40Zen3%40Cezanne%40Ryzen_5_5600G%40100-000000252_EF_2127SUS_9JP9827S10002_DSCx1.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/AMD%407nm%40Zen3%40Cezanne%40Ryzen_5_5600G%40100-000000252_EF_2127SUS_9JP9827S10002_DSCx1.jpg/960px-AMD%407nm%40Zen3%40Cezanne%40Ryzen_5_5600G%40100-000000252_EF_2127SUS_9JP9827S10002_DSCx1.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:AMD%407nm%40Zen3%40Cezanne%40Ryzen_5_5600G%40100-000000252_EF_2127SUS_9JP9827S10002_DSCx1.jpg",
-    "autor": "FritzchensFritz",
-    "licenca": "CC0",
-    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "preencher": true
-  },
-  "ryzen-7-5700x": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/AMD_Ryzen_7_5700X_1.jpg/500px-AMD_Ryzen_7_5700X_1.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/AMD_Ryzen_7_5700X_1.jpg/960px-AMD_Ryzen_7_5700X_1.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_5700X_1.jpg",
-    "autor": "Qurren",
+  "capa": {
+    "autor": "Benlisquare",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090_operational_corner_view.jpg",
     "licenca": "CC BY-SA 4.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
-  "ryzen-5-7600": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/AMD_Ryzen_5_7600_top_IMGP6773_smial_wp.jpg/500px-AMD_Ryzen_5_7600_top_IMGP6773_smial_wp.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/AMD_Ryzen_5_7600_top_IMGP6773_smial_wp.jpg/960px-AMD_Ryzen_5_7600_top_IMGP6773_smial_wp.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_5_7600_top_IMGP6773_smial_wp.jpg",
-    "autor": "Smial",
-    "licenca": "Licence Art Libre",
-    "licencaUrl": "https://artlibre.org/licence/lal/en/"
-  },
-  "ryzen-5-9600x": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/AMD%404nmCCD%286nmIOD%29%40Zen5%40Granite_Ridge%40Ryzen_5_9600X%40100-000001405_BY_2429SUY_9AEQ579S40073_DSCx01.jpg/500px-AMD%404nmCCD%286nmIOD%29%40Zen5%40Granite_Ridge%40Ryzen_5_9600X%40100-000001405_BY_2429SUY_9AEQ579S40073_DSCx01.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/AMD%404nmCCD%286nmIOD%29%40Zen5%40Granite_Ridge%40Ryzen_5_9600X%40100-000001405_BY_2429SUY_9AEQ579S40073_DSCx01.jpg/960px-AMD%404nmCCD%286nmIOD%29%40Zen5%40Granite_Ridge%40Ryzen_5_9600X%40100-000001405_BY_2429SUY_9AEQ579S40073_DSCx01.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:AMD%404nmCCD%286nmIOD%29%40Zen5%40Granite_Ridge%40Ryzen_5_9600X%40100-000001405_BY_2429SUY_9AEQ579S40073_DSCx01.jpg",
-    "autor": "FritzchensFritz",
-    "licenca": "CC0",
-    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-  },
-  "ryzen-7-7800x3d": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/AMD%405nmCCD%286nmIOD%29%40Zen4%40Raphael%40Ryzen_7_7800X3D%40100-000000910_BS_2312PGY_9LW3390030138_DSCx01.jpg/500px-AMD%405nmCCD%286nmIOD%29%40Zen4%40Raphael%40Ryzen_7_7800X3D%40100-000000910_BS_2312PGY_9LW3390030138_DSCx01.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/AMD%405nmCCD%286nmIOD%29%40Zen4%40Raphael%40Ryzen_7_7800X3D%40100-000000910_BS_2312PGY_9LW3390030138_DSCx01.jpg/960px-AMD%405nmCCD%286nmIOD%29%40Zen4%40Raphael%40Ryzen_7_7800X3D%40100-000000910_BS_2312PGY_9LW3390030138_DSCx01.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:AMD%405nmCCD%286nmIOD%29%40Zen4%40Raphael%40Ryzen_7_7800X3D%40100-000000910_BS_2312PGY_9LW3390030138_DSCx01.jpg",
-    "autor": "FritzchensFritz",
-    "licenca": "CC0",
-    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-  },
-  "core-i5-12400f": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Intel%40intel7%2810nmESF%29%40AlderLake%40ADL-S%286P%2B0E%29%40i5-12400F%40SRL5Z_DSCx01%40VIS_%2852402436460%29.jpg/500px-Intel%40intel7%2810nmESF%29%40AlderLake%40ADL-S%286P%2B0E%29%40i5-12400F%40SRL5Z_DSCx01%40VIS_%2852402436460%29.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Intel%40intel7%2810nmESF%29%40AlderLake%40ADL-S%286P%2B0E%29%40i5-12400F%40SRL5Z_DSCx01%40VIS_%2852402436460%29.jpg/960px-Intel%40intel7%2810nmESF%29%40AlderLake%40ADL-S%286P%2B0E%29%40i5-12400F%40SRL5Z_DSCx01%40VIS_%2852402436460%29.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Intel%40intel7%2810nmESF%29%40AlderLake%40ADL-S%286P%2B0E%29%40i5-12400F%40SRL5Z_DSCx01%40VIS_%2852402436460%29.jpg",
-    "autor": "FritzchensFritz",
-    "licenca": "CC0",
-    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-  },
-  "core-i5-14600k": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Intel_Core_i5-14600K_%28INVADERPC%29_01.png/500px-Intel_Core_i5-14600K_%28INVADERPC%29_01.png",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Intel_Core_i5-14600K_%28INVADERPC%29_01.png/960px-Intel_Core_i5-14600K_%28INVADERPC%29_01.png",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Intel_Core_i5-14600K_%28INVADERPC%29_01.png",
-    "autor": "INVADER PC",
-    "licenca": "CC BY 3.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/3.0",
-    "preencher": true
-  },
-  "msi-mag-b550-tomahawk": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/MSI_B550_Tomahawk_19354.jpg/500px-MSI_B550_Tomahawk_19354.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/MSI_B550_Tomahawk_19354.jpg/960px-MSI_B550_Tomahawk_19354.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:MSI_B550_Tomahawk_19354.jpg",
-    "autor": "Michael Wolf",
-    "licenca": "CC BY-SA 3.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "preencher": true
-  },
-  "gigabyte-b550-ud-ac": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Gigabyte_B550_UD_AC-Y1_-_Front.png/500px-Gigabyte_B550_UD_AC-Y1_-_Front.png",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Gigabyte_B550_UD_AC-Y1_-_Front.png/960px-Gigabyte_B550_UD_AC-Y1_-_Front.png",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Gigabyte_B550_UD_AC-Y1_-_Front.png",
-    "autor": "Nicolasfoster",
-    "licenca": "CC0",
-    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-  },
-  "asus-rog-strix-b450-f": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Asus_ROG_Strix_B450-F_Front_and_Back.jpg/500px-Asus_ROG_Strix_B450-F_Front_and_Back.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Asus_ROG_Strix_B450-F_Front_and_Back.jpg/960px-Asus_ROG_Strix_B450-F_Front_and_Back.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Asus_ROG_Strix_B450-F_Front_and_Back.jpg",
-    "autor": "Oligopolism",
-    "licenca": "CC0",
-    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-  },
-  "asus-tuf-b450-plus": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/ASUS_TUF_B450-PLUS_GAMING_20181221.jpg/500px-ASUS_TUF_B450-PLUS_GAMING_20181221.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/ASUS_TUF_B450-PLUS_GAMING_20181221.jpg/960px-ASUS_TUF_B450-PLUS_GAMING_20181221.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:ASUS_TUF_B450-PLUS_GAMING_20181221.jpg",
-    "autor": "Tiia Monto",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "asus-prime-x570-p": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/ASUS_Prime_X570-P.jpg/500px-ASUS_Prime_X570-P.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/ASUS_Prime_X570-P.jpg/960px-ASUS_Prime_X570-P.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:ASUS_Prime_X570-P.jpg",
-    "autor": "Oligopolism",
-    "licenca": "CC0",
-    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-  },
-  "asus-rog-strix-z690-a": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/2023_P%C5%82yta_g%C5%82%C3%B3wna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg/500px-2023_P%C5%82yta_g%C5%82%C3%B3wna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/2023_P%C5%82yta_g%C5%82%C3%B3wna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg/960px-2023_P%C5%82yta_g%C5%82%C3%B3wna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:2023_P%C5%82yta_g%C5%82%C3%B3wna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg",
+  "entrar": {
     "autor": "Jacek Halicki",
+    "pagina": "https://commons.wikimedia.org/wiki/File:2026_Wn%C4%99trze_komputera_PC.jpg",
     "licenca": "CC BY-SA 4.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "hyperx-fury-rgb-ddr4-32gb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/HyperX_HX432C16FB4AK2_32_Dsc00420_RAW_202107230552crop_cens.jpg/500px-HyperX_HX432C16FB4AK2_32_Dsc00420_RAW_202107230552crop_cens.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/HyperX_HX432C16FB4AK2_32_Dsc00420_RAW_202107230552crop_cens.jpg/960px-HyperX_HX432C16FB4AK2_32_Dsc00420_RAW_202107230552crop_cens.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:HyperX_HX432C16FB4AK2_32_Dsc00420_RAW_202107230552crop_cens.jpg",
-    "autor": "PantheraLeo1359531",
-    "licenca": "CC BY 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/4.0",
-    "preencher": true
-  },
-  "vengeance-rgb-ddr5-32gb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/2023_Pami%C4%99ci_Corsair_Vengeance_RGB.jpg/500px-2023_Pami%C4%99ci_Corsair_Vengeance_RGB.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/2023_Pami%C4%99ci_Corsair_Vengeance_RGB.jpg/960px-2023_Pami%C4%99ci_Corsair_Vengeance_RGB.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:2023_Pami%C4%99ci_Corsair_Vengeance_RGB.jpg",
-    "autor": "Jacek Halicki",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "crucial-ballistix-ddr4-8gb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Crucial_Ballistix_Sport_8GB_DDR4-2400_UDIMM_BLS4G4D240FSA.jpg/500px-Crucial_Ballistix_Sport_8GB_DDR4-2400_UDIMM_BLS4G4D240FSA.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Crucial_Ballistix_Sport_8GB_DDR4-2400_UDIMM_BLS4G4D240FSA.jpg/960px-Crucial_Ballistix_Sport_8GB_DDR4-2400_UDIMM_BLS4G4D240FSA.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Crucial_Ballistix_Sport_8GB_DDR4-2400_UDIMM_BLS4G4D240FSA.jpg",
-    "autor": "ITEagle Europe - Sebastiaan Broekhoven",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "preencher": true
-  },
-  "crucial-ddr5-16gb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/DDR5_SDRAM_IMGP6304_smial_wp.jpg/500px-DDR5_SDRAM_IMGP6304_smial_wp.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/DDR5_SDRAM_IMGP6304_smial_wp.jpg/960px-DDR5_SDRAM_IMGP6304_smial_wp.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_IMGP6304_smial_wp.jpg",
-    "autor": "Smial",
-    "licenca": "Licence Art Libre",
-    "licencaUrl": "https://artlibre.org/licence/lal/en/",
-    "preencher": true
-  },
-  "sk-hynix-ddr5-16gb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg/500px-SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg/960px-SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg",
-    "autor": "ITEagle Europe - Sebastiaan Broekhoven",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "gigabyte-rtx-2060": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Gigabyte_RTX_2060_OC_6G_GV-N2060OC-6GD_rev._2.0_-_front_view.jpg/500px-Gigabyte_RTX_2060_OC_6G_GV-N2060OC-6GD_rev._2.0_-_front_view.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Gigabyte_RTX_2060_OC_6G_GV-N2060OC-6GD_rev._2.0_-_front_view.jpg/960px-Gigabyte_RTX_2060_OC_6G_GV-N2060OC-6GD_rev._2.0_-_front_view.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Gigabyte_RTX_2060_OC_6G_GV-N2060OC-6GD_rev._2.0_-_front_view.jpg",
-    "autor": "ITEagle Europe - Sebastiaan Broekhoven",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "preencher": true
-  },
-  "msi-rtx-3050-ventus": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/MSI_GeForce_RTX_3050_Ventus_2X_E_6G_OC_-_front_view.jpg/500px-MSI_GeForce_RTX_3050_Ventus_2X_E_6G_OC_-_front_view.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/MSI_GeForce_RTX_3050_Ventus_2X_E_6G_OC_-_front_view.jpg/960px-MSI_GeForce_RTX_3050_Ventus_2X_E_6G_OC_-_front_view.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3050_Ventus_2X_E_6G_OC_-_front_view.jpg",
-    "autor": "ITEagle Europe - Sebastiaan Broekhoven",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "preencher": true
-  },
-  "zotac-rtx-3060": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg/500px-Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg/960px-Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg",
-    "autor": "Qurren",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "asus-rx-6600-xt": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/ASUS_AMD_RX_6600_XT_-_Dual_fan_%2852000061780%29.jpg/500px-ASUS_AMD_RX_6600_XT_-_Dual_fan_%2852000061780%29.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/ASUS_AMD_RX_6600_XT_-_Dual_fan_%2852000061780%29.jpg/960px-ASUS_AMD_RX_6600_XT_-_Dual_fan_%2852000061780%29.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:ASUS_AMD_RX_6600_XT_-_Dual_fan_%2852000061780%29.jpg",
-    "autor": "Chi Ho Chan",
-    "licenca": "CC BY 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/2.0",
-    "preencher": true
-  },
-  "gigabyte-rtx-4070-aero": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_%283%29.jpg/500px-2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_%283%29.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_%283%29.jpg/960px-2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_%283%29.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_%283%29.jpg",
-    "autor": "Jacek Halicki",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "pny-rtx-5060-ti": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Nvidia_GeForce_RTX_5060_Ti_16GB%2C_PNY_Overclocked_Dual_Fan%2C_front.jpg/500px-Nvidia_GeForce_RTX_5060_Ti_16GB%2C_PNY_Overclocked_Dual_Fan%2C_front.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Nvidia_GeForce_RTX_5060_Ti_16GB%2C_PNY_Overclocked_Dual_Fan%2C_front.jpg/960px-Nvidia_GeForce_RTX_5060_Ti_16GB%2C_PNY_Overclocked_Dual_Fan%2C_front.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Nvidia_GeForce_RTX_5060_Ti_16GB%2C_PNY_Overclocked_Dual_Fan%2C_front.jpg",
-    "autor": "FreeMediaKid!",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "sapphire-rx-9070-xt": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Sapphire_Pulse_Radeon_RX_9070_XT_-_L%C3%BCfter_1.jpg/500px-Sapphire_Pulse_Radeon_RX_9070_XT_-_L%C3%BCfter_1.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Sapphire_Pulse_Radeon_RX_9070_XT_-_L%C3%BCfter_1.jpg/960px-Sapphire_Pulse_Radeon_RX_9070_XT_-_L%C3%BCfter_1.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Sapphire_Pulse_Radeon_RX_9070_XT_-_L%C3%BCfter_1.jpg",
-    "autor": "Chaddy",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "sapphire-rx-7900-xtx": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Sapphire_AMD_Radeon_RX_7900_XTX.jpg/500px-Sapphire_AMD_Radeon_RX_7900_XTX.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Sapphire_AMD_Radeon_RX_7900_XTX.jpg/960px-Sapphire_AMD_Radeon_RX_7900_XTX.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Sapphire_AMD_Radeon_RX_7900_XTX.jpg",
-    "autor": "Geni",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "msi-rtx-3070-ventus": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg/500px-MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg/960px-MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg",
-    "autor": "TheStriker",
-    "licenca": "CC BY 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/4.0"
-  },
-  "kingston-a400-120gb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/SA400S37120G.jpg/500px-SA400S37120G.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/SA400S37120G.jpg/960px-SA400S37120G.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:SA400S37120G.jpg",
-    "autor": "User5515",
-    "licenca": "CC0",
-    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "preencher": true
-  },
-  "samsung-980-pro-1tb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg/500px-Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg/960px-Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg",
-    "autor": "D-Kuru",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "wd-black-sn850x-8tb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Western_Digital_SN850X_NVME_solid_state_drive_8TB_front_side.jpg/500px-Western_Digital_SN850X_NVME_solid_state_drive_8TB_front_side.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Western_Digital_SN850X_NVME_solid_state_drive_8TB_front_side.jpg/960px-Western_Digital_SN850X_NVME_solid_state_drive_8TB_front_side.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Western_Digital_SN850X_NVME_solid_state_drive_8TB_front_side.jpg",
-    "autor": "4300streetcar",
-    "licenca": "CC BY 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/4.0"
-  },
-  "samsung-990-pro-4tb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg/500px-SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg/960px-SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg",
-    "autor": "Dinkun Chen",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "preencher": true
-  },
-  "corsair-mp400-1tb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Corsair_MP400_20211221_01.png/500px-Corsair_MP400_20211221_01.png",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Corsair_MP400_20211221_01.png/960px-Corsair_MP400_20211221_01.png",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Corsair_MP400_20211221_01.png",
-    "autor": "PantheraLeo1359531",
-    "licenca": "CC BY 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/4.0"
-  },
-  "samsung-970-evo-plus": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Samsung_NVMe_M.2_970_EVO_Plus_18540.jpg/500px-Samsung_NVMe_M.2_970_EVO_Plus_18540.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Samsung_NVMe_M.2_970_EVO_Plus_18540.jpg/960px-Samsung_NVMe_M.2_970_EVO_Plus_18540.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Samsung_NVMe_M.2_970_EVO_Plus_18540.jpg",
-    "autor": "Michael Wolf",
-    "licenca": "CC BY-SA 3.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-  },
-  "crucial-p3-plus-2tb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Crucial_CT20000P3PSSD8_20240302_002_OKcorr02_Kopie.jpg/500px-Crucial_CT20000P3PSSD8_20240302_002_OKcorr02_Kopie.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Crucial_CT20000P3PSSD8_20240302_002_OKcorr02_Kopie.jpg/960px-Crucial_CT20000P3PSSD8_20240302_002_OKcorr02_Kopie.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Crucial_CT20000P3PSSD8_20240302_002_OKcorr02_Kopie.jpg",
-    "autor": "PantheraLeo1359531",
-    "licenca": "CC BY 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/4.0"
-  },
-  "cooler-master-mpe-gold-650": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Cooler_Master_MPE-6501-AFAAG_650W_power_supply_-_top_view.jpg/500px-Cooler_Master_MPE-6501-AFAAG_650W_power_supply_-_top_view.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Cooler_Master_MPE-6501-AFAAG_650W_power_supply_-_top_view.jpg/960px-Cooler_Master_MPE-6501-AFAAG_650W_power_supply_-_top_view.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Cooler_Master_MPE-6501-AFAAG_650W_power_supply_-_top_view.jpg",
-    "autor": "ITEagle Europe - Sebastiaan Broekhoven",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "preencher": true
-  },
-  "corsair-vs650": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Corsair_VS650_%28CP-9020172%29.jpg/500px-Corsair_VS650_%28CP-9020172%29.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Corsair_VS650_%28CP-9020172%29.jpg/500px-Corsair_VS650_%28CP-9020172%29.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Corsair_VS650_%28CP-9020172%29.jpg",
-    "autor": "Tey.eur",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "corsair-cx600m": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Corsair_CX600M_1_2019-05-06.jpg/500px-Corsair_CX600M_1_2019-05-06.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Corsair_CX600M_1_2019-05-06.jpg/960px-Corsair_CX600M_1_2019-05-06.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Corsair_CX600M_1_2019-05-06.jpg",
-    "autor": "FASTILY",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "preencher": true
-  },
-  "be-quiet-straight-power-12": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Be_quiet!_Straight_Power_12_1200W_20240405_HOF1624-HDR_RAW-Export_000101.png/500px-Be_quiet!_Straight_Power_12_1200W_20240405_HOF1624-HDR_RAW-Export_000101.png",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Be_quiet!_Straight_Power_12_1200W_20240405_HOF1624-HDR_RAW-Export_000101.png/960px-Be_quiet!_Straight_Power_12_1200W_20240405_HOF1624-HDR_RAW-Export_000101.png",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Be_quiet%21_Straight_Power_12_1200W_20240405_HOF1624-HDR_RAW-Export_000101.png",
-    "autor": "PantheraLeo1359531",
-    "licenca": "CC BY 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/4.0"
-  },
-  "lian-li-o11-dynamic": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Lian_Li_PC-O11_Dynamic_20190601.jpg/500px-Lian_Li_PC-O11_Dynamic_20190601.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Lian_Li_PC-O11_Dynamic_20190601.jpg/960px-Lian_Li_PC-O11_Dynamic_20190601.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Lian_Li_PC-O11_Dynamic_20190601.jpg",
-    "autor": "Solomon203",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "preencher": true
-  },
-  "lian-li-o11-dynamic-xl": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Lian_Li_O11_Dynamic_XL_20190601.jpg/500px-Lian_Li_O11_Dynamic_XL_20190601.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Lian_Li_O11_Dynamic_XL_20190601.jpg/960px-Lian_Li_O11_Dynamic_XL_20190601.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Lian_Li_O11_Dynamic_XL_20190601.jpg",
-    "autor": "Solomon203",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "preencher": true
-  },
-  "fractal-focus-g": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Fractal_Design_Focus_G.jpg/500px-Fractal_Design_Focus_G.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Fractal_Design_Focus_G.jpg/960px-Fractal_Design_Focus_G.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Fractal_Design_Focus_G.jpg",
-    "autor": "Tiia Monto",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  "kolink-observatory-rgb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/PC-Geh%C3%A4use_Kolink_Observatory_RGB_Midi-Tower_20201120_DSC6134.jpg/500px-PC-Geh%C3%A4use_Kolink_Observatory_RGB_Midi-Tower_20201120_DSC6134.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/PC-Geh%C3%A4use_Kolink_Observatory_RGB_Midi-Tower_20201120_DSC6134.jpg/960px-PC-Geh%C3%A4use_Kolink_Observatory_RGB_Midi-Tower_20201120_DSC6134.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:PC-Geh%C3%A4use_Kolink_Observatory_RGB_Midi-Tower_20201120_DSC6134.jpg",
-    "autor": "PantheraLeo1359531",
-    "licenca": "CC BY 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by/4.0",
-    "preencher": true
-  },
-  "corsair-780t": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Corsair_780T_Geh%C3%A4use.jpg/500px-Corsair_780T_Geh%C3%A4use.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Corsair_780T_Geh%C3%A4use.jpg/960px-Corsair_780T_Geh%C3%A4use.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Corsair_780T_Geh%C3%A4use.jpg",
-    "autor": "Lucamon97",
-    "licenca": "CC0",
-    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "preencher": true
-  },
-  "corsair-ll120-rgb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/2023_Corsair_LL120_RGB_%282%29.jpg/500px-2023_Corsair_LL120_RGB_%282%29.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/2023_Corsair_LL120_RGB_%282%29.jpg/960px-2023_Corsair_LL120_RGB_%282%29.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:2023_Corsair_LL120_RGB_(2).jpg",
-    "autor": "Jacek Halicki",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "preencher": true
-  },
-  "corsair-ql120-rgb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/2023_Corsair_QL120_RGB_%282%29.jpg/500px-2023_Corsair_QL120_RGB_%282%29.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/2023_Corsair_QL120_RGB_%282%29.jpg/960px-2023_Corsair_QL120_RGB_%282%29.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:2023_Corsair_QL120_RGB_(2).jpg",
-    "autor": "Jacek Halicki",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "preencher": true
-  },
-  "corsair-sp120-rgb-elite": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/2023_Corsair_SP120_RGB_Elite.jpg/500px-2023_Corsair_SP120_RGB_Elite.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/2023_Corsair_SP120_RGB_Elite.jpg/960px-2023_Corsair_SP120_RGB_Elite.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:2023_Corsair_SP120_RGB_Elite.jpg",
-    "autor": "Jacek Halicki",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "preencher": true
-  },
-  "arctic-p12-pro-argb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Arctic_P12_Pro_A-RGB.jpg/500px-Arctic_P12_Pro_A-RGB.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Arctic_P12_Pro_A-RGB.jpg/960px-Arctic_P12_Pro_A-RGB.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Arctic_P12_Pro_A-RGB.jpg",
-    "autor": "Chaddy",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "preencher": true
-  },
-  "endorfy-fluctus-120-argb": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/2023_Endorfy_Fluctus_120_PWM_ARGB_%282%29.jpg/500px-2023_Endorfy_Fluctus_120_PWM_ARGB_%282%29.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/2023_Endorfy_Fluctus_120_PWM_ARGB_%282%29.jpg/960px-2023_Endorfy_Fluctus_120_PWM_ARGB_%282%29.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:2023_Endorfy_Fluctus_120_PWM_ARGB_(2).jpg",
-    "autor": "Jacek Halicki",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "preencher": true
-  },
-  "noctua-nf-p12": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Noctua_NF-P12_%284568756757%29.jpg/500px-Noctua_NF-P12_%284568756757%29.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Noctua_NF-P12_%284568756757%29.jpg/960px-Noctua_NF-P12_%284568756757%29.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Noctua_NF-P12_(4568756757).jpg",
-    "autor": "Forrestal_PL from Gliwice, Poland",
-    "licenca": "CC BY-SA 2.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "preencher": true
   },
   "pc-montado": {
-    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/2025_Wn%C4%99trze_komputera_PC.jpg/500px-2025_Wn%C4%99trze_komputera_PC.jpg",
-    "grande": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/2025_Wn%C4%99trze_komputera_PC.jpg/1280px-2025_Wn%C4%99trze_komputera_PC.jpg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:2025_Wn%C4%99trze_komputera_PC.jpg",
     "autor": "Jacek Halicki",
+    "pagina": "https://commons.wikimedia.org/wiki/File:2025_Wn%C4%99trze_komputera_PC.jpg",
     "licenca": "CC BY-SA 4.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "ryzen-5-5600g": {
+    "autor": "FritzchensFritz",
+    "pagina": "https://commons.wikimedia.org/wiki/File:AMD%407nm%40Zen3%40Cezanne%40Ryzen_5_5600G%40100-000000252_EF_2127SUS_9JP9827S10002_DSCx1.jpg",
+    "licenca": "CC0",
+    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mudanca": "fundo removido"
+  },
+  "ryzen-7-5700x": {
+    "autor": "Qurren",
+    "pagina": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_5700X_1.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "ryzen-5-7600": {
+    "autor": "Smial",
+    "pagina": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_5_7600_top_IMGP6773_smial_wp.jpg",
+    "licenca": "Licence Art Libre",
+    "licencaUrl": "https://artlibre.org/licence/lal/en/",
+    "mudanca": "fundo removido"
+  },
+  "ryzen-5-9600x": {
+    "autor": "FritzchensFritz",
+    "pagina": "https://commons.wikimedia.org/wiki/File:AMD%404nmCCD%286nmIOD%29%40Zen5%40Granite_Ridge%40Ryzen_5_9600X%40100-000001405_BY_2429SUY_9AEQ579S40073_DSCx01.jpg",
+    "licenca": "CC0",
+    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mudanca": "fundo removido"
+  },
+  "ryzen-7-7800x3d": {
+    "autor": "FritzchensFritz",
+    "pagina": "https://commons.wikimedia.org/wiki/File:AMD%405nmCCD%286nmIOD%29%40Zen4%40Raphael%40Ryzen_7_7800X3D%40100-000000910_BS_2312PGY_9LW3390030138_DSCx01.jpg",
+    "licenca": "CC0",
+    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mudanca": "fundo removido"
+  },
+  "core-i5-12400f": {
+    "autor": "FritzchensFritz",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Intel%40intel7%2810nmESF%29%40AlderLake%40ADL-S%286P%2B0E%29%40i5-12400F%40SRL5Z_DSCx01%40VIS_%2852402436460%29.jpg",
+    "licenca": "CC0",
+    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mudanca": "fundo removido"
+  },
+  "msi-mag-b550-tomahawk": {
+    "autor": "Michael Wolf",
+    "pagina": "https://commons.wikimedia.org/wiki/File:MSI_B550_Tomahawk_19354.jpg",
+    "licenca": "CC BY-SA 3.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mudanca": "fundo removido"
+  },
+  "gigabyte-b550-ud-ac": {
+    "autor": "Nicolasfoster",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Gigabyte_B550_UD_AC-Y1_-_Front.png",
+    "licenca": "CC0",
+    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mudanca": "fundo removido"
+  },
+  "asus-rog-strix-b450-f": {
+    "autor": "Oligopolism",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Asus_ROG_Strix_B450-F_Front_and_Back.jpg",
+    "licenca": "CC0",
+    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mudanca": "fundo removido"
+  },
+  "asus-tuf-b450-plus": {
+    "autor": "Tiia Monto",
+    "pagina": "https://commons.wikimedia.org/wiki/File:ASUS_TUF_B450-PLUS_GAMING_20181221.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "asus-prime-x570-p": {
+    "autor": "Oligopolism",
+    "pagina": "https://commons.wikimedia.org/wiki/File:ASUS_Prime_X570-P.jpg",
+    "licenca": "CC0",
+    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mudanca": "fundo removido"
+  },
+  "asus-rog-strix-z690-a": {
+    "autor": "Jacek Halicki",
+    "pagina": "https://commons.wikimedia.org/wiki/File:2023_P%C5%82yta_g%C5%82%C3%B3wna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "hyperx-fury-rgb-ddr4-32gb": {
+    "autor": "PantheraLeo1359531",
+    "pagina": "https://commons.wikimedia.org/wiki/File:HyperX_HX432C16FB4AK2_32_Dsc00420_RAW_202107230552crop_cens.jpg",
+    "licenca": "CC BY 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/4.0",
+    "mudanca": "fundo removido"
+  },
+  "vengeance-rgb-ddr5-32gb": {
+    "autor": "Jacek Halicki",
+    "pagina": "https://commons.wikimedia.org/wiki/File:2023_Pami%C4%99ci_Corsair_Vengeance_RGB.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "crucial-ballistix-ddr4-8gb": {
+    "autor": "ITEagle Europe - Sebastiaan Broekhoven",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Crucial_Ballistix_Sport_8GB_DDR4-2400_UDIMM_BLS4G4D240FSA.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "crucial-ddr5-16gb": {
+    "autor": "Smial",
+    "pagina": "https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_IMGP6304_smial_wp.jpg",
+    "licenca": "Licence Art Libre",
+    "licencaUrl": "https://artlibre.org/licence/lal/en/",
+    "mudanca": "fundo removido"
+  },
+  "sk-hynix-ddr5-16gb": {
+    "autor": "ITEagle Europe - Sebastiaan Broekhoven",
+    "pagina": "https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "gigabyte-rtx-2060": {
+    "autor": "ITEagle Europe - Sebastiaan Broekhoven",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Gigabyte_RTX_2060_OC_6G_GV-N2060OC-6GD_rev._2.0_-_front_view.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "msi-rtx-3050-ventus": {
+    "autor": "ITEagle Europe - Sebastiaan Broekhoven",
+    "pagina": "https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3050_Ventus_2X_E_6G_OC_-_front_view.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "zotac-rtx-3060": {
+    "autor": "Qurren",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "asus-rx-6600-xt": {
+    "autor": "Eric Chan from Hong Kong",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Apple_Macintosh_Classic_and_Asus_AMD_RX_6600_XT_GPU_(52327431142).jpg",
+    "licenca": "CC BY 2.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/2.0",
+    "mudanca": "fundo removido"
+  },
+  "gigabyte-rtx-4070-aero": {
+    "autor": "Jacek Halicki",
+    "pagina": "https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_%283%29.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "pny-rtx-5060-ti": {
+    "autor": "FreeMediaKid!",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Nvidia_GeForce_RTX_5060_Ti_16GB%2C_PNY_Overclocked_Dual_Fan%2C_front.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "sapphire-rx-9070-xt": {
+    "autor": "Chaddy",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Sapphire_Pulse_Radeon_RX_9070_XT_-_L%C3%BCfter_1.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "sapphire-rx-7900-xtx": {
+    "autor": "Geni",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Sapphire_AMD_Radeon_RX_7900_XTX.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "msi-rtx-3070-ventus": {
+    "autor": "TheStriker",
+    "pagina": "https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg",
+    "licenca": "CC BY 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/4.0",
+    "mudanca": "fundo removido"
+  },
+  "kingston-a400-120gb": {
+    "autor": "User5515",
+    "pagina": "https://commons.wikimedia.org/wiki/File:SA400S37120G.jpg",
+    "licenca": "CC0",
+    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mudanca": "fundo removido"
+  },
+  "samsung-980-pro-1tb": {
+    "autor": "D-Kuru",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "wd-black-sn850x-8tb": {
+    "autor": "4300streetcar",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Western_Digital_SN850X_NVME_solid_state_drive_8TB_front_side.jpg",
+    "licenca": "CC BY 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/4.0",
+    "mudanca": "fundo removido"
+  },
+  "samsung-990-pro-4tb": {
+    "autor": "Dinkun Chen",
+    "pagina": "https://commons.wikimedia.org/wiki/File:SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "corsair-mp400-1tb": {
+    "autor": "PantheraLeo1359531",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Corsair_MP400_20211221_01.png",
+    "licenca": "CC BY 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/4.0",
+    "mudanca": "fundo removido"
+  },
+  "samsung-970-evo-plus": {
+    "autor": "Michael Wolf",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Samsung_NVMe_M.2_970_EVO_Plus_18540.jpg",
+    "licenca": "CC BY-SA 3.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "mudanca": "fundo removido"
+  },
+  "crucial-p3-plus-2tb": {
+    "autor": "PantheraLeo1359531",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Crucial_CT20000P3PSSD8_20240302_002_OKcorr02_Kopie.jpg",
+    "licenca": "CC BY 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/4.0",
+    "mudanca": "fundo removido"
+  },
+  "cooler-master-mpe-gold-650": {
+    "autor": "ITEagle Europe - Sebastiaan Broekhoven",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Cooler_Master_MPE-6501-AFAAG_650W_power_supply_-_top_view.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "corsair-vs650": {
+    "autor": "Tey.eur",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Corsair_VS650_%28CP-9020172%29.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "corsair-cx600m": {
+    "autor": "FASTILY",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Corsair_CX600M_1_2019-05-06.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "be-quiet-straight-power-12": {
+    "autor": "PantheraLeo1359531",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Be_quiet%21_Straight_Power_12_1200W_20240405_HOF1624-HDR_RAW-Export_000101.png",
+    "licenca": "CC BY 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/4.0",
+    "mudanca": "fundo removido"
+  },
+  "lian-li-o11-dynamic": {
+    "autor": "Solomon203",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Lian_Li_PC-O11_Dynamic_20190601.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido e retoque"
+  },
+  "lian-li-o11-dynamic-xl": {
+    "autor": "Solomon203",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Lian_Li_O11_Dynamic_XL_20190601.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido e retoque"
+  },
+  "fractal-focus-g": {
+    "autor": "Tiia Monto",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Fractal_Design_Focus_G.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "kolink-observatory-rgb": {
+    "autor": "PantheraLeo1359531",
+    "pagina": "https://commons.wikimedia.org/wiki/File:PC-Geh%C3%A4use_Kolink_Observatory_RGB_Midi-Tower_20201120_DSC6134.jpg",
+    "licenca": "CC BY 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/4.0",
+    "mudanca": "fundo removido"
+  },
+  "corsair-780t": {
+    "autor": "Lucamon97",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Corsair_780T_Geh%C3%A4use.jpg",
+    "licenca": "CC0",
+    "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "mudanca": "fundo removido e retoque"
+  },
+  "corsair-ll120-rgb": {
+    "autor": "Jacek Halicki",
+    "pagina": "https://commons.wikimedia.org/wiki/File:2023_Corsair_LL120_RGB_(2).jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido e retoque"
+  },
+  "corsair-ql120-rgb": {
+    "autor": "Jacek Halicki",
+    "pagina": "https://commons.wikimedia.org/wiki/File:2023_Corsair_QL120_RGB_(2).jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "corsair-sp120-rgb-elite": {
+    "autor": "Jacek Halicki",
+    "pagina": "https://commons.wikimedia.org/wiki/File:2023_Corsair_SP120_RGB_Elite.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "arctic-p12-pro-argb": {
+    "autor": "Chaddy",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Arctic_P12_Pro_A-RGB.jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "endorfy-fluctus-120-argb": {
+    "autor": "Jacek Halicki",
+    "pagina": "https://commons.wikimedia.org/wiki/File:2023_Endorfy_Fluctus_120_PWM_ARGB_(2).jpg",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "fundo removido"
+  },
+  "noctua-nf-p12": {
+    "autor": "Forrestal_PL from Gliwice, Poland",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Noctua_NF-P12_(4568756757).jpg",
+    "licenca": "CC BY-SA 2.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "mudanca": "fundo removido e retoque"
   }
 }

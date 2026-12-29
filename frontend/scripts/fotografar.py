@@ -24,14 +24,14 @@ with sync_playwright() as p:
         executable_path=os.environ.get("CHROME"),
         args=["--no-sandbox", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader"],
     )
-    pagina = navegador.new_page(viewport={"width": 640, "height": 512})
+    pagina = navegador.new_page(viewport={"width": 1280, "height": 1024})
     for codigo in codigos:
         pagina.goto(f"{SITE}/estudio.html?peca={codigo}")
         pagina.wait_for_selector("canvas")
         pagina.wait_for_timeout(1800)
         foto = Image.open(io.BytesIO(pagina.screenshot(omit_background=True)))
         foto = foto.crop(foto.getbbox())
-        foto.thumbnail((360, 300))
+        foto.thumbnail((900, 640))
         foto.save(DESTINO / f"{codigo}.webp", quality=86)
         print(codigo)
     navegador.close()

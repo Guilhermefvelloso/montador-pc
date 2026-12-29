@@ -1,0 +1,56 @@
+/* Entrar e criar conta: metade foto, metade formulário */
+.entrar { display: grid; grid-template-rows: auto 1fr; min-height: 100dvh; background: var(--folha); }
+.entrar main { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); min-height: 0; }
+.entrar-foto { position: relative; background: #000; color: #fff; }
+.entrar-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 38% 40%; }
+.entrar-foto .credito { position: absolute; left: 0; bottom: 0; padding: 6px 12px; background: rgb(0 0 0 / .78); }
+.entrar-formulario { align-self: center; justify-self: center; width: min(100%, 460px); padding: 48px 28px; }
+.entrar-formulario > p { margin: 12px 0 32px; color: var(--grafite); font-size: 18px; line-height: 1.45; }
+
+/* Páginas de texto e listas */
+.pagina { min-height: calc(100dvh - var(--topo)); padding: 56px var(--borda) 96px; }
+.pagina-texto { max-width: 68ch; margin-top: 16px; font-size: 18px; color: var(--grafite); }
+.pagina section { margin-top: 56px; }
+.pagina > .faixa { margin-top: 32px; }
+.pagina .tela-vazia { min-height: 0; padding: 32px 0 0; }
+
+/* Minhas montagens: uma linha larga por montagem, com as peças lado a lado */
+.salvas { margin-top: 32px; }
+.salva { display: grid; grid-template-columns: minmax(260px, 3fr) minmax(0, 9fr); gap: 24px 48px; align-items: center; padding: 32px 0; border-top: 1px solid var(--linha); }
+.salva:first-child { border-top: 2px solid var(--tinta); }
+.salva-dados { display: grid; gap: 6px; justify-items: start; min-width: 0; }
+.salva h2 { font-size: 27px; overflow-wrap: anywhere; }
+.salva h2 a { text-decoration: none; }
+.salva h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.salva-data { color: var(--grafite); font-size: 15px; }
+.salva .preco { margin-top: 8px; font-size: 27px; }
+.salva-situacao { font-size: 15px; font-weight: 600; }
+.salva-situacao.ok { color: var(--verde); }
+.salva-aviso { font-size: 15px; font-weight: 600; color: var(--aviso); }
+.salva-aviso.erro { color: var(--erro); }
+.salva-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 10px; }
+.salva-acoes p { flex-basis: 100%; font-weight: 550; }
+.salva form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; width: 100%; }
+.salva form .campo { flex: 1 1 100%; }
+.salva-pecas { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px 8px; }
+.salva-pecas li { display: grid; align-content: start; gap: 2px; font-size: 13px; line-height: 1.35; text-align: center; }
+.salvas.esperando { display: grid; gap: 24px; }
+.salvas.esperando i { height: 210px; }
+.sua-conta p { margin-top: 8px; color: var(--grafite); overflow-wrap: anywhere; }
+
+/* Créditos */
+.lista-de-creditos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 8px 40px; margin-top: 16px; }
+.lista-de-creditos li { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 16px; padding: 8px 0; border-top: 1px solid var(--linha); }
+.lista-de-creditos .inteira { width: 120px; height: 90px; object-fit: cover; }
+.lista-de-creditos p { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.lista-de-creditos .credito { color: var(--grafite); font-size: 15px; }
+
+@media (max-width: 1240px) {
+  .salva { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .entrar main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 30vh auto; }
+  .entrar-formulario { padding: 32px 20px 48px; width: min(100%, 520px); }
+  .pagina { padding-top: 36px; }
+  .salva-pecas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

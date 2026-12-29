@@ -1,0 +1,48 @@
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router'
+import { useConta } from '../conta/conta'
+import { caminhoDoMontador } from '../montador/ultimaMontagem'
+import Marca from './Marca'
+import { avisar } from './recado'
+
+// Cabeçalho de todas as telas. No celular vira um menu; children são as ações da tela.
+export default function Topo({ sobreFoto = false, children }) {
+  const { conta, sair } = useConta()
+  const { pathname, search } = useLocation()
+  const [aberto, setAberto] = useState(false)
+  useEffect(() => setAberto(false), [pathname, search])
+
+  // Quem entra no meio de uma montagem volta para ela com as peças
+  const estado = pathname.startsWith('/montador') ? { voltar: pathname + search } : undefined
+
+  return (
+    <header className={`topo ${sobreFoto ? 'sobre-foto' : ''}`}>
+      <Link to="/" className="marca"><Marca />Montador de PC</Link>
+      <button type="button" className="topo-menu" aria-expanded={aberto} aria-controls="menu" onClick={() => setAberto(a => !a)}>
+        {aberto ? 'Fechar' : 'Menu'}
+      </button>
+      <div id="menu" className={`menu ${aberto ? 'aberto' : ''}`}>
+        <nav aria-label="Principal">
+          <NavLink to={caminhoDoMontador()}>Montador</NavLink>
+          <Link to="/#prontas" onClick={() => setAberto(false)}>Montagens prontas</Link>
+          {conta && <NavLink to="/minhas-montagens">Minhas montagens</NavLink>}
+        </nav>
+        {children && <div className="topo-acoes">{children}</div>}
+        <div className="topo-conta">
+          {conta === null && (
+            <>
+              <Link to="/entrar" state={estado}>Entrar</Link>
+              <Link to="/criar-conta" state={estado} className="botao segundo pequeno">Criar conta</Link>
+            </>
+          )}
+          {conta && (
+            <>
+              <span className="topo-nome">{conta.nome}</span>
+              <button type="button" onClick={() => sair().catch(e => avisar(e.message))}>Sair</button>
+            </>
+          )}
+        </div>
+      </div>
+    </header>
+  )
+}

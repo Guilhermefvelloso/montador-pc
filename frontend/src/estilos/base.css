@@ -1,0 +1,72 @@
+/* As decisões de cor, letra e espaço estão em docs/visual.md. */
+:root {
+  --bancada: #e6e9e8;
+  --folha: #fff;
+  --tinta: #101312;
+  --grafite: #56605d;
+  --linha: #cbd2cf;
+  --verde: #007045;
+  --verde-forte: #00573a;
+  --sobre-verde: #fff;
+  --erro: #b3261e;
+  --aviso: #855000;
+  --margem: clamp(20px, 3.4vw, 48px);
+  --borda: max(var(--margem), (100vw - 1824px) / 2);
+  --topo: 64px;
+  --resumo: 84px;
+  color: var(--tinta);
+  background: var(--bancada);
+  font: 400 16px/1.5 'Archivo Variable', system-ui, sans-serif;
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Só o PC, a capa e o que fica por cima deles */
+.no-preto, .palco, .lateral, .capa, .topo.sobre-foto {
+  --tinta: #fff;
+  --grafite: #a7b1ad;
+  --linha: #333a37;
+  --verde: #35c98b;
+  --verde-forte: #5bdaa5;
+  --sobre-verde: #000;
+  --erro: #ff8a80;
+  --aviso: #f2b544;
+  color: var(--tinta);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, dl, dd, ul, figure, fieldset { margin: 0; padding: 0; }
+body { min-width: 320px; }
+ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+img, svg { display: block; }
+img { max-width: 100%; }
+button, input, select, output { font: inherit; color: inherit; letter-spacing: inherit; }
+button { background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+a { color: inherit; }
+small { font-size: 13px; }
+main:focus { outline: none; }
+
+h1, h2, h3, .marca, .preco { font-stretch: 125%; font-weight: 800; letter-spacing: -.02em; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: clamp(33px, 3.6vw, 48px); }
+h2 { font-size: clamp(27px, 2.6vw, 36px); }
+h3 { font-size: 27px; }
+.preco { font-size: 21px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+p { text-wrap: pretty; }
+
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 2px; }
+.palco :focus-visible, .lateral :focus-visible, .capa :focus-visible { outline-color: #fff; }
+::selection { background: var(--verde); color: var(--sobre-verde); }
+
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular-para { position: fixed; z-index: 20; top: 8px; left: 8px; padding: 12px 18px; background: var(--folha); font-weight: 650; transform: translateY(-80px); }
+.pular-para:focus { transform: none; }
+
+@media (max-width: 620px) {
+  :root { --topo: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
+}

@@ -1,13 +1,26 @@
-# Fotos das peças
+# Fotos do site
 
-`creditos.json` guarda o endereço, o autor e a licença das fotos do Wikimedia Commons.
-Elas são carregadas de lá, e o crédito aparece no site porque as licenças pedem.
+As fotos `.webp` desta pasta vieram do Wikimedia Commons e já estão prontas: fundo removido, mesma margem, mesma sombra e a mesma luz. O nome do arquivo é o código da peça.
+
+Em `creditos.json` estão o autor, o endereço da foto original, a licença e o que foi mudado. O crédito aparece na página da peça e em "Créditos das fotos", porque as licenças pedem. A foto recortada continua com a licença da original.
+
+`capa.webp`, `pc-montado.webp` e `entrar.webp` são fotos inteiras, usadas na página inicial, no montador e no login.
 
 ## Usar uma foto sua
 
-Salve aqui a foto com o **código da peça** no nome, por exemplo `gigabyte-rtx-2060.jpg`.
-Ela passa na frente da foto do Wikimedia.
+1. Crie a pasta `minhas` aqui dentro.
+2. Salve nela a foto com o **código da peça** no nome, por exemplo `minhas/gigabyte-rtx-2060.jpg`.
 
-- O código aparece em `/api/pecas` e no endereço da página quando a peça é escolhida.
+Ela passa na frente da foto do Commons e aparece sem crédito.
+
+- O código está em `/api/pecas` e no endereço da página da peça.
 - Formatos: jpg, png, webp ou avif.
+- Fica melhor sem fundo, em png ou webp, com 1200 x 900 pixels e uma folga em volta.
 - Use fotos suas ou que você tenha permissão para usar.
+
+## Trocar ou acrescentar uma foto do Commons
+
+1. Salve a foto aqui como `<código da peça>.webp`, com 1200 x 900 pixels e fundo transparente.
+2. Acrescente a peça em `creditos.json`, com o autor, a página, a licença e o que você mudou.
+
+Peça sem foto mostra a imagem do modelo 3D, que fica em `frontend/public/pecas`, com o aviso "Imagem ilustrativa".

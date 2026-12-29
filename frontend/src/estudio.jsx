@@ -4,9 +4,7 @@ import { Bounds, Environment, Lightformer } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { createRoot } from 'react-dom/client'
 import * as THREE from 'three'
-import '@fontsource/barlow/600.css'
-import '@fontsource/barlow-semi-condensed/500.css'
-import '@fontsource/barlow-semi-condensed/700.css'
+import '@fontsource-variable/archivo/standard.css'
 import { buscar } from './api/http'
 import Caixa3D from './montador/cena/Caixa3D'
 import { Chip, Fonte3D, Pente, PlacaDeVideo3D, SsdM2, SsdSata } from './montador/cena/Pecas3D'
@@ -37,7 +35,7 @@ function Peca({ peca }) {
 }
 
 const codigo = new URLSearchParams(window.location.search).get('peca')
-await Promise.all(['500', '700'].map(p => document.fonts.load(`${p} 20px "Barlow Semi Condensed"`)))
+await Promise.all(['500', '700'].map(p => document.fonts.load(`${p} 20px "Archivo Variable"`)))
 const peca = await buscar(`/pecas/${codigo}`)
 
 createRoot(document.getElementById('root')).render(

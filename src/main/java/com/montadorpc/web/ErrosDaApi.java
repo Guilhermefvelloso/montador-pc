@@ -6,9 +6,12 @@ import java.util.TreeMap;
 
 import com.montadorpc.conta.MuitasTentativasException;
 import org.springframework.beans.TypeMismatchException;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
+import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -41,6 +44,12 @@ class ErrosDaApi extends ResponseEntityExceptionHandler {
             422, "Não deu para usar os dados",
             429, "Muitas tentativas",
             500, "Erro no servidor");
+
+    private final Resource tela;
+
+    ErrosDaApi(@Value("classpath:/static/index.html") Resource tela) {
+        this.tela = tela;
+    }
 
     @ExceptionHandler
     ResponseEntity<Object> senhaErrada(BadCredentialsException e, WebRequest pedido) {
@@ -118,9 +127,13 @@ class ErrosDaApi extends ResponseEntityExceptionHandler {
         return responder(e, status, "Este endereço não aceita " + e.getMethod() + ".", cabecalhos, pedido);
     }
 
+    /** Quem digitou um endereço errado no navegador vê a tela "não encontrada" do site, também com 404. */
     @Override
     protected ResponseEntity<Object> handleNoResourceFoundException(NoResourceFoundException e,
             HttpHeaders cabecalhos, HttpStatusCode status, WebRequest pedido) {
+        if (Paginas.pediuUmaTela(e.getResourcePath(), pedido) && tela.exists()) {
+            return ResponseEntity.status(status).contentType(MediaType.TEXT_HTML).body(tela);
+        }
         return responder(e, status, "O endereço \"/" + e.getResourcePath() + "\" não existe.", cabecalhos, pedido);
     }
 

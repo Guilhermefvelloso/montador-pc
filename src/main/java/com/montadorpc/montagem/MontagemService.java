@@ -3,6 +3,8 @@ package com.montadorpc.montagem;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 import com.montadorpc.peca.Catalogo;
 import com.montadorpc.peca.Peca;
@@ -38,6 +40,15 @@ public class MontagemService {
                     .toList();
             return new OpcaoResponse(PecaResponse.de(peca), Situacao.de(problemas), problemas);
         }).toList();
+    }
+
+    public List<MontagemProntaResponse> prontas() {
+        MontagemPronta[] prontas = MontagemPronta.values();
+        List<MontagemGuardada> conferidas = conferirGuardadas(Stream.of(prontas).map(MontagemPronta::selecao).toList());
+        return IntStream.range(0, prontas.length)
+                .mapToObj(i -> new MontagemProntaResponse(prontas[i].nome(), prontas[i].para(),
+                        conferidas.get(i).montagem()))
+                .toList();
     }
 
     /**
