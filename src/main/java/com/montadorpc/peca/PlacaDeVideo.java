@@ -9,7 +9,7 @@ import jakarta.persistence.Entity;
 
 @Entity
 @DiscriminatorValue("PLACA_DE_VIDEO")
-public class PlacaDeVideo extends Peca {
+public class PlacaDeVideo extends Peca implements ComPassmark {
 
     @Column(name = "vram_gb")
     private Integer vramGb;
@@ -19,15 +19,18 @@ public class PlacaDeVideo extends Peca {
     /** Comprimento típico; varia conforme a marca que fabrica. */
     private Integer comprimentoMm;
 
+    private Integer passmark;
+
     protected PlacaDeVideo() {
     }
 
     public PlacaDeVideo(String codigo, String nome, String marca, BigDecimal preco, int vramGb,
-                        int consumoWatts, int comprimentoMm) {
+                        int consumoWatts, int comprimentoMm, int passmark) {
         super(codigo, nome, marca, preco);
         this.vramGb = vramGb;
         this.consumoWatts = consumoWatts;
         this.comprimentoMm = comprimentoMm;
+        this.passmark = passmark;
     }
 
     @Override
@@ -43,11 +46,20 @@ public class PlacaDeVideo extends Peca {
                 new Especificacao("Comprimento", comprimentoMm + " mm"));
     }
 
+    public int getVramGb() {
+        return vramGb;
+    }
+
     public int getComprimentoMm() {
         return comprimentoMm;
     }
 
     public int getConsumoWatts() {
         return consumoWatts;
+    }
+
+    @Override
+    public int getPassmark() {
+        return passmark;
     }
 }

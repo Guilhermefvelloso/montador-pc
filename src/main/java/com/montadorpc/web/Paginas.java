@@ -13,7 +13,7 @@ import org.springframework.web.context.request.WebRequest;
 class Paginas {
 
     @GetMapping({"/montador", "/montador/{tipo}", "/montador/{tipo}/{codigo}",
-            "/entrar", "/criar-conta", "/minhas-montagens", "/creditos"})
+            "/por-orcamento", "/entrar", "/criar-conta", "/minhas-montagens", "/creditos"})
     String tela() {
         return "forward:/index.html";
     }

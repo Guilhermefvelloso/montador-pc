@@ -73,7 +73,7 @@ public class MontagemService {
         }).toList();
     }
 
-    private MontagemResponse conferir(Montagem montagem) {
+    public MontagemResponse conferir(Montagem montagem) {
         return MontagemResponse.de(montagem, verificador.verificar(montagem));
     }
 

@@ -8,6 +8,7 @@ export default function Rodape() {
       <p className="marca"><Marca />Montador de PC</p>
       <nav aria-label="Rodapé">
         <Link to={caminhoDoMontador()}>Montador</Link>
+        <Link to="/por-orcamento">Por orçamento</Link>
         <Link to="/#prontas">Montagens prontas</Link>
         <Link to="/minhas-montagens">Minhas montagens</Link>
         <Link to="/creditos">Créditos das fotos</Link>

@@ -8,6 +8,7 @@ import { useBusca } from '../montador/hooks/useBusca'
 import { enderecoDe, selecaoDe } from '../montador/hooks/useSelecao'
 import { brl, nomeComKits, pecaDe, TIPOS } from '../montador/tipos'
 import { caminhoDoMontador, temMontagemAberta } from '../montador/ultimaMontagem'
+import FormularioDoOrcamento from '../orcamento/FormularioDoOrcamento'
 
 export default function Inicio() {
   useTitulo(null)
@@ -30,10 +31,23 @@ export default function Inicio() {
         </main>
         <Credito nome="capa" />
       </div>
+      <PeloValor />
       <Prontas />
       <Conferencias />
       <Rodape />
     </>
+  )
+}
+
+function PeloValor() {
+  return (
+    <section className="pelo-valor" aria-labelledby="valor-titulo">
+      <div className="pelo-valor-topo">
+        <h2 id="valor-titulo">Quanto você quer gastar?</h2>
+        <p>O site escolhe um PC completo que cabe no valor. Depois você troca o que quiser.</p>
+      </div>
+      <FormularioDoOrcamento />
+    </section>
   )
 }
 

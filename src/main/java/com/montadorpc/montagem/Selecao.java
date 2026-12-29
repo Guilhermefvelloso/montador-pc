@@ -15,13 +15,15 @@ public record Selecao(
         String placaMae,
         String memoria,
         @Min(value = 1, message = "Escolha pelo menos 1 kit de memória.")
-        @Max(value = 4, message = "Escolha no máximo 4 kits de memória.")
+        @Max(value = Selecao.MAXIMO_DE_KITS, message = "Escolha no máximo 4 kits de memória.")
         Integer kits,
         String placaDeVideo,
         String armazenamento,
         String fonte,
         String gabinete,
         String ventoinha) {
+
+    public static final int MAXIMO_DE_KITS = 4;
 
     public Selecao {
         kits = kits == null ? 1 : kits;

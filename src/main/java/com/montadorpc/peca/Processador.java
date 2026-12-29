@@ -9,7 +9,7 @@ import jakarta.persistence.Entity;
 
 @Entity
 @DiscriminatorValue("PROCESSADOR")
-public class Processador extends Peca {
+public class Processador extends Peca implements ComPassmark {
 
     private String soquete;
     private Integer nucleos;
@@ -23,12 +23,14 @@ public class Processador extends Peca {
     @Column(name = "chipsets_bios")
     private String chipsetsBios;
 
+    private Integer passmark;
+
     protected Processador() {
     }
 
     public Processador(String codigo, String nome, String marca, BigDecimal preco, String soquete,
                        int nucleos, int threads, boolean videoIntegrado, int consumoWatts,
-                       String chipsetsBios) {
+                       String chipsetsBios, int passmark) {
         super(codigo, nome, marca, preco);
         this.soquete = soquete;
         this.nucleos = nucleos;
@@ -36,6 +38,7 @@ public class Processador extends Peca {
         this.videoIntegrado = videoIntegrado;
         this.consumoWatts = consumoWatts;
         this.chipsetsBios = chipsetsBios;
+        this.passmark = passmark;
     }
 
     public boolean podePrecisarDeBios(String chipset) {
@@ -66,5 +69,10 @@ public class Processador extends Peca {
 
     public int getConsumoWatts() {
         return consumoWatts;
+    }
+
+    @Override
+    public int getPassmark() {
+        return passmark;
     }
 }

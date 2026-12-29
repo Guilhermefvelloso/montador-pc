@@ -8,6 +8,7 @@ import './estilos/inicio.css'
 import './estilos/montador.css'
 import './estilos/vitrine.css'
 import './estilos/paginas.css'
+import './estilos/orcamento.css'
 import { roteador } from './App'
 import ProvedorDaConta from './conta/ProvedorDaConta'
 

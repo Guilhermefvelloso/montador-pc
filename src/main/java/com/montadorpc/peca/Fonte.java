@@ -10,6 +10,10 @@ import jakarta.persistence.Entity;
 @DiscriminatorValue("FONTE")
 public class Fonte extends Peca {
 
+    /** Os selos 80 Plus que desperdiçam menos energia. */
+    private static final List<String> SELOS_ECONOMICOS =
+            List.of("80 Plus Gold", "80 Plus Platinum", "80 Plus Titanium");
+
     private Integer potenciaWatts;
     private String certificacao;
 
@@ -33,6 +37,10 @@ public class Fonte extends Peca {
         return List.of(
                 new Especificacao("Potência", potenciaWatts + " W"),
                 new Especificacao("Selo", certificacao));
+    }
+
+    public boolean ehEconomica() {
+        return SELOS_ECONOMICOS.contains(certificacao);
     }
 
     public int getPotenciaWatts() {

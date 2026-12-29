@@ -13,6 +13,7 @@ public final class TodasAsRegras {
     public static List<RegraDeCompatibilidade> lista() {
         return List.of(new SoqueteRegra(), new BiosRegra(), new TipoDeMemoriaRegra(),
                 new SlotsDeMemoriaRegra(), new CapacidadeDeMemoriaRegra(), new PotenciaDaFonteRegra(),
-                new VelocidadeDoSsdRegra(), new TamanhoDaPlacaMaeRegra(), new ComprimentoDoVideoRegra());
+                new VelocidadeDoSsdRegra(), new TamanhoDaPlacaMaeRegra(), new ComprimentoDoVideoRegra(),
+                new VentilacaoRegra());
     }
 }

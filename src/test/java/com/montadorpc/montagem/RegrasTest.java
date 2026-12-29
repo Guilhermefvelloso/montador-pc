@@ -126,12 +126,12 @@ class RegrasTest {
 
     private static Montagem completa() {
         return new Montagem(cpu("AM4", 76, false, null), placa(), memoria("DDR4", 2, 8), 1,
-                new PlacaDeVideo("gpu", "GPU", "X", CEM, 6, 160, 240), ssd("NVMe", 3), fonte(550),
+                new PlacaDeVideo("gpu", "GPU", "X", CEM, 6, 160, 240, 14000), ssd("NVMe", 3), fonte(550),
                 gabinete("Micro-ATX", 330), null);
     }
 
     private static Processador cpu(String soquete, int watts, boolean video, String bios) {
-        return new Processador("cpu", "CPU", "X", CEM, soquete, 6, 12, video, watts, bios);
+        return new Processador("cpu", "CPU", "X", CEM, soquete, 6, 12, video, watts, bios, 19000);
     }
 
     private static PlacaMae placa() {

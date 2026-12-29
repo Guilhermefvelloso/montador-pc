@@ -79,6 +79,8 @@ Um momento só: **o PC ligando**. A parte escolhida acende em meio segundo e, na
 │ Escolha as peças e veja na hora se elas encaixam...          │
 │ [Montar meu PC]  Ver montagens prontas        Foto: autor    │
 ├──────────────────────────────────────────────────────────────┤
+│ Quanto você quer gastar?    R$ [      ]  (•) uso ( ) ( ) [Sugerir]│  folha
+├──────────────────────────────────────────────────────────────┤
 │ Três montagens para começar                                  │  bancada
 │ ┌ as peças da   ┐ ┌ as peças da   ┐ ┌ as peças da   ┐        │
 │ │ montagem em   │ │ montagem em   │ │ montagem em   │        │
@@ -94,7 +96,32 @@ Um momento só: **o PC ligando**. A parte escolhida acende em meio segundo e, na
 └──────────────────────────────────────────────────────────────┘
 ```
 
+A página mostra três jeitos de começar, na ordem de quanto a pessoa decide sozinha: escolher tudo, dizer só o valor ou abrir uma pronta.
+
 As três montagens não são cartões: são três bancadas com todas as peças arrumadas em esquadro, como em foto de oficina, e as linhas de texto alinhadas entre elas. As posições em `inicio.css` foram medidas para essas peças. Se uma peça mudar em `MontagemPronta.java`, confira lá.
+
+### Por orçamento, `/por-orcamento`
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│ ◣ Montador de PC  Montador  Por orçamento  Montagens prontas │
+├───────────────────┬──────────────────────────────────────────┤
+│ Quanto você       │ Um PC para jogos pesados                 │
+│ quer gastar?      │ Por que estas peças, em uma frase        │
+│ [R$ 5.000       ] │                                          │
+│ Para que vai usar │  ┌ a peça que mais ┐  foto  nome      R$ │
+│ ( ) Jogos leves   │  │ conta para esse │  foto  nome      R$ │
+│ (•) Jogos pesados │  │ uso, bem grande │  foto  nome      R$ │
+│ ( ) Estudo e ...  │  └                 ┘  foto  nome      R$ │
+│ [Sugerir montagem]│  nome, fatos e R$     foto  nome      R$ │
+├───────────────────┴──────────────────────────────────────────┤
+│ R$ total   Sobram R$ 10,80                [Abrir no montador]│
+└──────────────────────────────────────────────────────────────┘
+```
+
+Pergunta na folha, resposta na bancada, tudo na mesma tela no computador. O tamanho da foto diz o que pesou na escolha: a placa de vídeo nos jogos, o processador no estudo e trabalho. As outras peças vêm em lista, porque o que importa nelas é o preço e a ordem.
+
+Enquanto não há resposta, ou quando o dinheiro não dá, o lado direito é o palco preto com o PC apagado. Quando não dá, a tela diz o valor mínimo e o botão já refaz a conta com ele. A barra de baixo é a do montador e só aparece com uma montagem.
 
 ### Montador, `/montador`
 
@@ -165,8 +192,8 @@ Frase curta, voz ativa e nome igual do começo ao fim: quem clica em "Salvar mon
 
 ## Celular e acessibilidade
 
-- 1240 px para baixo: a barra de resumo encurta os textos.
-- 1100 px para baixo: o topo vira menu, o palco vai para cima, as peças viram lista na ordem de montagem e o resumo ocupa duas linhas.
+- 1240 px para baixo: o topo vira menu e a barra de resumo encurta os textos.
+- 1100 px para baixo: o palco vai para cima, as peças viram lista na ordem de montagem e o resumo ocupa duas linhas.
 - 620 px para baixo: uma coluna, e consumo e fonte recomendada ficam em uma linha própria do resumo.
 - Nada rola para o lado, de 320 a 2560 px.
 - Área de toque mínima de 44 px.

@@ -19,13 +19,12 @@ class CapacidadeDeMemoriaRegra implements RegraDeCompatibilidade {
         if (m.memoria() == null || m.placaMae() == null) {
             return Optional.empty();
         }
-        int total = m.memoria().capacidadeGb() * m.kitsDeMemoria();
-        if (total <= m.placaMae().getMemoriaMaximaGb()) {
+        if (m.memoriaGb() <= m.placaMae().getMemoriaMaximaGb()) {
             return Optional.empty();
         }
         return Optional.of(Problema.erro("Memória acima do limite",
                 "São %d GB e a placa-mãe aceita até %d GB."
-                        .formatted(total, m.placaMae().getMemoriaMaximaGb()),
+                        .formatted(m.memoriaGb(), m.placaMae().getMemoriaMaximaGb()),
                 TipoPeca.MEMORIA, TipoPeca.PLACA_MAE));
     }
 }

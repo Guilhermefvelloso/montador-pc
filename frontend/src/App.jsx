@@ -10,6 +10,7 @@ import Entrar from './paginas/Entrar'
 import Inicio from './paginas/Inicio'
 import MinhasMontagens from './paginas/MinhasMontagens'
 import { NaoEncontrada, Quebrou } from './paginas/NaoEncontrada'
+import PorOrcamento from './paginas/PorOrcamento'
 
 // Tela nova: acrescente aqui e no Paginas.java, para o endereço também abrir direto pelo Java.
 export const roteador = createBrowserRouter([
@@ -27,6 +28,7 @@ export const roteador = createBrowserRouter([
           { path: ':tipo/:codigo', element: <PaginaDaPeca /> },
         ],
       },
+      { path: '/por-orcamento', element: <PorOrcamento /> },
       { path: '/entrar', element: <Entrar /> },
       { path: '/criar-conta', element: <Entrar criando /> },
       { path: '/minhas-montagens', element: <MinhasMontagens /> },

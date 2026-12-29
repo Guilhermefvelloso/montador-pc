@@ -25,6 +25,7 @@ Comprar peça que não encaixa é um erro caro. O montador confere cada escolha,
 
 - **PC montado em foto real:** a foto começa apagada, e cada parte acende quando a peça é escolhida. Cada peça fica ao lado do lugar dela, e clicar em uma parte do PC leva à peça.
 - **Três montagens prontas:** entrada, intermediária e avançada, completas e já conferidas. Abrem no montador para trocar o que quiser.
+- **PC por orçamento:** você diz quanto quer gastar e para quê, e o site sugere um PC completo que cabe no valor, com o motivo das escolhas. Se o dinheiro não dá, ele diz a partir de quanto dá.
 - **Vitrine com fotos reais:** foto grande, o que importa em cada peça, filtro por marca, ordem por preço e o aviso de compatibilidade antes da escolha.
 - **Motivo explicado:** em vez de só bloquear, o sistema diz o porquê, como "O processador usa soquete AM5 e a placa-mãe é AM4", e leva para as peças que resolvem.
 - **Cálculo da fonte:** estima o consumo e recomenda a potência com folga.
@@ -37,8 +38,12 @@ Comprar peça que não encaixa é um erro caro. O montador confere cada escolha,
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/inicio.webp" alt="Página inicial, com a foto de um PC iluminado e o botão Montar meu PC"/><br/><b>Página inicial</b><br/>Leva ao montador ou a uma das três montagens prontas.</td>
+    <td width="50%"><img src="docs/inicio.webp" alt="Página inicial, com a foto de um PC iluminado e o botão Montar meu PC"/><br/><b>Página inicial</b><br/>Leva ao montador, ao PC por orçamento ou a uma montagem pronta.</td>
+    <td width="50%"><img src="docs/orcamento.webp" alt="Pedido de um PC de 5 mil reais para jogos pesados e a montagem sugerida, com o motivo, os preços e quanto sobrou"/><br/><b>Por orçamento</b><br/>Um PC completo que cabe no valor, e por que essas peças.</td>
+  </tr>
+  <tr>
     <td width="50%"><img src="docs/vitrine.webp" alt="Vitrine de placas de vídeo, com duas peças grandes, preço e o aviso de que encaixam"/><br/><b>Vitrine</b><br/>Cada peça diz se encaixa no que já foi escolhido.</td>
+    <td width="50%"><img src="docs/peca.webp" alt="Página de uma placa de vídeo, com foto grande, preço, medidas e se ela encaixa na montagem"/><br/><b>Página da peça</b><br/>Foto grande, o que decide a compra e se ela encaixa.</td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/problema.webp" alt="Montador com peças que não funcionam juntas e o motivo de cada problema"/><br/><b>Quando não encaixa</b><br/>O motivo aparece junto do PC, com o link para trocar a peça.</td>
@@ -51,6 +56,14 @@ Comprar peça que não encaixa é um erro caro. O montador confere cada escolha,
 </p>
 
 O porquê de cada cor, letra e tela está em [`docs/visual.md`](docs/visual.md).
+
+## Como o site monta por orçamento
+
+1. Procura o PC mais barato que atende o mínimo do uso escolhido. Esse é o valor mínimo que aparece quando o dinheiro não dá.
+2. Gasta o que sobra em uma melhoria por vez, na ordem que faz diferença naquele uso. Em jogos pesados, a placa de vídeo vem primeiro; em estudo e trabalho, o SSD e o processador.
+3. Cada tentativa passa pelo mesmo `Verificador` do montador. O que é incompatível, incompleto ou acima do valor nem entra na conta, e aviso só passa quando não há opção sem ele.
+
+A força de processadores e placas de vídeo vem de médias públicas do PassMark, e só serve para pôr as peças em ordem: o site não promete FPS. Os números e os links estão em [`docs/fontes.md`](docs/fontes.md).
 
 ## Regras de compatibilidade
 
@@ -102,6 +115,7 @@ A documentação interativa fica em <http://localhost:8080/swagger-ui.html>.
 | GET | `/api/montagem?processador=...&placaMae=...` | Confere a montagem |
 | GET | `/api/montagem/opcoes/{tipo}?...` | Diz quais peças de um tipo servem na montagem |
 | GET | `/api/montagem/prontas` | Mostra as três montagens prontas, com o preço atual |
+| GET | `/api/montagem/sugestao?orcamento=5000&uso=JOGOS_PESADOS` | Sugere uma montagem completa que cabe no valor |
 | POST | `/api/conta` | Cria a conta e já entra nela |
 | POST | `/api/conta/exclusao` | Apaga a conta e as montagens dela, confirmando a senha |
 | GET, POST, DELETE | `/api/sessao` | Diz quem está logado, entra e sai |
@@ -130,19 +144,21 @@ montador-pc/
 ├── src/main/java/com/montadorpc/
 │   ├── peca/          catálogo: um tipo de peça por classe
 │   ├── montagem/      verificação, com uma classe por regra em regras/, e montagens prontas
+│   ├── sugestao/      montagem por orçamento
 │   ├── conta/         cadastro, login e sessão
 │   ├── salvas/        montagens guardadas na conta
 │   └── web/           segurança, endereços das telas e formato dos erros
 ├── src/main/resources/db/migration/   tabelas e catálogo inicial (Flyway)
 ├── frontend/          telas em React, compiladas para dentro do Java
-│   ├── src/paginas/         página inicial, login, "Minhas montagens" e créditos
+│   ├── src/paginas/         página inicial, por orçamento, login, "Minhas montagens" e créditos
 │   ├── src/montador/        o montador, a vitrine e a página da peça
 │   │   └── cena/            o PC em 3D (Three.js)
+│   ├── src/orcamento/       o formulário de quanto gastar e para quê
 │   ├── src/conta/           quem está logado e os formulários da conta
 │   ├── src/componentes/     o que várias telas usam: topo, foto, crédito, janela
 │   ├── src/estilos/         cores, letras e o desenho de cada tela
 │   └── src/fotos/           fotos das peças e o crédito de cada uma
-├── docs/              decisões do visual e prints
+├── docs/              decisões do visual, fontes dos dados e prints
 └── iniciar.bat
 ```
 

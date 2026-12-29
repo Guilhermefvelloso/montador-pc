@@ -55,6 +55,10 @@ public class Armazenamento extends Peca {
         return lista;
     }
 
+    public int getCapacidadeGb() {
+        return capacidadeGb;
+    }
+
     public Integer getPcieGeracao() {
         return pcieGeracao;
     }

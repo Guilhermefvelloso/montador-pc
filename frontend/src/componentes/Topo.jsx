@@ -24,6 +24,7 @@ export default function Topo({ sobreFoto = false, children }) {
       <div id="menu" className={`menu ${aberto ? 'aberto' : ''}`}>
         <nav aria-label="Principal">
           <NavLink to={caminhoDoMontador()}>Montador</NavLink>
+          <NavLink to="/por-orcamento">Por orçamento</NavLink>
           <Link to="/#prontas" onClick={() => setAberto(false)}>Montagens prontas</Link>
           {conta && <NavLink to="/minhas-montagens">Minhas montagens</NavLink>}
         </nav>

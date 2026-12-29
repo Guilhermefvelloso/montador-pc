@@ -75,6 +75,15 @@ public record Montagem(
                 : soma.add(memoria.getPreco().multiply(BigDecimal.valueOf(kitsDeMemoria - 1L)));
     }
 
+    public int memoriaGb() {
+        return memoria == null ? 0 : memoria.capacidadeGb() * kitsDeMemoria;
+    }
+
+    /** As que já vêm no gabinete mais as do pacote escolhido. */
+    public int ventoinhas() {
+        return (gabinete == null ? 0 : gabinete.getVentoinhas()) + (ventoinha == null ? 0 : ventoinha.getQuantidade());
+    }
+
     /** Consumo estimado em carga; zero enquanto não há processador nem placa de vídeo. */
     public int consumoWatts() {
         if (processador == null && placaDeVideo == null) {
