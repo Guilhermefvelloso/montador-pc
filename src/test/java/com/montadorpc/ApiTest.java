@@ -99,6 +99,29 @@ class ApiTest {
     }
 
     @Test
+    void kitQueNaoCabeNoGabineteDaAviso() throws Exception {
+        // o Kolink tem 6 lugares e já vem com 4 ventoinhas
+        mvc.perform(get("/api/montagem?gabinete=kolink-observatory-rgb&ventoinha=corsair-ll120-rgb"))
+                .andExpect(jsonPath("$.situacao").value("COM_AVISOS"))
+                .andExpect(jsonPath("$.problemas[0].titulo").value("As ventoinhas não cabem todas"))
+                .andExpect(jsonPath("$.problemas[0].mensagem")
+                        .value("O Observatory RGB tem lugar para 6 e já vem com 4. Do kit, só cabem 2."));
+        // o Focus G também tem 6, mas vem com 2
+        mvc.perform(get("/api/montagem?gabinete=fractal-focus-g&ventoinha=corsair-ll120-rgb"))
+                .andExpect(jsonPath("$.situacao").value("COMPATIVEL"));
+    }
+
+    @Test
+    void fonteRecomendadaSegueOMinimoDaFabricanteDaPlacaDeVideo() throws Exception {
+        // o consumo com folga pediria 550 W, e a Sapphire pede 750 W
+        mvc.perform(get("/api/montagem?processador=ryzen-5-5600g&placaDeVideo=sapphire-rx-9070-xt"
+                        + "&fonte=cooler-master-mpe-gold-650"))
+                .andExpect(jsonPath("$.fonteRecomendadaWatts").value(750))
+                .andExpect(jsonPath("$.situacao").value("COM_AVISOS"))
+                .andExpect(jsonPath("$.problemas[0].titulo").value("A fonte está no limite"));
+    }
+
+    @Test
     void errosExplicamOQueHouve() throws Exception {
         mvc.perform(get("/api/montagem?processador=nao-existe"))
                 .andExpect(status().isNotFound())

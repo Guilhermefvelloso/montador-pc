@@ -6,7 +6,7 @@ import Topo from '../componentes/Topo'
 import { useTitulo } from '../componentes/useTitulo'
 import { useBusca } from '../montador/hooks/useBusca'
 import { enderecoDe, selecaoDe } from '../montador/hooks/useSelecao'
-import { brl, nomeComKits, pecaDe, TIPOS } from '../montador/tipos'
+import { brl, kitsDe, nomeComKits, pecaDe, TIPOS } from '../montador/tipos'
 import { caminhoDoMontador, temMontagemAberta } from '../montador/ultimaMontagem'
 import FormularioDoOrcamento from '../orcamento/FormularioDoOrcamento'
 
@@ -79,7 +79,9 @@ function Pronta({ pronta: { nome, para, montagem } }) {
   return (
     <article className="pronta">
       <Link className="arranjo" to={abrir} tabIndex={-1} aria-hidden="true">
-        {montagem.pecas.map(p => <span key={p.codigo} className={`no-arranjo ${p.tipo}`}><Foto peca={p} /></span>)}
+        {montagem.pecas.flatMap(p => Array.from({ length: kitsDe(montagem, p) }, (_, i) => (
+          <span key={`${p.codigo}-${i}`} className={`no-arranjo ${p.tipo}`} style={{ '--n': i }}><Foto peca={p} /></span>
+        )))}
       </Link>
       <h3>{nome}</h3>
       <p className="pronta-para">{para}</p>
@@ -106,9 +108,9 @@ const CONFERE = [
   ['Processador e placa-mãe', 'Mesmo soquete, e o chipset aceita o processador.'],
   ['Memória', 'O tipo certo, quantos pentes cabem e o máximo que a placa aceita.'],
   ['Placa de vídeo', 'Se o comprimento cabe no gabinete.'],
-  ['Fonte', 'Se a potência dá conta do consumo, com folga.'],
+  ['Fonte', 'Se dá conta do consumo com folga e do mínimo que a placa de vídeo pede.'],
   ['SSD', 'Se a placa-mãe aproveita a velocidade dele.'],
-  ['Gabinete e ventoinhas', 'Se a placa-mãe cabe e se o ar circula.'],
+  ['Gabinete e ventoinhas', 'Se a placa-mãe e as ventoinhas cabem e se o ar circula.'],
 ]
 const EXEMPLO = 'processador=core-i5-12400f&placaMae=asus-tuf-b450-plus'
 

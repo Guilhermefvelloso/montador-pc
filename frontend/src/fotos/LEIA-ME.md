@@ -22,5 +22,6 @@ Ela passa na frente da foto do Commons e aparece sem crédito.
 
 1. Salve a foto aqui como `<código da peça>.webp`, com 1200 x 900 pixels e fundo transparente.
 2. Acrescente a peça em `creditos.json`, com o autor, a página, a licença e o que você mudou.
+3. Se a foto não for exatamente da peça, ou mostrar algo que não vem com ela, diga isso em `nota`. A frase aparece junto do crédito.
 
 Peça sem foto mostra a imagem do modelo 3D, que fica em `frontend/public/pecas`, com o aviso "Imagem ilustrativa".

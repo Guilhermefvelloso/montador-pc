@@ -14,6 +14,6 @@ public final class TodasAsRegras {
         return List.of(new SoqueteRegra(), new BiosRegra(), new TipoDeMemoriaRegra(),
                 new SlotsDeMemoriaRegra(), new CapacidadeDeMemoriaRegra(), new PotenciaDaFonteRegra(),
                 new VelocidadeDoSsdRegra(), new TamanhoDaPlacaMaeRegra(), new ComprimentoDoVideoRegra(),
-                new VentilacaoRegra());
+                new VentilacaoRegra(), new LugarParaVentoinhasRegra());
     }
 }

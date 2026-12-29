@@ -24,16 +24,17 @@
 .pronta-pe .preco { font-size: clamp(21px, 1.75vw, 27px); }
 
 /* As peças arrumadas em esquadro, como em foto de bancada. x e y são o centro da foto, w a largura.
+   Com mais de um kit de memória, cada pente desce um passo.
    Os números foram medidos para as peças de cada montagem: se trocar uma peça em MontagemPronta.java, confira aqui. */
 .arranjo { position: relative; display: block; aspect-ratio: 100 / 92; }
-.no-arranjo { position: absolute; left: var(--x); top: var(--y); width: var(--w); translate: -50% -50%; }
+.no-arranjo { position: absolute; left: var(--x); top: calc(var(--y) + var(--n) * var(--passo, 0%)); width: var(--w); translate: -50% -50%; }
 .pronta:nth-child(1) {
   .GABINETE { --x: 27%; --y: 24.9%; --w: 79.1%; }
   .PLACA_MAE { --x: 81.2%; --y: 24.9%; --w: 70.7%; }
   .FONTE { --x: 21.3%; --y: 80.7%; --w: 66.9%; }
   .PROCESSADOR { --x: 55.9%; --y: 79.1%; --w: 37.8%; }
-  .MEMORIA { --x: 84.5%; --y: 71%; --w: 38%; }
-  .ARMAZENAMENTO { --x: 84.5%; --y: 92.5%; --w: 38%; }
+  .MEMORIA { --x: 84.5%; --y: 65.5%; --w: 38%; --passo: 14.6%; }
+  .ARMAZENAMENTO { --x: 84.5%; --y: 95.2%; --w: 38%; }
 }
 .pronta:nth-child(2) {
   .GABINETE { --x: 14.5%; --y: 33.7%; --w: 93.5%; }

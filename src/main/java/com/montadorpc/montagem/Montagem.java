@@ -94,9 +94,13 @@ public record Montagem(
                 + (placaDeVideo == null ? 0 : placaDeVideo.getConsumoWatts());
     }
 
-    /** Consumo com folga, arredondado para cima de 50 em 50 W. */
+    /**
+     * Consumo com folga, arredondado para cima de 50 em 50 W, e nunca abaixo do mínimo que a
+     * fabricante pede para a placa de vídeo.
+     */
     public int fonteRecomendadaWatts() {
-        return (int) Math.ceil(consumoWatts() * FOLGA / 50) * 50;
+        int comFolga = (int) Math.ceil(consumoWatts() * FOLGA / 50) * 50;
+        return placaDeVideo == null ? comFolga : Math.max(comFolga, placaDeVideo.getFonteMinimaWatts());
     }
 
     /**

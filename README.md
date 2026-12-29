@@ -28,7 +28,7 @@ Comprar peça que não encaixa é um erro caro. O montador confere cada escolha,
 - **PC por orçamento:** você diz quanto quer gastar e para quê, e o site sugere um PC completo que cabe no valor, com o motivo das escolhas. Se o dinheiro não dá, ele diz a partir de quanto dá.
 - **Vitrine com fotos reais:** foto grande, o que importa em cada peça, filtro por marca, ordem por preço e o aviso de compatibilidade antes da escolha.
 - **Motivo explicado:** em vez de só bloquear, o sistema diz o porquê, como "O processador usa soquete AM5 e a placa-mãe é AM4", e leva para as peças que resolvem.
-- **Cálculo da fonte:** estima o consumo e recomenda a potência com folga.
+- **Cálculo da fonte:** estima o consumo e recomenda a potência com folga, sem ficar abaixo do que a fabricante da placa de vídeo pede.
 - **Link da montagem:** a seleção fica no endereço da página, então dá para recarregar ou mandar para alguém.
 - **Minhas montagens:** com uma conta, dá para salvar, abrir, renomear e apagar montagens. O total usa sempre o preço atual e, se uma peça sair do catálogo, o site avisa qual falta. Montar e ver peças continua aberto, sem login.
 - **PC em 3D (opcional):** em "Ver em 3D", dá para girar o gabinete e ver cada peça entrar no lugar. Quando tudo encaixa, o PC liga: as ventoinhas giram e o RGB acende na cor que a pessoa escolher.
@@ -74,15 +74,18 @@ A força de processadores e placas de vídeo vem de médias públicas do PassMar
 | Tipo de memória | DDR4 ou DDR5, conforme a placa-mãe | Erro |
 | Slots | A quantidade de pentes cabe na placa-mãe | Erro |
 | Capacidade | O total de memória respeita o limite da placa-mãe | Erro |
-| Fonte | A potência cobre o consumo, com folga | Erro ou aviso |
+| Fonte | A potência cobre o consumo com folga e o mínimo que a placa de vídeo pede | Erro ou aviso |
 | Velocidade do SSD | O slot M.2 acompanha a geração PCIe do SSD | Aviso |
 | Tamanho da placa-mãe | O formato (ATX, Micro-ATX) cabe no gabinete | Erro |
 | Comprimento do vídeo | A placa de vídeo cabe no gabinete | Erro |
 | Ventilação | O gabinete tem ventoinha, dele ou de um kit | Aviso |
+| Lugar para ventoinhas | O kit cabe no gabinete, junto com as que já vêm nele | Aviso |
 
 Cada regra é uma classe que implementa `RegraDeCompatibilidade`. O Spring entrega todas ao `Verificador`, então criar uma regra nova não exige mexer nas que já existem.
 
-> O consumo é uma estimativa: máximo do processador + placa de vídeo + 75 W para o resto. A fonte recomendada soma 40% de folga. Os preços do catálogo são ilustrativos.
+> O consumo é uma estimativa: máximo do processador + placa de vídeo + 75 W para o resto. A fonte recomendada soma 40% de folga e nunca fica abaixo do mínimo que a fabricante pede para a placa de vídeo. Os preços do catálogo são ilustrativos.
+
+O tamanho e o consumo das placas de vídeo, e o espaço e os lugares para ventoinha dos gabinetes, foram conferidos nos sites das fabricantes. Os links estão em [`docs/fontes.md`](docs/fontes.md).
 
 ## Como rodar
 
@@ -170,7 +173,7 @@ Testes: `./mvnw test`
 
 As fotos vêm do [Wikimedia Commons](https://commons.wikimedia.org), com licenças livres, e ficam guardadas no projeto. Nas das peças, o fundo foi removido, e cada uma continua com a licença da original. O autor e a licença aparecem na página da peça e em "Créditos das fotos", no rodapé, e estão em [`creditos.json`](frontend/src/fotos/creditos.json). Valem também para as fotos que aparecem nos prints acima.
 
-As poucas peças sem foto livre mostram uma imagem feita do modelo 3D, marcada como ilustrativa. Para usar uma foto sua, veja o [guia da pasta de fotos](frontend/src/fotos/LEIA-ME.md).
+Quando a foto não é exatamente do modelo do catálogo, ou mostra algo que não vem com a peça, a legenda avisa. As poucas peças sem foto livre mostram uma imagem feita do modelo 3D, marcada como ilustrativa. Para usar uma foto sua, veja o [guia da pasta de fotos](frontend/src/fotos/LEIA-ME.md).
 
 ## Próximos passos
 

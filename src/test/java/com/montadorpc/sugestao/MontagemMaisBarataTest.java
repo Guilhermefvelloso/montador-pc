@@ -32,8 +32,8 @@ class MontagemMaisBarataTest {
     private static final Memoria MEMORIA = new Memoria("ram", "RAM", "X", reais(150), "DDR4", 1, 8, 3200);
     private static final Armazenamento SSD = new Armazenamento("ssd", "SSD", "X", reais(200), "NVMe", 3, 1000, 3500);
     private static final Fonte FONTE = new Fonte("fonte", "Fonte", "X", reais(250), 500, "80 Plus Bronze");
-    private static final Gabinete FECHADO = new Gabinete("fechado", "Fechado", "X", reais(100), "ATX", 300, 0);
-    private static final Gabinete VENTILADO = new Gabinete("ventilado", "Ventilado", "X", reais(350), "ATX", 300, 2);
+    private static final Gabinete FECHADO = new Gabinete("fechado", "Fechado", "X", reais(100), "ATX", 300, 0, 6);
+    private static final Gabinete VENTILADO = new Gabinete("ventilado", "Ventilado", "X", reais(350), "ATX", 300, 2, 6);
     private static final Ventoinha KIT = new Ventoinha("kit", "Kit", "X", reais(120), 3, 120, false);
 
     @Test
@@ -72,7 +72,7 @@ class MontagemMaisBarataTest {
 
     @Test
     void cumpreOQueOPedidoExigeEOQueJaFoiDecidido() {
-        PlacaDeVideo video = new PlacaDeVideo("gpu", "GPU", "X", reais(900), 8, 160, 240, 15000);
+        PlacaDeVideo video = new PlacaDeVideo("gpu", "GPU", "X", reais(900), 8, 160, 240, 500, 15000);
         Peca[] catalogo = {CPU, B550, MEMORIA, SSD, FONTE, VENTILADO, video};
 
         assertThat(procurar(Pedido.BASICO, 9000, catalogo).placaDeVideo()).isNull();

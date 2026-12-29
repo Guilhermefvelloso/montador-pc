@@ -29,7 +29,7 @@ export const TIPOS = [
   },
   {
     id: 'FONTE', campo: 'fonte', slug: 'fonte', nome: 'Fonte', artigo: 'a', todos: 'as fontes',
-    texto: 'Alimenta o PC inteiro. A potência recomendada já inclui 40% de folga.',
+    texto: 'Alimenta o PC inteiro. A potência recomendada já tem 40% de folga e respeita o mínimo da placa de vídeo.',
     fatos: ['Potência', 'Selo'],
   },
   {
@@ -72,9 +72,9 @@ export function motivoOpcional(montagem, tipo) {
   if (tipo === 'PLACA_DE_VIDEO') {
     return `Opcional: o ${pecaDe(montagem, 'PROCESSADOR').nome} já tem vídeo integrado. Para jogos pesados, escolha uma placa.`
   }
-  return ventoinhasDoGabinete(montagem) > 0
-    ? 'Opcional: o gabinete já vem com ventoinha. Dá para somar mais.'
-    : null
+  // "4 em 6 lugares"
+  const [vem, lugares] = espec(pecaDe(montagem, 'GABINETE'), 'Ventoinhas')?.match(/\d+/g).map(Number) ?? []
+  return vem > 0 ? `Opcional: o gabinete já vem com ${vem} ${vem > 1 ? 'ventoinhas' : 'ventoinha'} e tem lugar para ${lugares}.` : null
 }
 
 export const ventoinhasDoGabinete = montagem => numero(pecaDe(montagem, 'GABINETE'), 'Ventoinhas')

@@ -71,14 +71,16 @@
     "pagina": "https://commons.wikimedia.org/wiki/File:Gigabyte_B550_UD_AC-Y1_-_Front.png",
     "licenca": "CC0",
     "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "mudanca": "fundo removido"
+    "mudanca": "fundo removido",
+    "nota": "Mostra a versão AC-Y1. O cooler e a memória da foto não vêm junto."
   },
   "asus-rog-strix-b450-f": {
     "autor": "Oligopolism",
     "pagina": "https://commons.wikimedia.org/wiki/File:Asus_ROG_Strix_B450-F_Front_and_Back.jpg",
     "licenca": "CC0",
     "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "mudanca": "fundo removido"
+    "mudanca": "fundo removido",
+    "nota": "O processador da foto não vem junto."
   },
   "asus-tuf-b450-plus": {
     "autor": "Tiia Monto",
@@ -92,7 +94,8 @@
     "pagina": "https://commons.wikimedia.org/wiki/File:ASUS_Prime_X570-P.jpg",
     "licenca": "CC0",
     "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "mudanca": "fundo removido"
+    "mudanca": "fundo removido",
+    "nota": "O cooler e a memória da foto não vêm junto."
   },
   "asus-rog-strix-z690-a": {
     "autor": "Jacek Halicki",
@@ -120,7 +123,8 @@
     "pagina": "https://commons.wikimedia.org/wiki/File:Crucial_Ballistix_Sport_8GB_DDR4-2400_UDIMM_BLS4G4D240FSA.jpg",
     "licenca": "CC BY-SA 4.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "mudanca": "fundo removido"
+    "mudanca": "fundo removido",
+    "nota": "Mostra o pente de 4 GB da mesma linha."
   },
   "crucial-ddr5-16gb": {
     "autor": "Smial",
@@ -148,14 +152,16 @@
     "pagina": "https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3050_Ventus_2X_E_6G_OC_-_front_view.jpg",
     "licenca": "CC BY-SA 4.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "mudanca": "fundo removido"
+    "mudanca": "fundo removido",
+    "nota": "Mostra a versão 2X E desta placa."
   },
   "zotac-rtx-3060": {
     "autor": "Qurren",
     "pagina": "https://commons.wikimedia.org/wiki/File:Zotac_GeForce_RTX_3060_12GB_VRAM_LHR_video_card.jpg",
     "licenca": "CC BY-SA 4.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "mudanca": "fundo removido"
+    "mudanca": "fundo removido",
+    "nota": "Mostra outra versão desta placa, com uma ventoinha só."
   },
   "asus-rx-6600-xt": {
     "autor": "Eric Chan from Hong Kong",
@@ -281,7 +287,8 @@
     "pagina": "https://commons.wikimedia.org/wiki/File:Lian_Li_PC-O11_Dynamic_20190601.jpg",
     "licenca": "CC BY-SA 4.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "mudanca": "fundo removido e retoque"
+    "mudanca": "fundo removido e retoque",
+    "nota": "O PC de dentro não vem junto."
   },
   "lian-li-o11-dynamic-xl": {
     "autor": "Solomon203",

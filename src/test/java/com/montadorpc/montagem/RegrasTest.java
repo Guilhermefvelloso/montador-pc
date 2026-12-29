@@ -15,6 +15,7 @@ import com.montadorpc.peca.PlacaDeVideo;
 import com.montadorpc.peca.PlacaMae;
 import com.montadorpc.peca.Processador;
 import com.montadorpc.peca.TipoPeca;
+import com.montadorpc.peca.Ventoinha;
 import org.junit.jupiter.api.Test;
 
 /** Regras testadas sozinhas, sem Spring nem banco. */
@@ -83,6 +84,16 @@ class RegrasTest {
     }
 
     @Test
+    void fonteRecomendadaRespeitaOMinimoDaPlacaDeVideo() {
+        Montagem m = completa().com(video(500));
+
+        assertThat(m.fonteRecomendadaWatts()).isEqualTo(500);
+        assertUnico(m.com(fonte(450)), Nivel.AVISO, "A fonte está no limite");
+        assertThat(verificador.verificar(m.com(fonte(450))).getFirst().mensagem()).contains("abaixo do mínimo", "500 W");
+        assertThat(verificador.verificar(m.com(fonte(500)))).isEmpty();
+    }
+
+    @Test
     void placaDeVideoSoEhOpcionalComVideoIntegrado() {
         Montagem semVideo = new Montagem(cpu("AM4", 88, true, null), placa(), memoria("DDR4", 2, 8), 1,
                 null, ssd("SATA", null), fonte(450), gabinete("Micro-ATX", 330), null);
@@ -117,6 +128,27 @@ class RegrasTest {
                 "A placa de vídeo não cabe no gabinete");
     }
 
+    @Test
+    void ventoinhasQueNaoCabemNoGabineteDaoAviso() {
+        assertThat(verificador.verificar(comVentoinhas(2, 4, 2))).isEmpty();
+        assertThat(verificador.verificar(completa().com(gabinete(2, 2)))).isEmpty();
+
+        assertUnico(comVentoinhas(2, 4, 3), Nivel.AVISO, "As ventoinhas não cabem todas");
+        assertThat(avisoDe(comVentoinhas(2, 4, 3))).isEqualTo("O Gabinete tem lugar para 4 e já vem com 2. Do kit, só cabem 2.");
+        assertThat(avisoDe(comVentoinhas(3, 4, 3))).endsWith("Do kit, só cabe 1.");
+        assertThat(avisoDe(comVentoinhas(4, 4, 1))).endsWith("Do kit, nenhuma cabe.");
+        assertThat(avisoDe(comVentoinhas(0, 2, 3))).isEqualTo("O Gabinete tem lugar para 2. Do kit, só cabem 2.");
+    }
+
+    private String avisoDe(Montagem montagem) {
+        return verificador.verificar(montagem).getFirst().mensagem();
+    }
+
+    private static Montagem comVentoinhas(int doGabinete, int maximo, int doKit) {
+        return completa().com(gabinete(doGabinete, maximo))
+                .com(new Ventoinha("vent", "Ventoinha", "X", CEM, doKit, 120, false));
+    }
+
     private void assertUnico(Montagem montagem, Nivel nivel, String titulo) {
         List<Problema> problemas = verificador.verificar(montagem);
         assertThat(problemas).hasSize(1);
@@ -126,8 +158,12 @@ class RegrasTest {
 
     private static Montagem completa() {
         return new Montagem(cpu("AM4", 76, false, null), placa(), memoria("DDR4", 2, 8), 1,
-                new PlacaDeVideo("gpu", "GPU", "X", CEM, 6, 160, 240, 14000), ssd("NVMe", 3), fonte(550),
+                video(300), ssd("NVMe", 3), fonte(550),
                 gabinete("Micro-ATX", 330), null);
+    }
+
+    private static PlacaDeVideo video(int fonteMinima) {
+        return new PlacaDeVideo("gpu", "GPU", "X", CEM, 6, 160, 240, fonteMinima, 14000);
     }
 
     private static Processador cpu(String soquete, int watts, boolean video, String bios) {
@@ -148,7 +184,11 @@ class RegrasTest {
     }
 
     private static Gabinete gabinete(String formatos, int videoMaximo) {
-        return new Gabinete("gab", "Gabinete", "X", CEM, formatos, videoMaximo, 2);
+        return new Gabinete("gab", "Gabinete", "X", CEM, formatos, videoMaximo, 2, 6);
+    }
+
+    private static Gabinete gabinete(int ventoinhas, int ventoinhasMaximo) {
+        return new Gabinete("gab", "Gabinete", "X", CEM, "Micro-ATX", 330, ventoinhas, ventoinhasMaximo);
     }
 
     private static Fonte fonte(int watts) {
