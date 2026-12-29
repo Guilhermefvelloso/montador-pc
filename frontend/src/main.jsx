@@ -5,10 +5,13 @@ import '@fontsource/barlow/600.css'
 import '@fontsource/barlow-semi-condensed/500.css'
 import '@fontsource/barlow-semi-condensed/700.css'
 import './index.css'
+import ProvedorDaConta from './conta/ProvedorDaConta'
 import Montador from './montador/Montador'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Montador />
+    <ProvedorDaConta>
+      <Montador />
+    </ProvedorDaConta>
   </StrictMode>,
 )

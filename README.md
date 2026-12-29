@@ -31,6 +31,7 @@ Comprar peça que não encaixa é um erro caro. O montador confere cada escolha,
 - **Lista inteligente:** as peças que não servem aparecem marcadas antes da escolha e podem ser escondidas.
 - **Cálculo da fonte:** estima o consumo e recomenda a potência com folga.
 - **Link da montagem:** a seleção fica no endereço da página, então dá para recarregar ou mandar para alguém.
+- **Minhas montagens:** com uma conta, dá para salvar, abrir, renomear e apagar montagens. O total usa sempre o preço atual e, se uma peça sair do catálogo, o site avisa qual falta. Montar e ver peças continua aberto, sem login.
 
 ## Regras de compatibilidade
 
@@ -81,6 +82,26 @@ A documentação interativa fica em <http://localhost:8080/swagger-ui.html>.
 | GET | `/api/pecas/{codigo}` | Mostra uma peça |
 | GET | `/api/montagem?processador=...&placaMae=...` | Confere a montagem |
 | GET | `/api/montagem/opcoes/{tipo}?...` | Diz quais peças de um tipo servem na montagem |
+| POST | `/api/conta` | Cria a conta e já entra nela |
+| POST | `/api/conta/exclusao` | Apaga a conta e as montagens dela, confirmando a senha |
+| GET, POST, DELETE | `/api/sessao` | Diz quem está logado, entra e sai |
+| GET, POST | `/api/montagens` | Lista as montagens salvas e salva uma nova |
+| GET, PUT, PATCH, DELETE | `/api/montagens/{id}` | Abre, salva por cima, renomeia e apaga |
+
+Os erros saem em português, no formato `application/problem+json`.
+
+## Conta e segurança
+
+- A senha é guardada só como hash BCrypt, e o login usa sessão com cookie `HttpOnly` e `SameSite`.
+- O que muda dados exige um token CSRF: a API manda no cookie `MONTADOR_XSRF` e espera de volta no cabeçalho `X-XSRF-TOKEN`.
+- Depois de 5 senhas erradas seguidas, o e-mail fica travado por 10 minutos.
+- Cada pessoa só acessa as próprias montagens. A de outra responde 404.
+
+| Variável | Para que serve | Padrão |
+|---|---|---|
+| `PORT` | Porta do site | `8080` |
+| `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD` | Banco PostgreSQL | o do Docker |
+| `COOKIE_SEGURO` | Com `true`, os cookies só andam por https. Ligue quando publicar o site | `false` |
 
 ## Organização
 
@@ -88,9 +109,13 @@ A documentação interativa fica em <http://localhost:8080/swagger-ui.html>.
 montador-pc/
 ├── src/main/java/com/montadorpc/
 │   ├── peca/          catálogo: um tipo de peça por classe
-│   └── montagem/      verificação, com uma classe por regra em regras/
+│   ├── montagem/      verificação, com uma classe por regra em regras/
+│   ├── conta/         cadastro, login e sessão
+│   ├── salvas/        montagens guardadas na conta
+│   └── web/           segurança e formato dos erros
 ├── src/main/resources/db/migration/   tabelas e catálogo inicial (Flyway)
 ├── frontend/          telas em React, compiladas para dentro do Java
+│   ├── src/conta/           login, cadastro e "Minhas montagens"
 │   ├── src/montador/cena/   o PC em 3D (Three.js)
 │   └── src/fotos/           endereço e crédito das fotos
 └── iniciar.bat
@@ -105,7 +130,7 @@ As fotos vêm do [Wikimedia Commons](https://commons.wikimedia.org), com licenç
 ## Próximos passos
 
 - [ ] Importar peças de uma planilha com um script em Python
-- [ ] Carrinho, login e pedidos
+- [ ] Carrinho e pedidos
 - [ ] Painel para gerenciar produtos e estoque
 
 ## Autor

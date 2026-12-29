@@ -8,8 +8,8 @@ export default defineConfig({
     outDir: '../src/main/resources/static',
     emptyOutDir: true,
   },
-  // Só no desenvolvimento: repassa as chamadas para a API em Java
+  // Só no desenvolvimento: repassa as chamadas para a API em Java, na mesma porta que ela usa
   server: {
-    proxy: { '/api': 'http://localhost:8080' },
+    proxy: { '/api': `http://localhost:${process.env.PORT ?? 8080}` },
   },
 })

@@ -1,6 +1,8 @@
 package com.montadorpc.montagem;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import com.montadorpc.peca.Catalogo;
 import com.montadorpc.peca.Peca;
@@ -23,13 +25,12 @@ public class MontagemService {
         this.verificador = verificador;
     }
 
-    public MontagemResponse verificar(SelecaoRequest selecao) {
-        Montagem montagem = montar(selecao);
-        return MontagemResponse.de(montagem, verificador.verificar(montagem));
+    public MontagemResponse verificar(Selecao selecao) {
+        return conferir(montar(selecao));
     }
 
     /** Testa cada peça do tipo na montagem e conta só os problemas que ela causaria. */
-    public List<OpcaoResponse> opcoes(TipoPeca tipo, SelecaoRequest selecao) {
+    public List<OpcaoResponse> opcoes(TipoPeca tipo, Selecao selecao) {
         Montagem montagem = montar(selecao);
         return catalogo.listar(tipo).stream().map(peca -> {
             List<Problema> problemas = verificador.verificar(montagem.com(peca)).stream()
@@ -39,27 +40,53 @@ public class MontagemService {
         }).toList();
     }
 
-    private Montagem montar(SelecaoRequest s) {
-        Montagem m = Montagem.vazia().comKitsDeMemoria(s.kits() == null ? 1 : s.kits());
-        m = incluir(m, TipoPeca.PROCESSADOR, s.processador());
-        m = incluir(m, TipoPeca.PLACA_MAE, s.placaMae());
-        m = incluir(m, TipoPeca.MEMORIA, s.memoria());
-        m = incluir(m, TipoPeca.PLACA_DE_VIDEO, s.placaDeVideo());
-        m = incluir(m, TipoPeca.ARMAZENAMENTO, s.armazenamento());
-        m = incluir(m, TipoPeca.FONTE, s.fonte());
-        m = incluir(m, TipoPeca.GABINETE, s.gabinete());
-        return incluir(m, TipoPeca.VENTOINHA, s.ventoinha());
+    /**
+     * Confere seleções guardadas. Uma peça pode ter saído do catálogo depois que a
+     * montagem foi salva: em vez de dar erro, ela abre sem a peça e diz qual falta.
+     */
+    public List<MontagemGuardada> conferirGuardadas(List<Selecao> selecoes) {
+        Map<String, Peca> pecas = catalogo.buscarTodas(
+                selecoes.stream().flatMap(s -> s.codigos().values().stream()).distinct().toList());
+        return selecoes.stream().map(selecao -> {
+            Montagem montagem = Montagem.vazia().comKitsDeMemoria(selecao.kits());
+            List<ForaDoCatalogo> fora = new ArrayList<>();
+            for (var escolha : selecao.codigos().entrySet()) {
+                Peca peca = pecas.get(escolha.getValue());
+                if (peca == null) {
+                    fora.add(new ForaDoCatalogo(escolha.getKey(), escolha.getValue()));
+                } else {
+                    montagem = montagem.com(peca);
+                }
+            }
+            return new MontagemGuardada(conferir(montagem), fora);
+        }).toList();
+    }
+
+    private MontagemResponse conferir(Montagem montagem) {
+        return MontagemResponse.de(montagem, verificador.verificar(montagem));
+    }
+
+    private Montagem montar(Selecao selecao) {
+        Montagem montagem = Montagem.vazia().comKitsDeMemoria(selecao.kits());
+        for (var escolha : selecao.codigos().entrySet()) {
+            montagem = incluir(montagem, escolha.getKey(), escolha.getValue());
+        }
+        return montagem;
     }
 
     private Montagem incluir(Montagem montagem, TipoPeca esperado, String codigo) {
-        if (codigo == null || codigo.isBlank()) {
-            return montagem;
-        }
         Peca peca = catalogo.buscar(codigo);
         if (peca.getTipo() != esperado) {
             throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_CONTENT,
                     "A peça \"" + codigo + "\" foi enviada no lugar errado da montagem.");
         }
         return montagem.com(peca);
+    }
+
+    /** O que ainda existe de uma montagem guardada, já conferido, e o que saiu do catálogo. */
+    public record MontagemGuardada(MontagemResponse montagem, List<ForaDoCatalogo> foraDoCatalogo) {
+    }
+
+    public record ForaDoCatalogo(TipoPeca tipo, String codigo) {
     }
 }

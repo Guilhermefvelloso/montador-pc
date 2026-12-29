@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { brl, nomeNaFrase, numero, proximoPasso } from '../tipos'
 
 // Fica presa embaixo: total, energia e o próximo passo.
-export default function Barra({ montagem, pulados, onAbrir }) {
+export default function Barra({ montagem, pulados, query, salva, onAbrir, onSalvar }) {
   if (!montagem) return null
   const { total, consumoWatts, fonteRecomendadaWatts, pecas } = montagem
   const proxima = proximoPasso(montagem, pulados)
@@ -12,14 +12,17 @@ export default function Barra({ montagem, pulados, onAbrir }) {
       <div className="barra-dentro">
         <div className="total">
           <strong>{brl(total)}</strong>
-          <small>Preços ilustrativos</small>
+          <small>{salva ? `${salva.nome}, preços ilustrativos` : 'Preços ilustrativos'}</small>
         </div>
         {consumoWatts > 0 && (
           <Energia consumo={consumoWatts} recomendada={fonteRecomendadaWatts}
             fonte={numero(pecas.find(p => p.tipo === 'FONTE'), 'Potência')} />
         )}
         <div className="acoes">
-          {pecas.length > 0 && <CopiarLink principal={!proxima} />}
+          {pecas.length > 0 && <CopiarLink query={query} />}
+          {pecas.length > 0 && (
+            <button type="button" className={proxima ? 'botao contorno-botao' : 'botao'} onClick={onSalvar}>Salvar montagem</button>
+          )}
           {proxima && (
             <button type="button" className="botao" onClick={() => onAbrir(proxima.id)}>
               Escolher {proxima.artigo} {nomeNaFrase(proxima)}
@@ -54,12 +57,12 @@ function Energia({ consumo, recomendada, fonte }) {
   )
 }
 
-function CopiarLink({ principal }) {
+function CopiarLink({ query }) {
   const [texto, setTexto] = useState('Copiar link')
 
   async function copiar() {
     try {
-      await navigator.clipboard.writeText(window.location.href)
+      await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?${query}`)
       setTexto('Link copiado')
     } catch {
       setTexto('Copie pela barra de endereço')
@@ -68,7 +71,7 @@ function CopiarLink({ principal }) {
   }
 
   return (
-    <button type="button" className={principal ? 'botao' : 'botao contorno-botao'} onClick={copiar} aria-live="polite">
+    <button type="button" className="botao contorno-botao" onClick={copiar} aria-live="polite">
       {texto}
     </button>
   )

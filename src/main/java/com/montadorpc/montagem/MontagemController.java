@@ -25,14 +25,14 @@ public class MontagemController {
 
     @Operation(summary = "Confere se as peças escolhidas combinam")
     @GetMapping
-    public MontagemResponse verificar(@Valid @ParameterObject SelecaoRequest selecao) {
+    public MontagemResponse verificar(@Valid @ParameterObject Selecao selecao) {
         return service.verificar(selecao);
     }
 
     @Operation(summary = "Lista as peças de um tipo e diz quais servem na montagem atual")
     @GetMapping("/opcoes/{tipo}")
     public List<OpcaoResponse> opcoes(@PathVariable TipoPeca tipo,
-                                      @Valid @ParameterObject SelecaoRequest selecao) {
+                                      @Valid @ParameterObject Selecao selecao) {
         return service.opcoes(tipo, selecao);
     }
 }

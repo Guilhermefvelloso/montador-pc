@@ -1,5 +1,6 @@
 package com.montadorpc.peca;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -9,6 +10,8 @@ import org.springframework.data.jpa.repository.Query;
 public interface PecaRepository extends JpaRepository<Peca, Long> {
 
     Optional<Peca> findByCodigo(String codigo);
+
+    List<Peca> findAllByCodigoIn(Collection<String> codigos);
 
     List<Peca> findAllByOrderByPrecoAscIdAsc();
 

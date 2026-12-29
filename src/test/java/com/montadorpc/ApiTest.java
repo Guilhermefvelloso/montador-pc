@@ -4,7 +4,10 @@ import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -12,7 +15,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.RequestBuilder;
 
 /** A API de ponta a ponta, com o banco e o catálogo inicial. */
 @SpringBootTest
@@ -102,5 +107,38 @@ class ApiTest {
                 .andExpect(status().isUnprocessableContent());
         mvc.perform(get("/api/montagem?kits=9")).andExpect(status().isBadRequest());
         mvc.perform(get("/api/montagem/opcoes/IMPRESSORA")).andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void todosOsErrosSaemEmPortuguesENoMesmoFormato() throws Exception {
+        erro(get("/api/montagem?kits=9"), 400, "Pedido inválido", "Escolha no máximo 4 kits de memória.");
+        erro(get("/api/montagem?kits=dois"), 400, "Pedido inválido", "O valor de \"kits\" não é válido.");
+        erro(get("/api/montagem/opcoes/IMPRESSORA"), 400, "Pedido inválido",
+                "\"IMPRESSORA\" não é um valor válido para \"tipo\".");
+        erro(get("/api/pecas/nao-existe"), 404, "Não encontrado", "A peça \"nao-existe\" não existe no catálogo.");
+        erro(get("/api/nao-existe"), 404, "Não encontrado", "O endereço \"/api/nao-existe\" não existe.");
+        erro(post("/api/pecas").with(csrf()), 405, "Método não aceito", "Este endereço não aceita POST.");
+        erro(post("/api/sessao").with(csrf()).contentType(MediaType.APPLICATION_JSON).content("{errado"), 400,
+                "Pedido inválido", "Não deu para ler os dados enviados. Eles precisam ser um JSON válido.");
+        erro(post("/api/sessao").with(csrf()).contentType(MediaType.TEXT_PLAIN).content("oi"), 415,
+                "Formato não aceito", "Mande os dados em JSON (application/json).");
+    }
+
+    /** O login não pode fechar o que sempre foi aberto. */
+    @Test
+    void semLoginDaParaVerPecasMontarELerADocumentacao() throws Exception {
+        for (String aberto : new String[] {"/api/pecas", "/api/pecas/ryzen-5-7600", "/api/montagem", "/api/sessao",
+                "/api/montagem/opcoes/FONTE", "/v3/api-docs", "/swagger-ui/index.html"}) {
+            mvc.perform(get(aberto)).andExpect(status().isOk());
+        }
+    }
+
+    private void erro(RequestBuilder pedido, int status, String titulo, String detalhe) throws Exception {
+        mvc.perform(pedido)
+                .andExpect(status().is(status))
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.status").value(status))
+                .andExpect(jsonPath("$.title").value(titulo))
+                .andExpect(jsonPath("$.detail").value(detalhe));
     }
 }

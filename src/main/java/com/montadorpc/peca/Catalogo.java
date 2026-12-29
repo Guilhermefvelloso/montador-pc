@@ -1,6 +1,10 @@
 package com.montadorpc.peca;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -25,6 +29,11 @@ public class Catalogo {
     public Peca buscar(String codigo) {
         return pecas.findByCodigo(codigo).orElseThrow(() -> new ResponseStatusException(
                 HttpStatus.NOT_FOUND, "A peça \"" + codigo + "\" não existe no catálogo."));
+    }
+
+    /** As peças que existem, pelo código. Código que não existe fica de fora. */
+    public Map<String, Peca> buscarTodas(Collection<String> codigos) {
+        return pecas.findAllByCodigoIn(codigos).stream().collect(Collectors.toMap(Peca::getCodigo, Function.identity()));
     }
 
     private static Class<? extends Peca> classeDe(TipoPeca tipo) {
