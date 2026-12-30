@@ -30,7 +30,7 @@ export default function MinhasMontagens() {
       <Topo />
       <main id="conteudo" tabIndex={-1} className="pagina">
         <h1>Minhas montagens</h1>
-        {conta && <Lista conta={conta} />}
+        {conta ? <Lista conta={conta} /> : <Esperando />}
       </main>
       <Rodape />
     </>
@@ -87,7 +87,7 @@ function Lista({ conta }) {
           <button type="button" className="botao pequeno" onClick={() => setTentativa(t => t + 1)}>Tentar de novo</button>
         </div>
       )}
-      {!lista && !erro && <div className="salvas esperando" role="status"><span className="so-leitor">Carregando montagens...</span><i /><i /></div>}
+      {!lista && !erro && <Esperando />}
       {lista?.length === 0 && <Nenhuma />}
       {lista?.length > 0 && (
         <ul className="salvas">
@@ -108,6 +108,10 @@ function Lista({ conta }) {
     </>
   )
 }
+
+const Esperando = () => (
+  <div className="salvas esperando" role="status"><span className="so-leitor">Carregando montagens...</span><i /><i /></div>
+)
 
 function Nenhuma() {
   return (

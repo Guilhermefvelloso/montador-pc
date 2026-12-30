@@ -161,6 +161,7 @@
 @container vitrine (max-width: 940px) {
   .tabela { --foto: 132px; grid-template-columns: var(--foto) minmax(0, 1fr) 140px; column-gap: 20px; }
   .tabela-cabeca { display: none; }
+  .tabela.esperando { margin-top: 62px; }
   .filtros { border-bottom: 2px solid var(--tinta); }
   .peca { padding: 6px 0; }
   .peca-foto { grid-row: 1 / span 3; align-self: center; }
@@ -176,6 +177,7 @@
   .filtros { gap: 0 16px; margin-top: 4px; }
   .ordem select { padding: 0; }
   .tabela { grid-template-columns: repeat(var(--fatos), auto); column-gap: 14px; }
+  .tabela.esperando i { height: 180px; }
   .peca { min-height: 0; padding: 12px 0 14px; }
   /* O nome comprido não pode mandar na largura das colunas dos fatos */
   .peca > *, .grupo, .tabela > .sem-nada { grid-column: 1 / -1; contain: inline-size; }

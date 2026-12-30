@@ -134,6 +134,7 @@ export const TEXTO_DO_ESTADO = {
 
 // Na lista de tipos. Só falta escolher o que faz falta: sem gabinete, ainda não dá para saber das ventoinhas.
 export function textoDoEstado(montagem, tipo) {
+  if (!montagem) return ''
   const estado = estadoDaPeca(montagem, tipo)
   if (estado !== 'vazio') return TEXTO_DO_ESTADO[estado]
   if (tipo === 'VENTOINHA' && !pecaDe(montagem, 'GABINETE')) return 'Depende do gabinete'

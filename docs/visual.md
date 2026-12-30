@@ -81,6 +81,15 @@ Um momento só: **o PC ligando**.
 
 O resto é resposta curta a mouse, clique e foco. Na vitrine, a foto do PC já abre de perto, no lugar da peça. Com "reduzir movimento" ligado, tudo muda na hora, sem animação.
 
+## Espera
+
+Publicado, o site dorme quando ninguém usa, e a primeira resposta do servidor pode levar alguns segundos. A tela não fica vazia nesse tempo:
+
+- **O que o endereço já diz aparece na hora.** O link de uma montagem mostra as fotos das peças, e a página da peça mostra a foto dela. O PC continua apagado até a resposta chegar, porque luz é resposta.
+- **O que falta tem o lugar guardado,** quase do tamanho que vai ocupar, para a tela não pular.
+- **O aviso escrito espera 0,4 segundo.** Com o servidor acordado, ninguém chega a ver "Abrindo a montagem...".
+- **Quem já entrou neste navegador não vê o formulário de login** enquanto o site confere a conta.
+
 ## Telas
 
 ### Página inicial, `/`

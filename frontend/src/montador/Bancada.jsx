@@ -20,7 +20,7 @@ import {
 // A tela principal: o PC no meio e cada peça ao lado do lugar dela.
 export default function Bancada() {
   useTitulo('Montador')
-  const { montagem, pulados, irPara } = useMontador()
+  const { montagem, selecao, pulados, irPara } = useMontador()
   const navigate = useNavigate()
   const [em3d, setEm3d] = useState(false)
   const [apontado, setApontado] = useState(null)
@@ -52,10 +52,10 @@ export default function Bancada() {
         )}
         <Problemas />
       </section>
-      {montagem && <Energia montagem={montagem} />}
+      {montagem ? <Energia montagem={montagem} /> : <div className="energia" />}
       <ul className="chamadas" aria-label="Peças">
         {TIPOS.map(t => (
-          <Chamada key={t.id} tipo={t} montagem={montagem} proximo={t.id === proximo} para={irPara(t.id)}
+          <Chamada key={t.id} tipo={t} montagem={montagem} codigo={selecao[t.campo]} proximo={t.id === proximo} para={irPara(t.id)}
             apontada={apontado === t.id} onApontar={setApontado} />
         ))}
       </ul>
@@ -63,16 +63,19 @@ export default function Bancada() {
   )
 }
 
-function Chamada({ tipo, montagem, proximo, para, apontada, onApontar }) {
+function Chamada({ tipo, montagem, codigo, proximo, para, apontada, onApontar }) {
   const peca = pecaDe(montagem, tipo.id)
-  const estado = estadoDaPeca(montagem, tipo.id)
+  // O endereço já diz qual é a peça: a foto aparece na hora, e o nome e o preço chegam com a resposta do servidor
+  const chegando = !montagem && codigo && { codigo, tipo: tipo.id }
+  const daFoto = peca ?? chegando
+  const estado = chegando ? 'chegando' : estadoDaPeca(montagem, tipo.id)
   const { lado, linha } = posicaoDaChamada(tipo.id)
   return (
     <li className={`chamada ${tipo.id} ${lado} ${estado} ${proximo ? 'proxima' : ''} ${apontada ? 'apontada' : ''}`} style={{ '--fila': linha + 1 }}>
       <Link to={para} onPointerEnter={() => onApontar(tipo.id)} onPointerLeave={() => onApontar(null)}
         onFocus={() => onApontar(tipo.id)} onBlur={() => onApontar(null)}>
         <span className="chamada-foto">
-          {peca ? <Foto key={peca.codigo} peca={peca} prioridade /> : <Vaga tipo={tipo.id} />}
+          {daFoto ? <Foto key={daFoto.codigo} peca={daFoto} prioridade /> : <Vaga tipo={tipo.id} />}
         </span>
         <span className="chamada-dados">
           <span className="chamada-tipo">{peca && <i className="pino" />}{tipo.nome}</span>
@@ -83,7 +86,7 @@ function Chamada({ tipo, montagem, proximo, para, apontada, onApontar }) {
               <span className={`chamada-estado ${estado}`}>{estado === 'ok' ? 'Trocar' : TEXTO_DO_ESTADO[estado]}</span>
               {estado === 'ok' && <span className="so-leitor">, {TEXTO_DO_ESTADO.ok}</span>}
             </>
-          ) : (
+          ) : !chegando && (
             <>
               <Dispensa montagem={montagem} tipo={tipo.id} />
               <span className={`botao pequeno ${proximo ? '' : 'segundo'}`}>Escolher<span className="so-leitor"> {comArtigo(tipo)}</span></span>

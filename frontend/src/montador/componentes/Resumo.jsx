@@ -5,7 +5,7 @@ import Energia from './Energia'
 // Presa embaixo em todas as telas do montador: total, energia, veredito e o próximo passo.
 export default function Resumo({ montagem, pulados, salva, irPara, onSalvar }) {
   const { tipo: aberto } = useParams()
-  if (!montagem) return <footer className="resumo" aria-busy="true" />
+  if (!montagem) return <footer className="resumo"><p className="espera" role="status">Abrindo a montagem...</p></footer>
   const { total, pecas } = montagem
   const proximo = proximoPasso(montagem, pulados)
   const jaEstaNele = proximo && tipoPorSlug(aberto)?.id === proximo.id

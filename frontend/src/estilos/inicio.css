@@ -50,7 +50,7 @@
 .prontas-topo p { max-width: 46ch; font-size: 18px; color: var(--grafite); }
 .prontas > .faixa { margin-top: 28px; }
 .prontas-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto repeat(4, auto) auto; gap: 0 clamp(24px, 3vw, 56px); margin-top: clamp(28px, 3vw, 48px); }
-.prontas-lista[aria-busy='true'] { min-height: 780px; }
+.prontas-lista[aria-busy='true'] { min-height: min(462px + 34vw, 1112px); }
 .pronta { display: grid; grid-template-rows: subgrid; grid-row: 1 / -1; }
 .pronta:nth-child(1) { grid-column: 1; }
 .pronta:nth-child(2) { grid-column: 2; }
@@ -96,7 +96,7 @@
   .fileira ul { gap: 6px; }
   .fileira-foto { height: clamp(36px, 10vw, 84px); }
   .fileira-nome { display: none; }
-  .fileira-conta { grid-template-columns: 1fr auto; min-width: 0; align-items: center; }
+  .fileira-conta { grid-template-columns: 1fr auto; min-width: 0; min-height: 44px; align-items: center; }
   .fileira-conta .preco { font-size: 21px; }
   .fileira-conta p { grid-row: 2; margin: 0; font-size: 15px; }
   .fileira-conta .link { grid-area: 1 / 2 / span 2; }
@@ -117,7 +117,7 @@
 @media (max-width: 760px) {
   /* Uma por vez: os três nomes em cima e só a escolhida embaixo */
   .prontas-lista { gap: 0 10px; grid-template-columns: 3fr 4.2fr 3.4fr; grid-template-rows: none; }
-  .prontas-lista[aria-busy='true'] { min-height: 860px; }
+  .prontas-lista[aria-busy='true'] { min-height: calc(460px + 71vw); }
   .pronta { display: contents; }
   .pronta h3 { grid-row: 1; }
   .pronta h3 button { align-content: start; padding: 8px 0 14px; font-size: min(15px, 4vw); letter-spacing: -.03em; }

@@ -13,6 +13,9 @@
 .entrar-montagem strong { display: block; font-size: 27px; font-stretch: 125%; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
 .entrar-formulario { align-self: center; justify-self: center; width: min(100%, 460px); padding: 48px 28px; }
 .entrar-formulario > p { margin: 12px 0 32px; color: var(--grafite); font-size: 18px; line-height: 1.45; }
+/* O formulário escondido guarda o lugar, para o título não pular quando ele aparece */
+.conferindo > .espera { position: absolute; }
+.conferindo > :not(h1, .espera) { visibility: hidden; }
 
 /* Páginas de texto e listas */
 .pagina { min-height: calc(100dvh - var(--topo)); padding: 56px var(--borda) 96px; }

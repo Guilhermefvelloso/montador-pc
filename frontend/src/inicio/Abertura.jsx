@@ -72,15 +72,17 @@ export default function Abertura({ pronta, falhou }) {
               )
             })}
           </ul>
-          {montagem && (
-            <div className="fileira-conta">
-              <strong className="preco">{brl(ligado ? montagem.total : pecas.slice(0, passo).reduce((soma, p) => soma + p.preco * kitsDe(montagem, p), 0))}</strong>
-              <p className={ligado ? 'encaixou' : ''}>
-                {ligado ? <><strong>Tudo encaixa</strong> e consome {montagem.consumoWatts} W</> : passo === 0 ? 'Nenhuma peça ainda' : 'Encaixa até aqui'}
-              </p>
-              <Link className="link" to={`/montador${enderecoDe(selecaoDe(montagem))}`}>Abrir<span className="so-no-largo">&nbsp;esta montagem</span></Link>
-            </div>
-          )}
+          <div className="fileira-conta">
+            {montagem && (
+              <>
+                <strong className="preco">{brl(ligado ? montagem.total : pecas.slice(0, passo).reduce((soma, p) => soma + p.preco * kitsDe(montagem, p), 0))}</strong>
+                <p className={ligado ? 'encaixou' : ''}>
+                  {ligado ? <><strong>Tudo encaixa</strong> e consome {montagem.consumoWatts} W</> : passo === 0 ? 'Nenhuma peça ainda' : 'Encaixa até aqui'}
+                </p>
+                <Link className="link" to={`/montador${enderecoDe(selecaoDe(montagem))}`}>Abrir<span className="so-no-largo">&nbsp;esta montagem</span></Link>
+              </>
+            )}
+          </div>
         </section>
       )}
     </div>

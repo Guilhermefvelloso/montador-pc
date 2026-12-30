@@ -23,17 +23,20 @@ export default function Entrar({ criando = false }) {
   const pecas = pecasAbertas()
 
   if (conta) return <Navigate to={destino} replace />
+  // Quem já entrou neste navegador deve seguir direto: o formulário só aparece se a sessão tiver vencido
+  const conferindo = conta === undefined
   return (
     <div className="entrar">
       <Topo />
       <main id="conteudo" tabIndex={-1}>
         {pecas ? <SuaMontagem pecas={pecas} /> : <UmPc />}
-        <div className="entrar-formulario">
+        <div className={`entrar-formulario ${conferindo ? 'conferindo' : ''}`}>
           <h1>{criando ? 'Criar conta' : 'Entrar'}</h1>
+          {conferindo && <p className="espera" role="status">Conferindo se você já entrou...</p>}
           <p>{state?.recado ?? (criando
             ? 'Com uma conta, as suas montagens ficam guardadas e abrem em qualquer computador ou celular.'
             : 'Abra as montagens que você salvou e continue de onde parou.')}</p>
-          <FormularioDaConta key={String(criando)} criando={criando} email={state?.email}
+          <FormularioDaConta key={`${criando} ${conferindo}`} criando={criando} email={state?.email}
             onTrocar={email => navigate(criando ? '/entrar' : '/criar-conta', { state: { ...state, email }, replace: true })} onPronto={() => {}} />
         </div>
       </main>

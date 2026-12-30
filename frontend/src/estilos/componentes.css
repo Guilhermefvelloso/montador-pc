@@ -36,6 +36,8 @@
 .menu nav a.active { font-weight: 700; box-shadow: inset 0 -3px var(--verde); }
 .topo-acoes, .topo-conta { display: flex; align-items: center; gap: 22px; }
 .topo-acoes { padding-right: 24px; border-right: 1px solid var(--linha); }
+.topo-acoes:has(+ :empty) { border-right: 0; }
+.topo-conta:empty { display: none; }
 .topo-nome { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 650; }
 .topo-menu { display: none; min-height: 44px; padding: 0 4px; margin-left: auto; font-weight: 650; }
 
@@ -82,6 +84,11 @@
 .arranjo, .salva-pecas, .lista-de-creditos { --queda: 5px; }
 .foto.sem-foto { display: grid; place-items: center; }
 /* O recorte da peça que falta. O verde é o do próximo passo e tem a mesma forma, porque a foto serve de máscara */
+/* O que depende do servidor. Só aparece se a resposta demorar, para não piscar */
+.espera, .chegando .chamada-dados::after { animation: surgir .2s .4s both; }
+.espera { color: var(--grafite); font-size: 18px; }
+@keyframes surgir { from { opacity: 0; } }
+
 .vaga { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; }
 .vaga img { width: 100%; height: 100%; object-fit: contain; }
 .vaga.verde::before, .vaga.verde::after, .proxima .vaga::before, .proxima .vaga::after { content: ''; position: absolute; inset: 0; background: var(--verde); mask: var(--vaga) center / contain no-repeat; }

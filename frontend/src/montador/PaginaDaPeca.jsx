@@ -47,7 +47,21 @@ function Peca({ tipo, codigo }) {
       </section>
     )
   }
-  if (!dados) return <section className="ficha" aria-busy="true" />
+  const foto = (
+    <figure key={codigo} className={tipo.id}>
+      <span className="ficha-foto"><Foto peca={{ codigo, tipo: tipo.id }} prioridade /></span>
+      <figcaption><LegendaDaFoto codigo={codigo} /></figcaption>
+    </figure>
+  )
+  if (!dados) {
+    return (
+      <section className="ficha">
+        <div className="ficha-caminho">{voltar}</div>
+        {foto}
+        <p className="ficha-dados espera" role="status">Abrindo a peça...</p>
+      </section>
+    )
+  }
   if (!opcao) {
     return (
       <section className="ficha">
@@ -80,10 +94,7 @@ function Peca({ tipo, codigo }) {
         <Vizinha opcao={fila[lugar - 1]} irPara={irPara} tipo={tipo} rotulo="Anterior" />
         <Vizinha opcao={fila[lugar + 1]} irPara={irPara} tipo={tipo} rotulo="Próxima" depois />
       </nav>
-      <figure key={codigo} className={tipo.id}>
-        <span className="ficha-foto"><Foto peca={peca} prioridade /></span>
-        <figcaption><LegendaDaFoto peca={peca} /></figcaption>
-      </figure>
+      {foto}
       <div className="ficha-dados">
         <p className="marca-da-peca">{peca.marca}</p>
         <h1 id="ficha-nome">{peca.nome}</h1>

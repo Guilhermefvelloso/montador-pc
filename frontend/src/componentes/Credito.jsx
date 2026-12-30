@@ -17,7 +17,7 @@ export default function Credito({ nome, prefixo = 'Foto: ' }) {
 }
 
 // Legenda da foto de uma peça: o crédito ou, sem foto real, o aviso.
-export function LegendaDaFoto({ peca }) {
-  if (!fotoDe(peca.codigo)) return <span className="credito">Imagem ilustrativa. Ainda não temos a foto desta peça.</span>
-  return <Credito nome={peca.codigo} />
+export function LegendaDaFoto({ codigo }) {
+  if (!fotoDe(codigo)) return <span className="credito">Imagem ilustrativa. Ainda não temos a foto desta peça.</span>
+  return <Credito nome={codigo} />
 }
