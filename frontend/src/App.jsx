@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { createBrowserRouter, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { movimentoReduzido } from './componentes/aparencia'
+import { fecharAntigo } from './componentes/recado'
 import RecadoNaTela from './componentes/RecadoNaTela'
 import Bancada from './montador/Bancada'
 import Montador from './montador/Montador'
@@ -59,6 +60,7 @@ function Site() {
   useEffect(() => {
     if (anterior.current === pathname) return
     anterior.current = pathname
+    fecharAntigo()
     const conteudo = document.querySelector('main')
     if (!conteudo?.contains(document.activeElement)) conteudo?.focus({ preventScroll: true })
   }, [pathname])

@@ -31,7 +31,8 @@ export default function Salvar({ salva, selecao, onSalva, onFechar }) {
   return (
     <Janela titulo="Salvar montagem" tituloId="salvar-titulo" comFormulario onFechar={onFechar}>
       <form className="formulario" noValidate onSubmit={e => { e.preventDefault(); salvar(Boolean(salva)) }}>
-        <Campo rotulo="Nome da montagem" value={nome} onChange={e => setNome(e.target.value)} maxLength={80}
+        {/* Com "off" o Chrome ainda oferece o nome da pessoa. Um valor que ele não conhece desliga isso */}
+        <Campo rotulo="Nome da montagem" name="montagem" autoComplete="nome-da-montagem" value={nome} onChange={e => setNome(e.target.value)} maxLength={80}
           placeholder="PC da sala" erro={erro} autoFocus />
         <button type="submit" className="botao" disabled={enviando}>{salva ? 'Salvar por cima' : 'Salvar'}</button>
         {salva && (

@@ -237,7 +237,7 @@ A barra de baixo está sempre visível, com total, situação, "Salvar montagem"
 
 A vitrine é uma tabela com fotos: o que decide a compra fica em colunas, para comparar descendo os olhos. Cada tipo de peça tem as colunas dele.
 
-A lista sobre o palco leva a qualquer tipo de peça. A marca é uma fileira de botões, porque são poucas e assim todas aparecem. Peça que não encaixa vai para o fim, com o motivo escrito e a foto apagada, e pode ser escondida. A peça escolhida fica sobre uma folha branca, com "Na sua montagem".
+A coluna do nome fica com a sobra da largura, e a frase do "não encaixa" atravessa as colunas sem mexer nelas. A lista sobre o palco leva a qualquer tipo de peça. A marca é uma fileira de botões, porque são poucas e assim todas aparecem. Peça que não encaixa vai para o fim, com o motivo escrito e a foto apagada, e pode ser escondida. A peça escolhida fica sobre uma folha branca, com "Na sua montagem".
 
 ### Peça, `/montador/placa-de-video/gigabyte-rtx-4070-aero`
 
@@ -266,9 +266,9 @@ Escolha entre duas ou três opções fica toda à vista, em uma caixa dividida, 
 
 ### Janelas, erros, carregamento e vazio
 
-- Janela: folha branca, canto de 4 px, título expandido, fundo preto a 70%.
+- Janela: folha, canto de 4 px, título expandido, fundo preto a 70%.
 - Erro: diz o que houve e traz o botão que resolve, junto do lugar em que aconteceu. Se o montador inteiro não abre, a tela mostra o PC desligado, "Tentar de novo" e "Começar uma montagem nova".
-- Recado curto, como "Link copiado": folha branca no pé da tela, acima do resumo, com "Desfazer" quando dá.
+- Recado curto, como "Link copiado": uma folha no pé da tela, acima do resumo, com "Desfazer" quando dá. Some ao trocar de tela.
 - Carregando: o espaço da peça já aparece com a altura certa, para a tela não pular.
 - Vazio e página que não existe: o PC desligado e a próxima ação.
 

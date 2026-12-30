@@ -70,6 +70,8 @@
 .peca:not(:has(.encaixe)) > :is(.peca-nome, .peca-fatos) { grid-row: 1 / span 2; }
 .peca-escolha .preco { font-size: clamp(16px, 1.1vw, 20px); }
 .peca-escolha .botao { min-height: 44px; padding: 3px 10px; font-size: 15px; line-height: 1.1; white-space: normal; text-wrap: balance; }
+/* O que atravessa as colunas não conta para a largura delas: uma frase comprida espremia o nome da peça */
+.peca .encaixe, .grupo, .tabela > .sem-nada { contain: inline-size; }
 .peca .encaixe { grid-column: 2 / -2; grid-row: 2; align-self: start; margin: -4px 0 12px; }
 /* A escolhida é uma folha branca na fileira, com o pino */
 .peca.escolhida { background: var(--folha); box-shadow: 14px 0 var(--folha), -14px 0 var(--folha); }

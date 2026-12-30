@@ -46,7 +46,7 @@ export default function Topo({ sobreFoto = false, children }) {
           )}
           {conta && (
             <>
-              <span className="topo-nome">{conta.nome}</span>
+              <span className="topo-nome">{conta.nome.split(' ')[0]}</span>
               <button type="button" onClick={() => sair().catch(e => avisar(e.message))}>Sair</button>
             </>
           )}
