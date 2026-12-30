@@ -30,8 +30,8 @@ export default function Entrar({ criando = false }) {
           <p>{state?.recado ?? (criando
             ? 'Com uma conta, as suas montagens ficam guardadas e abrem em qualquer computador.'
             : 'Abra as montagens que você salvou e continue de onde parou.')}</p>
-          <FormularioDaConta key={String(criando)} criando={criando}
-            onTrocar={() => navigate(criando ? '/entrar' : '/criar-conta', { state, replace: true })} onPronto={() => {}} />
+          <FormularioDaConta key={String(criando)} criando={criando} email={state?.email}
+            onTrocar={email => navigate(criando ? '/entrar' : '/criar-conta', { state: { ...state, email }, replace: true })} onPronto={() => {}} />
         </div>
       </main>
     </div>

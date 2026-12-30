@@ -97,3 +97,7 @@ Sem uma página da fabricante para mostrar, o catálogo ficou como estava.
 - **Comprimento da Zotac RTX 3060 da foto.** Essa versão não está no site da Zotac. As três que estão lá vão de 220 a 232 mm, e o catálogo usa a maior. Todos os gabinetes do catálogo aceitam bem mais que isso.
 - **Consumo da RX 6600 XT (160 W) e da RX 7900 XTX (355 W).** Os números são da AMD, mas as páginas dela não abriram. Eles só apareceram no resumo da busca.
 - **Ventoinhas que vêm nos gabinetes da Lian Li.** As páginas não dizem. O catálogo continua com nenhuma, e o site pede um kit.
+
+## Fontes de alimentação
+
+- **NZXT C850 Gold:** 850 W e 80 Plus Gold, segundo a [NZXT](https://mauve.nzxt.com/en-GB/product/c850). A foto é da versão de 2022 (V2).

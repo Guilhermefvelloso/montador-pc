@@ -34,6 +34,7 @@
 .caixa input { width: 20px; height: 20px; margin: 0; accent-color: var(--verde); }
 
 .pecas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 52px clamp(24px, 3vw, 56px); padding-top: 20px; }
+.vitrine-nota { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--linha); color: var(--grafite); font-size: 15px; }
 .pecas[aria-busy='true'] { cursor: progress; }
 .cartao { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
 .cartao-foto { position: relative; display: block; }

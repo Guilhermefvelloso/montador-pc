@@ -104,6 +104,7 @@ function Opcoes({ tipo }) {
             onEscolher={() => escolher(tipo.campo, o.peca.codigo === escolhida ? undefined : o.peca.codigo)} />
         ))}
       </ul>
+      {dados && <p className="vitrine-nota">Catálogo de demonstração, com algumas peças de cada tipo e preços ilustrativos.</p>}
     </section>
   )
 }

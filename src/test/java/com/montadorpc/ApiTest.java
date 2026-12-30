@@ -34,9 +34,9 @@ class ApiTest {
 
     @Test
     void listaTodasAsPecasOuSoUmTipo() throws Exception {
-        mvc.perform(get("/api/pecas")).andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(53)));
+        mvc.perform(get("/api/pecas")).andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(54)));
         mvc.perform(get("/api/pecas?tipo=FONTE"))
-                .andExpect(jsonPath("$", hasSize(4)))
+                .andExpect(jsonPath("$", hasSize(5)))
                 .andExpect(jsonPath("$[0].codigo").value("corsair-vs650"));
     }
 

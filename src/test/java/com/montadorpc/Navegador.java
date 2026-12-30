@@ -21,6 +21,8 @@ public class Navegador {
     private static final AtomicInteger CONTADOR = new AtomicInteger();
 
     private final MockMvc mvc;
+    /** Cada navegador vem de um endereço, para um teste não gastar o limite de cadastros do outro. */
+    private final String endereco = "teste-" + CONTADOR.incrementAndGet();
     private MockHttpSession sessao = new MockHttpSession();
 
     public Navegador(MockMvc mvc) {
@@ -43,6 +45,7 @@ public class Navegador {
     /** Como o cookie faz no navegador: sem isso, o Spring não troca o id no login. */
     private MockHttpServletRequest mandarIdDaSessao(MockHttpServletRequest pedido) {
         pedido.setRequestedSessionId(sessao.getId());
+        pedido.setRemoteAddr(endereco);
         return pedido;
     }
 

@@ -14,7 +14,7 @@ export default function Rodape() {
         <Link to="/creditos">Créditos das fotos</Link>
         <a href="/swagger-ui.html">Documentação da API</a>
       </nav>
-      <p className="rodape-nota">Preços ilustrativos. O site confere as peças, não vende.</p>
+      <p className="rodape-nota">Projeto de demonstração, com algumas peças de cada tipo e preços ilustrativos. O site confere as peças, não vende.</p>
     </footer>
   )
 }

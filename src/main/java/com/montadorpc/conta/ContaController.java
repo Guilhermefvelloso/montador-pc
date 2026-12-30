@@ -22,10 +22,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class ContaController {
 
     private final ContaService contas;
+    private final LimiteDeCadastros limite;
     private final Sessao sessao;
 
-    ContaController(ContaService contas, Sessao sessao) {
+    ContaController(ContaService contas, LimiteDeCadastros limite, Sessao sessao) {
         this.contas = contas;
+        this.limite = limite;
         this.sessao = sessao;
     }
 
@@ -54,6 +56,7 @@ public class ContaController {
     @ResponseStatus(HttpStatus.CREATED)
     public SessaoResponse criar(@Valid @RequestBody CadastroRequest pedido, HttpServletRequest req,
                                 HttpServletResponse res) {
+        limite.contar(req.getRemoteAddr());
         return abrir(contas.criar(pedido), req, res);
     }
 
