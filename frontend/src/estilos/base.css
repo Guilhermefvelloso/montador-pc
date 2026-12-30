@@ -1,15 +1,5 @@
 /* As decisões de cor, letra e espaço estão em docs/visual.md. */
 :root {
-  --bancada: #e6e9e8;
-  --folha: #fff;
-  --tinta: #101312;
-  --grafite: #56605d;
-  --linha: #cbd2cf;
-  --verde: #007045;
-  --verde-forte: #00573a;
-  --sobre-verde: #fff;
-  --erro: #b3261e;
-  --aviso: #855000;
   --margem: clamp(20px, 3.4vw, 48px);
   --borda: max(var(--margem), (100vw - 1824px) / 2);
   --topo: 64px;
@@ -21,7 +11,64 @@
   -webkit-text-size-adjust: 100%;
 }
 
-/* Só o PC, a abertura e o que fica por cima deles */
+/* As cores de cada tema. O menu do celular fica por cima da abertura, que é preta, mas é uma folha: volta para as do tema */
+:root, .sobre-foto .menu.aberto {
+  --bancada: #e6e9e8;
+  --folha: #fff;
+  --tinta: #101312;
+  --grafite: #56605d;
+  --linha: #cbd2cf;
+  --contorno: #7c8784;
+  --divisa: rgb(16 19 18 / .13);
+  --veu: rgb(255 255 255 / .5);
+  --espaco: #dce0de;
+  --apagado: #97a19e;
+  --verde: #007045;
+  --verde-forte: #00573a;
+  --sobre-verde: #fff;
+  --erro: #b3261e;
+  --erro-forte: #8c1c16;
+  --sobre-erro: #fff;
+  --aviso: #855000;
+  --fundo-erro: #fbeceb;
+  --regua: #a3cdbd;
+  --regua-erro: #f0b9b5;
+  --regua-aviso: #ecd2a4;
+  --preenchido: #e3efe9;
+  --manta: transparent;
+  --vaga-luz: none;
+  --vaga-da-vez: var(--verde);
+}
+/* Três camadas: bancada, folha por cima dela e linha por cima da folha. As fotos ficam na manta */
+[data-tema='escuro'], [data-tema='escuro'] .sobre-foto .menu.aberto {
+  --bancada: #141817;
+  --folha: #1f2523;
+  --tinta: #eff3f1;
+  --grafite: #a7b1ad;
+  --linha: #3a4340;
+  --contorno: #84908c;
+  --divisa: rgb(255 255 255 / .13);
+  --veu: rgb(255 255 255 / .06);
+  --espaco: #222927;
+  --apagado: #6f7a76;
+  --verde: #35c98b;
+  --verde-forte: #5bdaa5;
+  --sobre-verde: #000;
+  --erro: #ff8a80;
+  --erro-forte: #ffaba4;
+  --sobre-erro: #000;
+  --aviso: #f2b544;
+  --fundo-erro: #3a1f1d;
+  --regua: #24664b;
+  --regua-erro: #7d3a35;
+  --regua-aviso: #6e5420;
+  --preenchido: #1d3a2f;
+  --manta: #9aa5a1;
+  --vaga-luz: brightness(.45);
+  --vaga-da-vez: #00573a;
+}
+
+/* Só o PC, a abertura e o que fica por cima deles: preto nos dois temas */
 .no-preto, .palco, .lateral, .topo.sobre-foto {
   --tinta: #fff;
   --grafite: #a7b1ad;
@@ -58,6 +105,8 @@ p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 2px; }
 :is(.no-preto, .palco, .lateral, .sobre-foto) :focus-visible { outline-color: #fff; }
 .menu.aberto :focus-visible { outline-color: var(--verde); }
+/* O Chrome pinta o campo que ele preencheu. A cor dele não combina com nenhum dos dois temas */
+input:autofill { -webkit-text-fill-color: var(--tinta); caret-color: var(--tinta); box-shadow: inset 0 0 0 99px var(--preenchido); }
 ::selection { background: var(--verde); color: var(--sobre-verde); }
 
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

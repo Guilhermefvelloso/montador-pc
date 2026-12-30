@@ -39,7 +39,7 @@ Comprar peça que não encaixa é um erro caro. O montador confere cada escolha,
 - **Cálculo da fonte:** estima o consumo e recomenda a potência com folga, sem ficar abaixo do que a fabricante da placa de vídeo pede.
 - **Link da montagem:** a seleção fica no endereço da página, então dá para recarregar ou mandar para alguém.
 - **Minhas montagens:** com uma conta, dá para salvar, abrir, renomear e apagar montagens. O total usa sempre o preço atual e, se uma peça sair do catálogo, o site avisa qual falta. Montar e ver peças continua aberto, sem login.
-- **Configurações:** a engrenagem do topo leva à aparência do site e, com uma conta, a nome, e-mail, senha, outros aparelhos e apagar a conta.
+- **Configurações:** a engrenagem do topo leva à aparência do site (tema claro, escuro ou do sistema, e animações) e, com uma conta, a nome, e-mail, senha, outros aparelhos e apagar a conta.
 - **PC em 3D (opcional):** em "Ver em 3D", dá para girar o gabinete e ver cada peça entrar no lugar. Quando tudo encaixa, o PC liga: as ventoinhas giram e o RGB acende na cor que a pessoa escolher.
 - **Tudo dentro do projeto:** fotos, letras e peças não dependem de outro site. No seu computador, funciona até sem internet.
 

@@ -58,8 +58,11 @@
 .chamada a { display: grid; grid-template-columns: minmax(0, 52%) minmax(0, 1fr); align-items: center; gap: 16px; height: 100%; padding: 8px 16px 8px 20px; text-decoration: none; }
 .chamada.direita a { grid-template-columns: minmax(0, 1fr) minmax(0, 52%); padding: 8px 20px 8px 24px; }
 .chamada.direita .chamada-foto { order: 2; }
-.chamada:not([style*=': 4'])::after { content: ''; position: absolute; inset: auto 0 0; border-bottom: 1px solid rgb(16 19 18 / .13); }
-.chamada a:hover, .chamada.apontada a { background: rgb(255 255 255 / .5); }
+/* A manta das fotos desce inteira pela borda da tela */
+.chamada::before { content: ''; position: absolute; z-index: -2; inset: 0 auto 0 0; width: calc(52% + 8px); background: var(--manta); }
+.chamada.direita::before { inset: 0 0 0 auto; }
+.chamada:not([style*=': 4'])::after { content: ''; position: absolute; inset: auto 0 0; border-bottom: 1px solid var(--divisa); }
+.chamada a:hover, .chamada.apontada a { background: var(--veu); }
 .chamada a:focus-visible { outline-offset: -4px; }
 .chamada-foto { display: grid; place-items: center; min-width: 0; }
 .chamada-foto .foto { max-height: calc(var(--altura) / 4 - 14px); min-height: 104px; scale: 1.14; }
@@ -82,7 +85,7 @@
 .chamada-dispensa { font-size: 13px; line-height: 1.35; color: var(--grafite); }
 .chamada .botao { margin-top: 4px; }
 /* Enquanto o nome e o preço não chegam, o lugar deles fica marcado */
-.chegando .chamada-dados::after { content: ''; width: min(100%, 190px); height: 58px; background: #dce0de; }
+.chegando .chamada-dados::after { content: ''; width: min(100%, 190px); height: 58px; background: var(--espaco); }
 
 /* O problema aparece em cima do PC, onde a pessoa está olhando */
 .problemas { position: absolute; inset: auto 0 0; max-height: 62%; overflow: auto; padding: 18px 28px 16px; background: #000; border-top: 4px solid var(--erro); }
@@ -122,9 +125,9 @@
 .medidor { position: relative; height: 5px; margin-top: 6px; background: var(--linha); }
 .medidor i { position: absolute; inset: 0 auto 0 0; }
 .medidor i:not(.medidor-marca) { transition: width .35s ease-out; }
-.medidor-fonte { background: #a3cdbd; }
-.erro .medidor-fonte { background: #f0b9b5; }
-.aviso .medidor-fonte { background: #ecd2a4; }
+.medidor-fonte { background: var(--regua); }
+.erro .medidor-fonte { background: var(--regua-erro); }
+.aviso .medidor-fonte { background: var(--regua-aviso); }
 .medidor-consumo { background: var(--tinta); }
 .medidor .medidor-marca { inset: -3px auto -3px 0; width: 3px; margin-left: -3px; background: var(--verde); }
 .veredito strong { display: block; font-size: 18px; font-weight: 650; line-height: 1.25; }
@@ -138,6 +141,7 @@
 @media (max-width: 1240px) {
   .chamada a { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); gap: 12px; }
   .chamada.direita a { grid-template-columns: minmax(0, 1fr) minmax(0, 44%); }
+  .chamada::before { width: calc(44% + 8px); }
   .resumo { gap: 20px; }
   .resumo-total .preco { font-size: 27px; }
   .resumo .botao { padding-inline: 16px; }
@@ -161,6 +165,8 @@
   .chamada.esquerda, .chamada.direita { grid-column: auto; grid-row: auto; }
   .chamada a, .chamada.direita a { grid-template-columns: 84px minmax(0, 1fr); gap: 16px; min-height: 80px; padding: 6px 0; }
   .chamada.direita .chamada-foto { order: 0; }
+  .chamada::before { display: none; }
+  .chamada-foto { align-self: stretch; background: var(--manta); }
   .chamada:nth-child(n)::after { content: ''; position: absolute; inset: auto 0 0; border-bottom: 1px solid var(--linha); }
   .chamada:last-child::after { border: 0; }
   .chamada-foto :is(.foto, .vaga) { max-height: none; min-height: 0; }

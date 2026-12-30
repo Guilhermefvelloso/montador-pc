@@ -5,6 +5,7 @@ import { useSyncExternalStore } from 'react'
 const CHAVE = 'aparencia'
 const raiz = document.documentElement
 const sistemaCalmo = matchMedia('(prefers-reduced-motion: reduce)')
+const sistemaEscuro = matchMedia('(prefers-color-scheme: dark)')
 const ouvintes = new Set()
 
 let escolha = ler()
@@ -18,11 +19,16 @@ function ler() {
 }
 
 function aplicar() {
+  raiz.dataset.tema = escolha.tema ?? (sistemaEscuro.matches ? 'escuro' : 'claro')
+  raiz.style.colorScheme = raiz.dataset.tema === 'escuro' ? 'dark' : 'light'
+  // a barra do navegador no celular acompanha a folha
+  document.querySelector('meta[name=theme-color]').content = raiz.dataset.tema === 'escuro' ? '#1f2523' : '#ffffff'
   raiz.dataset.movimento = (escolha.movimento ?? (sistemaCalmo.matches ? 'reduzido' : 'ligado'))
   ouvintes.forEach(avisarTela => avisarTela())
 }
 
 sistemaCalmo.addEventListener('change', aplicar)
+sistemaEscuro.addEventListener('change', aplicar)
 // outra aba do site mudou a escolha
 addEventListener('storage', e => { if (e.key === CHAVE) { escolha = ler(); aplicar() } })
 
@@ -41,5 +47,7 @@ function assinar(avisarTela) {
   return () => ouvintes.delete(avisarTela)
 }
 
+const temaEscolhido = () => escolha.tema ?? 'sistema'
+export const useTemaEscolhido = () => useSyncExternalStore(assinar, temaEscolhido)
 export const movimentoReduzido = () => raiz.dataset.movimento === 'reduzido'
 export const useMovimentoReduzido = () => useSyncExternalStore(assinar, movimentoReduzido)

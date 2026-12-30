@@ -11,6 +11,9 @@
       (function (raiz) {
         var escolha = {}
         try { escolha = JSON.parse(localStorage.getItem('aparencia')) || {} } catch (e) { /* vale o do sistema */ }
+        raiz.dataset.tema = escolha.tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro')
+        // até o CSS chegar, o navegador já pinta o fundo certo
+        raiz.style.colorScheme = raiz.dataset.tema === 'escuro' ? 'dark' : 'light'
         raiz.dataset.movimento = escolha.movimento || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduzido' : 'ligado')
       })(document.documentElement)
     </script>

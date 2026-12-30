@@ -29,9 +29,8 @@
 .escolhidas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px clamp(32px, 4vw, 80px); align-items: start; margin-top: 28px; }
 .principal { position: sticky; top: 32px; }
 /* Placa de vídeo é larga e baixa: sobra fundo em cima e embaixo dela na foto */
-.principal.PLACA_DE_VIDEO > .foto { margin-block: -9% -9%; }
-.principal.PROCESSADOR > .foto { margin-block: -9% -8%; }
-.principal-tipo { color: var(--grafite); font-size: 15px; }
+.principal:is(.PLACA_DE_VIDEO, .PROCESSADOR) > .foto:not(.minha) { aspect-ratio: 100 / 57; object-fit: cover; }
+.principal-tipo { margin-top: 8px; color: var(--grafite); font-size: 15px; }
 .principal .fatos { margin-top: 18px; border-top: 1px solid var(--linha); }
 .principal .fatos div { display: flex; justify-content: space-between; gap: 24px; padding: 7px 0; border-bottom: 1px solid var(--linha); line-height: 1.4; }
 .principal .fatos dt { color: var(--grafite); }
@@ -50,7 +49,7 @@
   content: ''; grid-column: 2 / -1; height: 5px; margin-top: 6px;
   background: linear-gradient(var(--barra, var(--tinta)) 0 0) 0 0 / max(3px, var(--parte) * 100%) 100% no-repeat, linear-gradient(var(--linha) 0 0) 0 100% / 100% 1px no-repeat;
 }
-.recibo .sobra { --barra: #7c8784; padding-top: 6px; }
+.recibo .sobra { --barra: var(--contorno); padding-top: 6px; }
 .por-orcamento .resumo { grid-column: 1 / -1; padding-inline: var(--borda); }
 
 /* Sem montagem para mostrar: o PC no escuro, com o que pesa mais para o uso aceso */

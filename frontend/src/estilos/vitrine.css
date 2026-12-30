@@ -49,10 +49,10 @@
 .grupo .link { font-size: 15px; font-stretch: 100%; letter-spacing: 0; }
 .peca { position: relative; align-items: center; min-height: calc(var(--foto) * .75 + 2px); border-bottom: 1px solid var(--linha); }
 .peca:last-child { border-bottom: 0; }
-.peca-foto { display: block; grid-row: 1 / span 2; }
+.peca-foto { display: grid; place-items: center; align-self: stretch; grid-row: 1 / span 2; }
 .peca-foto .foto { transition: scale .25s ease-out; }
 .peca-foto:hover .foto { scale: 1.05; }
-.peca:is(.nao-serve):not(.escolhida) .peca-foto { opacity: .5; }
+.peca:is(.nao-serve):not(.escolhida) .foto { opacity: .5; }
 .peca-nome { min-width: 0; padding: 10px 0; }
 .marca-da-peca { color: var(--grafite); font-size: 15px; line-height: 1.35; }
 .peca h3 { font-size: clamp(17px, 1.25vw, 22px); letter-spacing: -.015em; line-height: 1.12; }
@@ -80,12 +80,12 @@
 .kits { display: inline-grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: 47px; border: 1.5px solid var(--tinta); border-radius: 4px; }
 .kits button { height: 100%; font-size: 21px; text-align: center; }
 .kits button:hover:not(:disabled) { background: var(--bancada); }
-.kits button:disabled { color: #97a19e; }
+.kits button:disabled { color: var(--apagado); }
 .kits output { min-width: 5ch; font-size: 15px; font-weight: 650; text-align: center; }
 .sem-nada { display: grid; justify-items: start; gap: 12px; padding: 32px 0; font-size: 18px; }
 .sem-nada > * { grid-column: 1 / -1; }
 .sem-nada h1 { font-size: 36px; }
-.esperando i { background: #dce0de; }
+.esperando i { background: var(--espaco); }
 .tabela.esperando { margin-top: 76px; }
 .tabela.esperando i { grid-column: 1 / -1; height: calc(var(--foto) * .75 - 6px); margin-bottom: 8px; }
 .vitrine > .faixa { margin-top: 24px; }
@@ -101,7 +101,7 @@
 .voltar svg, .vizinha svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
 /* Todas as peças do tipo, em miniatura: a aberta leva o traço do menu, e a que não encaixa fica apagada, como na vitrine */
 .ficha-fila { --queda: 3px; flex: 0 1 auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 84px); min-width: 0; }
-.ficha-fila a { display: grid; align-content: center; min-height: 48px; padding: 2px 4px 5px; }
+.ficha-fila a { display: grid; align-content: center; min-height: 48px; padding: 2px 4px 5px; background: var(--manta) content-box; }
 .ficha-fila .foto { opacity: .72; transition: opacity .12s; }
 .ficha-fila .nao-serve .foto { opacity: .32; }
 .ficha-fila a:is(:hover, :focus-visible, [aria-current]) .foto { opacity: 1; }
@@ -109,7 +109,7 @@
 .vizinha { display: none; }
 .vizinha.depois svg { rotate: 180deg; }
 .ficha figure { grid-row: 2 / span 2; }
-.ficha-foto { display: block; }
+.ficha-foto { display: flow-root; }
 /* As fotos têm a mesma tela 4:3. Nas peças largas e baixas sobra fundo em cima e embaixo, e aqui ele só afasta o resto */
 .ficha figure:is(.PLACA_DE_VIDEO, .PROCESSADOR, .MEMORIA, .FONTE) .foto:not(.minha) { margin-block: -7% -6%; }
 .ficha figure.ARMAZENAMENTO .foto:not(.minha) { margin-block: -10% -8%; }
@@ -181,7 +181,7 @@
   .peca { min-height: 0; padding: 12px 0 14px; }
   /* O nome comprido não pode mandar na largura das colunas dos fatos */
   .peca > *, .grupo, .tabela > .sem-nada { grid-column: 1 / -1; contain: inline-size; }
-  .peca-foto { grid-area: 1 / 1 / 3 / -1; justify-self: start; width: 112px; margin-left: -8px; }
+  .peca-foto { grid-area: 1 / 1 / 3 / -1; justify-self: start; width: 104px; }
   .peca-nome, .peca:not(:has(.encaixe)) > .peca-nome { margin-left: 116px; padding: 0; }
   .peca h3 { font-size: 18px; }
   .peca-escolha { grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 8px 0 0 116px; padding: 0; }
@@ -198,7 +198,7 @@
   /* A peça anterior e a próxima ficam dos dois lados da foto */
   .ficha-caminho { display: contents; }
   .ficha-fila { display: none; }
-  .vizinha { grid-area: 2 / 1; z-index: 1; display: grid; place-items: center; align-self: center; width: 44px; height: 88px; margin: 0 -10px; }
+  .vizinha { grid-area: 2 / 1; z-index: 1; display: grid; place-items: center; align-self: center; width: 44px; height: 88px; margin: 0 -10px; color: #101312; }
   .vizinha.depois { justify-self: end; }
   .vizinha svg { width: 24px; height: 24px; }
   .ficha figure { grid-area: 2 / 1; margin: -8px 0 0; }

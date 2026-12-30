@@ -10,23 +10,34 @@ Quem monta o primeiro PC tem dois medos: comprar peça que não encaixa e não s
 
 Quatro regras seguram o resto:
 
-1. **Só o PC fica no preto.** Peça é quase sempre preta; no fundo escuro ela some. As peças ficam na bancada clara, todas na mesma luz.
+1. **Só o PC fica no preto.** Peça é quase sempre preta; no fundo escuro ela some. No tema claro as peças ficam direto na bancada. No escuro, em cima da manta cinza.
 2. **Luz é resposta.** O PC começa desligado. Só acende o que a pessoa escolheu ou está apontando, e as cores são as da própria foto. Nada mais no site brilha.
 3. **Cada peça aparece em um lugar só.** Não existe lista repetindo o que o PC já mostra.
 4. **O verde significa "encaixa".** É a cor da máscara das placas de circuito e a única cor da marca. Se está verde, está certo ou é o próximo passo. Vermelho e âmbar só aparecem quando algo não encaixa ou pede atenção.
 
 ## Cores
 
-| Nome | Valor | Onde |
-|---|---|---|
-| Bancada | `#E6E9E8` | Fundo das peças e das áreas de escolha |
-| Folha | `#FFFFFF` | Barras, perguntas, texto corrido, janelas e a peça já escolhida na vitrine |
-| Tinta | `#101312` | Texto, contorno dos botões secundários e as barras do recibo |
-| Grafite | `#56605D` | Texto de apoio |
-| Preto | `#000000` | O palco do PC e a abertura da página inicial, mais nada |
-| Verde de placa | `#007045` | Ação principal, peça na montagem, "encaixa" |
+São dois temas com os mesmos nomes. O padrão é o do sistema, e a pessoa pode trocar em Configurações. O preto do PC é igual nos dois.
 
-Apoio: linha `#CBD2CF`; erro `#B3261E`; aviso `#855000`. No preto, as mesmas funções usam verde `#35C98B`, erro `#FF8A80`, aviso `#F2B544`, texto de apoio `#A7B1AD` e linha `#333A37`.
+| Nome | Claro | Escuro | Onde |
+|---|---|---|---|
+| Bancada | `#E6E9E8` | `#141817` | Fundo das peças e das áreas de escolha |
+| Folha | `#FFFFFF` | `#1F2523` | Barras, perguntas, texto corrido, janelas e a peça já escolhida na vitrine |
+| Tinta | `#101312` | `#EFF3F1` | Texto, contorno dos botões secundários e as barras do recibo |
+| Grafite | `#56605D` | `#A7B1AD` | Texto de apoio |
+| Linha | `#CBD2CF` | `#3A4340` | Separa itens de uma lista |
+| Contorno | `#7C8784` | `#84908C` | Borda dos campos |
+| Manta | não aparece | `#9AA5A1` | Atrás da foto de cada peça |
+| Preto | `#000000` | `#000000` | O palco do PC e a abertura da página inicial, mais nada |
+| Verde de placa | `#007045` | `#35C98B` | Ação principal, peça na montagem, "encaixa" |
+
+Apoio: erro `#B3261E` no claro e `#FF8A80` no escuro; aviso `#855000` e `#F2B544`. O que fica por cima do preto usa sempre as cores do escuro. A lista inteira está no começo de `base.css`, e nenhuma cor que depende do tema fica solta em outro arquivo.
+
+**O escuro não é o claro ao contrário.** São três camadas: a bancada é a mais funda, a folha fica um degrau acima e a linha, mais um. O verde, o vermelho e o âmbar clareiam para continuar legíveis, e o texto em cima deles passa a ser preto.
+
+**A manta** é a que se usa para não dar choque nas placas. As peças pretas têm muito cinza, então o fundo escuro e o cinza médio apagam o contorno delas. O tom foi escolhido medindo a borda das 49 fotos: neste, 4 ficam com menos de 60% do contorno visível; na bancada escura seriam 13. No montador e na vitrine ela desce como uma faixa só, e nunca leva texto em cima. A vaga, na manta, é um recorte mais escuro.
+
+O campo que o navegador preenche sozinho fica em um verde bem apagado, no lugar do azul do Chrome.
 
 Todo texto tem contraste mínimo de 4,5:1 com o fundo dele. Cor nunca é o único sinal: o estado também vem escrito.
 
@@ -63,11 +74,11 @@ Um quadrado com um triângulo no canto. É o triângulo dourado que todo process
 
 **As peças.**
 
-- 1200 x 900, fundo transparente, a mesma margem, a mesma sombra e a luz vindo de cima. O fundo é a cor Bancada.
+- 1200 x 900, fundo transparente, a mesma margem, a mesma sombra e a luz vindo de cima. O fundo é a cor Bancada no claro e a Manta no escuro.
 - Processadores, SSDs, memórias e placas-mãe de frente, com a perspectiva corrigida. Todas as placas-mãe em pé, com as portas à esquerda.
 - Sem foto livre: imagem do modelo 3D com o aviso "Imagem ilustrativa".
 
-**A vaga.** A peça que falta aparece como um recorte claro na bancada, com o contorno dela, como na espuma de uma caixa de ferramentas. A do próximo passo é verde. Cada vaga tem o tamanho e o lugar da foto que vai entrar.
+**A vaga.** A peça que falta aparece como um recorte na bancada, com o contorno dela, como na espuma de uma caixa de ferramentas. A do próximo passo é verde. Cada vaga tem o tamanho e o lugar da foto que vai entrar.
 
 **Crédito.** Autor, licença e o que foi mudado, sempre junto da foto do PC, na página da peça e em Créditos das fotos.
 

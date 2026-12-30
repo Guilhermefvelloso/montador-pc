@@ -9,8 +9,8 @@
 .botao.segundo { background: transparent; border-color: currentColor; color: var(--tinta); }
 .botao.segundo:hover { background: var(--tinta); border-color: var(--tinta); color: var(--folha); }
 :is(.no-preto, .palco, .sobre-foto) .botao.segundo:hover { color: #000; }
-.botao.perigo { background: var(--erro); border-color: var(--erro); color: #fff; }
-.botao.perigo:hover { background: #8c1c16; border-color: #8c1c16; }
+.botao.perigo { background: var(--erro); border-color: var(--erro); color: var(--sobre-erro); }
+.botao.perigo:hover { background: var(--erro-forte); border-color: var(--erro-forte); }
 .botao.pequeno { min-height: 44px; padding: 0 16px; font-size: 15px; }
 .botao.grande { min-height: 60px; padding: 0 30px; font-size: 18px; }
 .botao:disabled { background: transparent; border-color: var(--linha); color: var(--grafite); }
@@ -60,9 +60,8 @@
   .menu { display: none; }
   .menu.aberto {
     position: absolute; inset: 100% 0 auto; display: grid; gap: 0; padding: 8px var(--margem) 24px;
-    background: var(--folha); color: #101312; box-shadow: 0 24px 40px rgb(0 0 0 / .28);
+    background: var(--folha); color: var(--tinta); box-shadow: 0 24px 40px rgb(0 0 0 / .28);
   }
-  .sobre-foto .menu.aberto { --verde: #007045; --sobre-verde: #fff; --linha: #cbd2cf; --tinta: #101312; --folha: #fff; background: #fff; }
   .menu nav, .topo-acoes, .topo-conta { display: grid; gap: 0; margin: 0; padding: 8px 0; border: 0; }
   .topo-acoes, .topo-conta { border-top: 1px solid var(--linha); }
   .menu a:not(.botao), .menu button { min-height: 48px; font-size: 18px; }
@@ -88,6 +87,8 @@
 .foto.modelo { padding: 5% 9% 6%; filter: drop-shadow(0 var(--queda, 12px) var(--queda, 12px) rgb(0 0 0 / .26)); }
 .foto.modelo.pequena { padding: 13% 18% 14%; }
 .arranjo, .salva-pecas, .lista-de-creditos { --queda: 5px; }
+/* No escuro a peça preta some. A foto fica em uma manta cinza, como a que protege a bancada; no claro ela é transparente */
+.fileira-foto, .peca-foto, .ficha-foto, .arranjo, .exemplo-pecas .foto, .recibo .foto, .principal > .foto, .salva-pecas :is(.foto, .vaga), .lista-de-creditos .foto { background: var(--manta); }
 .foto.sem-foto { display: grid; place-items: center; }
 /* O recorte da peça que falta. O verde é o do próximo passo e tem a mesma forma, porque a foto serve de máscara */
 /* O que depende do servidor. Só aparece se a resposta demorar, para não piscar */
@@ -96,8 +97,8 @@
 @keyframes surgir { from { opacity: 0; } }
 
 .vaga { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; }
-.vaga img { width: 100%; height: 100%; object-fit: contain; }
-.vaga.verde::before, .vaga.verde::after, .proxima .vaga::before, .proxima .vaga::after { content: ''; position: absolute; inset: 0; background: var(--verde); mask: var(--vaga) center / contain no-repeat; }
+.vaga img { width: 100%; height: 100%; object-fit: contain; filter: var(--vaga-luz); }
+.vaga.verde::before, .vaga.verde::after, .proxima .vaga::before, .proxima .vaga::after { content: ''; position: absolute; inset: 0; background: var(--vaga-da-vez); mask: var(--vaga) center / contain no-repeat; }
 .miniatura { width: 56px; height: 56px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .miniatura .cheio { fill: currentColor; stroke: none; }
 .credito { font-size: 13px; line-height: 1.4; }
@@ -109,7 +110,7 @@
 /* Campos */
 .campo { display: grid; gap: 6px; }
 .campo label { font-weight: 600; font-size: 15px; }
-.campo-caixa { display: flex; border: 1.5px solid #7c8784; border-radius: 4px; background: var(--folha); }
+.campo-caixa { display: flex; border: 1.5px solid var(--contorno); border-radius: 4px; background: var(--folha); }
 .campo-caixa:focus-within { border-color: var(--verde); outline: 3px solid var(--verde); outline-offset: 0; }
 .campo input { flex: 1; min-width: 0; height: 49px; padding: 0 14px; border: 0; background: none; font-size: 16px; outline: none; }
 .campo-caixa button { padding: 0 14px; min-width: 44px; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
@@ -127,7 +128,7 @@
 .senha-exigencias ul { display: grid; gap: 6px; }
 .senha-exigencias li, .senha-iguais { display: flex; align-items: center; gap: 9px; }
 .senha-exigencias .feita, .senha-iguais { color: var(--verde); font-weight: 550; }
-.marcado { flex: none; width: 18px; height: 18px; fill: none; stroke: #7c8784; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.marcado { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--contorno); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .marcado path { stroke: none; }
 .feita .marcado, .senha-iguais .marcado { stroke: var(--verde); }
 .feita .marcado circle, .senha-iguais .marcado circle { fill: var(--verde); }
@@ -143,10 +144,12 @@
 .codigo .campo-caixa { position: relative; container-type: inline-size; height: 60px; border: 0; background: none; overflow: clip; }
 .codigo .campo-caixa:focus-within { outline: none; }
 .codigo-casas { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-.codigo-casas i { border: 1.5px solid #7c8784; border-radius: 4px; background: var(--folha); }
+.codigo-casas i { border: 1.5px solid var(--contorno); border-radius: 4px; background: var(--folha); }
 .codigo-casas .atual { border: 3px solid var(--verde); }
 .com-erro .codigo-casas i { border-color: var(--erro); }
 .codigo input { --casa: calc((100cqw + 8px) / 6); position: absolute; inset: 0 auto 0 0; flex: none; width: calc(100% + 100cqw / 6); height: 100%; padding: 0 0 0 calc((var(--casa) - 8px - 1ch) / 2); font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: calc(var(--casa) - 1ch); }
+/* Aqui a cor do preenchimento automático esconderia as casas: a transição sem fim segura a de antes */
+.codigo input:autofill { box-shadow: none; transition: background-color 99999s; }
 .codigo-saidas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; }
 .codigo-espera { display: inline-flex; align-items: center; min-height: 44px; color: var(--grafite); font-variant-numeric: tabular-nums; }
 

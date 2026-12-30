@@ -12,6 +12,13 @@ export default function Topo({ sobreFoto = false, children }) {
   const { pathname, search } = useLocation()
   const [aberto, setAberto] = useState(false)
   useEffect(() => setAberto(false), [pathname, search])
+  // A janela cresceu e o menu voltou para o topo
+  useEffect(() => {
+    const largo = matchMedia('(min-width: 1241px)')
+    const fechar = () => setAberto(false)
+    largo.addEventListener('change', fechar)
+    return () => largo.removeEventListener('change', fechar)
+  }, [])
 
   // Quem entra no meio de uma montagem volta para ela com as peças
   const estado = pathname.startsWith('/montador') ? { voltar: pathname + search } : undefined
