@@ -121,8 +121,7 @@ O [`Dockerfile`](Dockerfile) põe a tela e a API em uma imagem só, sem o banco 
 
 ```bash
 docker build -t montador-pc .
-docker run -p 8080:8080 -e DATABASE_URL=jdbc:postgresql://servidor:5432/banco \
-  -e DATABASE_USER=usuario -e DATABASE_PASSWORD=senha montador-pc
+docker run -p 8080:8080 -e DATABASE_URL=postgresql://usuario:senha@servidor/banco montador-pc
 ```
 
 O site foi feito para rodar na [Vercel](https://vercel.com/docs/functions/runtimes/container) com o banco no [Neon](https://neon.com), que desligam quando ninguém usa e podem ter várias cópias no ar ao mesmo tempo:
@@ -131,12 +130,20 @@ O site foi feito para rodar na [Vercel](https://vercel.com/docs/functions/runtim
 - **A página abre antes de o Java acordar:** telas, fotos e catálogo são iguais para todo mundo, então a CDN guarda uma cópia. Só o que é de cada pessoa espera o servidor.
 - **As tabelas se atualizam sozinhas:** o Flyway aplica as migrações novas na partida.
 
+Para publicar o seu:
+
+1. No Neon, crie um projeto, abra **Connect** e copie o endereço do banco.
+2. Na Vercel, importe o repositório. Antes do **Deploy**, cole o endereço em `DATABASE_URL` e acrescente `PORT=8080`, `COOKIE_SEGURO=true` e `CABECALHOS_DO_PROXY=native`.
+
+Depois disso, cada envio para a `main` publica de novo. As outras branches ficam de fora, porque usariam o mesmo banco.
+
 Tudo o que muda de um lugar para outro vem de variáveis de ambiente:
 
 | Variável | Para que serve | Padrão |
 |---|---|---|
 | `PORT` | Porta do site | `8080` |
-| `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD` | Banco PostgreSQL | o do Docker, no próprio computador |
+| `DATABASE_URL` | Endereço do PostgreSQL, como o Neon mostra (`postgresql://usuario:senha@servidor/banco`) ou em jdbc | o do Docker, no próprio computador |
+| `DATABASE_USER`, `DATABASE_PASSWORD` | Só se o usuário e a senha não estiverem no endereço | os do Docker |
 | `DATABASE_CONEXOES` | Máximo de conexões que cada cópia do site abre com o banco | `5` |
 | `COOKIE_SEGURO` | Com `true`, os cookies só andam por https. Ligue no site publicado | `false` |
 | `CABECALHOS_DO_PROXY` | Com `native`, o endereço de quem acessa vem do proxy. Ligue só se houver um na frente do site, como na Vercel | `none` |

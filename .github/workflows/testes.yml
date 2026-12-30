@@ -43,6 +43,8 @@ jobs:
         run: ./mvnw -B -ntp surefire:test
         env:
           SPRING_PROFILES_ACTIVE: postgres
+          # Usuário e senha dentro do endereço, como no site publicado
+          DATABASE_URL: postgresql://montador:montador@localhost:5433/montador
 
   tela:
     name: Tela

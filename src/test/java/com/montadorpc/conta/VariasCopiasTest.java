@@ -74,9 +74,10 @@ class VariasCopiasTest {
         assertThat(robo.cadastrar(porta(uma), emailNovo()).statusCode()).isEqualTo(201);
     }
 
+    /** Com nome próprio, o banco em memória é só destas cópias: desligá-las não atrapalha os outros testes. */
     private static ConfigurableApplicationContext ligar() {
         return new SpringApplicationBuilder(MontadorPcApplication.class).run("--server.port=0",
-                "--CABECALHOS_DO_PROXY=native");
+                "--spring.application.name=varias-copias", "--CABECALHOS_DO_PROXY=native");
     }
 
     private static int porta(ConfigurableApplicationContext copia) {
