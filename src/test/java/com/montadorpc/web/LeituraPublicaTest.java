@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.head;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -41,6 +43,13 @@ class LeituraPublicaTest {
                 .andExpect(header().string("Cache-Control", containsString("public")))
                 .andExpect(header().string("CDN-Cache-Control", startsWith("max-age=600")))
                 .andExpect(header().doesNotExist("Set-Cookie"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/", "/montador", "/api/pecas", "/pecas/teste.webp"})
+    void perguntarPeloEnderecoSemLerTambemNaoDaCookie(String endereco) throws Exception {
+        mvc.perform(head(endereco)).andExpect(status().isOk()).andExpect(header().doesNotExist("Set-Cookie"));
+        mvc.perform(options(endereco)).andExpect(status().isOk()).andExpect(header().doesNotExist("Set-Cookie"));
     }
 
     @ParameterizedTest

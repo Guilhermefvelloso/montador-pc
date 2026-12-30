@@ -1,6 +1,7 @@
 package com.montadorpc.web;
 
 import java.time.Clock;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -29,7 +30,8 @@ class Seguranca {
     @Order(1)
     SecurityFilterChain filtrosDaLeitura(HttpSecurity http) {
         return http
-                .securityMatchers(pedidos -> pedidos.requestMatchers(HttpMethod.GET, LeituraPublica.ENDERECOS))
+                .securityMatchers(pedidos -> List.of(HttpMethod.GET, HttpMethod.HEAD, HttpMethod.OPTIONS)
+                        .forEach(metodo -> pedidos.requestMatchers(metodo, LeituraPublica.ENDERECOS)))
                 .authorizeHttpRequests(pedidos -> pedidos.anyRequest().permitAll())
                 .csrf(AbstractHttpConfigurer::disable)
                 .headers(cabecalhos -> cabecalhos.cacheControl(HeadersConfigurer.CacheControlConfig::disable))
