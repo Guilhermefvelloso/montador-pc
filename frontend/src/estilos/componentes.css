@@ -112,12 +112,42 @@
 .com-erro .campo-nota { color: var(--erro); font-weight: 550; }
 .formulario { display: grid; gap: 20px; }
 .formulario .link { justify-self: start; }
-.formulario-troca { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; color: var(--grafite); }
+.formulario-troca { color: var(--grafite); }
 .formulario-troca .link { color: var(--tinta); }
+.formulario-troca p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
+
+/* O que a senha nova precisa ter, marcado enquanto a pessoa digita */
+.senha-exigencias { display: grid; gap: 10px; margin-top: 4px; font-size: 15px; line-height: 1.35; color: var(--grafite); }
+.senha-exigencias ul { display: grid; gap: 6px; }
+.senha-exigencias li, .senha-iguais { display: flex; align-items: center; gap: 9px; }
+.senha-exigencias .feita, .senha-iguais { color: var(--verde); font-weight: 550; }
+.marcado { flex: none; width: 18px; height: 18px; fill: none; stroke: #7c8784; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.marcado path { stroke: none; }
+.feita .marcado, .senha-iguais .marcado { stroke: var(--verde); }
+.feita .marcado circle, .senha-iguais .marcado circle { fill: var(--verde); }
+.feita .marcado path, .senha-iguais .marcado path { stroke: var(--sobre-verde); stroke-width: 2; }
+.senha-forca { display: grid; gap: 7px; }
+.senha-forca i { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.senha-forca b { height: 5px; background: var(--linha); }
+.senha-forca strong { color: var(--tinta); font-weight: 650; }
+.nivel-1 b:nth-child(-n + 1), .nivel-2 b:nth-child(-n + 2) { background: var(--aviso); }
+.nivel-3 b:nth-child(-n + 3), .nivel-4 b { background: var(--verde); }
+
+/* O código do e-mail: um campo só, com as seis casas desenhadas atrás dele */
+.codigo .campo-caixa { position: relative; container-type: inline-size; height: 60px; border: 0; background: none; overflow: clip; }
+.codigo .campo-caixa:focus-within { outline: none; }
+.codigo-casas { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.codigo-casas i { border: 1.5px solid #7c8784; border-radius: 4px; background: var(--folha); }
+.codigo-casas .atual { border: 3px solid var(--verde); }
+.com-erro .codigo-casas i { border-color: var(--erro); }
+.codigo input { --casa: calc((100cqw + 8px) / 6); position: absolute; inset: 0 auto 0 0; flex: none; width: calc(100% + 100cqw / 6); height: 100%; padding: 0 0 0 calc((var(--casa) - 8px - 1ch) / 2); font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: calc(var(--casa) - 1ch); }
+.codigo-saidas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; }
+.codigo-espera { display: inline-flex; align-items: center; min-height: 44px; color: var(--grafite); font-variant-numeric: tabular-nums; }
 
 /* Faixa de erro ou aviso, junto de onde aconteceu */
 .faixa { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 16px 20px; background: var(--folha); border-left: 6px solid var(--erro); font-weight: 500; }
 .faixa.aviso { border-color: var(--aviso); }
+.faixa.certo { border-color: var(--verde); }
 .faixa p { max-width: 80ch; }
 p.faixa { display: block; }
 

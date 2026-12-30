@@ -42,7 +42,7 @@ class SessaoTest {
         assertThat(csrf).contains("SameSite=Strict", "Secure").doesNotContain("HttpOnly"); // o React precisa ler
 
         HttpResponse<String> cadastro = ana.cadastrar(porta, email);
-        assertThat(cadastro.statusCode()).isEqualTo(201);
+        assertThat(cadastro.statusCode()).isEqualTo(200);
         assertThat(cookie(cadastro, SESSAO)).contains("HttpOnly", "SameSite=Strict", "Secure");
         String sessaoAntiga = ana.cookies.get(SESSAO);
         String tokenAntigo = ana.cookies.get(CSRF);
@@ -79,9 +79,9 @@ class SessaoTest {
     /** Sem um proxy na frente, o cabeçalho é só um texto que qualquer programa escreve. */
     @Test
     void semProxyNinguemEscolheOProprioEndereco() throws Exception {
-        for (int i = 0; i < LimiteDeCadastros.MAXIMO; i++) {
+        for (int i = 0; i < LimiteDeEnvios.POR_REDE; i++) {
             ana.encaminhadoDe = "203.0.113." + i;
-            assertThat(ana.cadastrar(porta, emailNovo()).statusCode()).isEqualTo(201);
+            assertThat(ana.cadastrar(porta, emailNovo()).statusCode()).isEqualTo(200);
         }
         ana.encaminhadoDe = "203.0.113.200";
         assertThat(ana.cadastrar(porta, emailNovo()).statusCode()).isEqualTo(429);

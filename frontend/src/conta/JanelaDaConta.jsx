@@ -1,21 +1,13 @@
-import { useState } from 'react'
 import Janela from '../componentes/Janela'
-import FormularioDaConta from './FormularioDaConta'
+import { useFluxoDaConta } from './useFluxoDaConta'
 
 // O login por cima da tela, para quem está no meio de alguma coisa.
 export default function JanelaDaConta({ recado, onPronto, onFechar }) {
-  const [criando, setCriando] = useState(false)
-  const [email, setEmail] = useState('')
-
-  function trocar(digitado) {
-    setEmail(digitado)
-    setCriando(c => !c)
-  }
-
+  const { titulo, texto, corpo } = useFluxoDaConta({ primeira: 'entrar', onPronto })
   return (
-    <Janela titulo={criando ? 'Criar conta' : 'Entrar'} tituloId="conta-titulo" comFormulario onFechar={onFechar}>
-      <p>{recado}</p>
-      <FormularioDaConta key={String(criando)} criando={criando} email={email} onTrocar={trocar} onPronto={onPronto} />
+    <Janela titulo={titulo} tituloId="conta-titulo" comFormulario onFechar={onFechar}>
+      <p>{texto ?? recado}</p>
+      {corpo}
       <button type="button" className="link" onClick={onFechar}>Agora não</button>
     </Janela>
   )

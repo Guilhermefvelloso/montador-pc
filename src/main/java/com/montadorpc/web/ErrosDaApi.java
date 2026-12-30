@@ -5,7 +5,9 @@ import java.time.Duration;
 import java.util.Map;
 import java.util.TreeMap;
 
+import com.montadorpc.conta.CampoInvalidoException;
 import com.montadorpc.conta.MuitasTentativasException;
+import com.montadorpc.conta.SemCorreioException;
 import org.apache.catalina.connector.ClientAbortException;
 import org.springframework.beans.TypeMismatchException;
 import org.springframework.beans.factory.annotation.Value;
@@ -37,17 +39,19 @@ import org.springframework.web.util.UriUtils;
 @RestControllerAdvice
 class ErrosDaApi extends ResponseEntityExceptionHandler {
 
-    private static final Map<Integer, String> TITULOS = Map.of(
-            400, "Pedido inválido",
-            401, "Entre na sua conta",
-            403, "Pedido recusado",
-            404, "Não encontrado",
-            405, "Método não aceito",
-            409, "Já existe",
-            415, "Formato não aceito",
-            422, "Não deu para usar os dados",
-            429, "Muitas tentativas",
-            500, "Erro no servidor");
+    private static final Map<Integer, String> TITULOS = Map.ofEntries(
+            Map.entry(400, "Pedido inválido"),
+            Map.entry(401, "Entre na sua conta"),
+            Map.entry(403, "Pedido recusado"),
+            Map.entry(404, "Não encontrado"),
+            Map.entry(405, "Método não aceito"),
+            Map.entry(409, "Já existe"),
+            Map.entry(410, "O código não vale mais"),
+            Map.entry(415, "Formato não aceito"),
+            Map.entry(422, "Não deu para usar os dados"),
+            Map.entry(429, "Muitas tentativas"),
+            Map.entry(500, "Erro no servidor"),
+            Map.entry(503, "Indisponível no momento"));
 
     private final Resource tela;
 
@@ -76,12 +80,24 @@ class ErrosDaApi extends ResponseEntityExceptionHandler {
     @ExceptionHandler
     ResponseEntity<Object> muitasTentativas(MuitasTentativasException e, WebRequest pedido) {
         Duration espera = e.getEspera();
-        long minutos = Math.max(1, (espera.toSeconds() + 59) / 60);
+        long segundos = Math.max(1, (espera.toMillis() + 999) / 1000);
+        long minutos = (segundos + 59) / 60;
+        String quanto = segundos < 60 ? segundos + (segundos == 1 ? " segundo" : " segundos")
+                : minutos + (minutos == 1 ? " minuto" : " minutos");
         HttpHeaders cabecalhos = new HttpHeaders();
-        cabecalhos.set(HttpHeaders.RETRY_AFTER, String.valueOf(Math.max(1, espera.toSeconds())));
+        cabecalhos.set(HttpHeaders.RETRY_AFTER, String.valueOf(segundos));
         return responder(e, HttpStatus.TOO_MANY_REQUESTS,
-                "Muitas tentativas seguidas. Espere %d %s e tente de novo."
-                        .formatted(minutos, minutos == 1 ? "minuto" : "minutos"), cabecalhos, pedido);
+                "Muitas tentativas seguidas. Espere " + quanto + " e tente de novo.", cabecalhos, pedido);
+    }
+
+    @ExceptionHandler
+    ResponseEntity<Object> semCorreio(SemCorreioException e, WebRequest pedido) {
+        return responder(e, HttpStatus.SERVICE_UNAVAILABLE, e.getMessage(), new HttpHeaders(), pedido);
+    }
+
+    @ExceptionHandler
+    ResponseEntity<Object> campoInvalido(CampoInvalidoException e, WebRequest pedido) {
+        return comCampos(e, Map.of(e.getCampo(), e.getMessage()), new HttpHeaders(), e.getStatus(), pedido);
     }
 
     /**
@@ -107,6 +123,11 @@ class ErrosDaApi extends ResponseEntityExceptionHandler {
         e.getBindingResult().getFieldErrors().forEach(erro -> campos.putIfAbsent(erro.getField(),
                 erro.isBindingFailure() ? "O valor de \"" + erro.getField() + "\" não é válido."
                         : erro.getDefaultMessage()));
+        return comCampos(e, campos, cabecalhos, status, pedido);
+    }
+
+    private ResponseEntity<Object> comCampos(Exception e, Map<String, String> campos, HttpHeaders cabecalhos,
+            HttpStatusCode status, WebRequest pedido) {
         ProblemDetail corpo = ProblemDetail.forStatusAndDetail(status, String.join(" ", campos.values()));
         corpo.setProperty("campos", campos);
         return handleExceptionInternal(e, corpo, cabecalhos, status, pedido);

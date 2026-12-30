@@ -4,7 +4,7 @@ import { fotoDe } from '../componentes/Foto'
 import Topo from '../componentes/Topo'
 import { useTitulo } from '../componentes/useTitulo'
 import { useConta } from '../conta/conta'
-import FormularioDaConta from '../conta/FormularioDaConta'
+import { useFluxoDaConta } from '../conta/useFluxoDaConta'
 import PcMontado from '../montador/componentes/PcMontado'
 import { useBusca } from '../montador/hooks/useBusca'
 import { luzesDe } from '../montador/luz'
@@ -18,7 +18,6 @@ export default function Entrar({ criando = false }) {
   useTitulo(criando ? 'Criar conta' : 'Entrar')
   const { conta } = useConta()
   const { state } = useLocation()
-  const navigate = useNavigate()
   const destino = state?.voltar ?? DEPOIS
   const pecas = pecasAbertas()
 
@@ -31,16 +30,36 @@ export default function Entrar({ criando = false }) {
       <main id="conteudo" tabIndex={-1}>
         {pecas ? <SuaMontagem pecas={pecas} /> : <UmPc />}
         <div className={`entrar-formulario ${conferindo ? 'conferindo' : ''}`}>
-          <h1>{criando ? 'Criar conta' : 'Entrar'}</h1>
-          {conferindo && <p className="espera" role="status">Conferindo se você já entrou...</p>}
-          <p>{state?.recado ?? (criando
-            ? 'Com uma conta, as suas montagens ficam guardadas e abrem em qualquer computador ou celular.'
-            : 'Abra as montagens que você salvou e continue de onde parou.')}</p>
-          <FormularioDaConta key={`${criando} ${conferindo}`} criando={criando} email={state?.email}
-            onTrocar={email => navigate(criando ? '/entrar' : '/criar-conta', { state: { ...state, email }, replace: true })} onPronto={() => {}} />
+          {/* A chave recomeça o formulário ao trocar de endereço e quando a conferência da conta termina */}
+          <Passos key={`${criando} ${conferindo}`} criando={criando} conferindo={conferindo} />
         </div>
       </main>
     </div>
+  )
+}
+
+function Passos({ criando, conferindo }) {
+  const { state } = useLocation()
+  const navigate = useNavigate()
+  const { titulo, texto, corpo } = useFluxoDaConta({
+    primeira: criando ? 'criar' : 'entrar',
+    email: state?.email,
+    onTelaMudou: (tela, email) => {
+      if ((tela === 'criar') !== criando) {
+        navigate(criando ? '/entrar' : '/criar-conta', { state: { ...state, email }, replace: true })
+      }
+    },
+    onPronto: () => {}, // com a conta aberta, a página já leva ao destino
+  })
+  return (
+    <>
+      <h1>{titulo}</h1>
+      {conferindo && <p className="espera" role="status">Conferindo se você já entrou...</p>}
+      <p>{texto ?? state?.recado ?? (criando
+        ? 'Com uma conta, as suas montagens ficam guardadas e abrem em qualquer computador ou celular.'
+        : 'Abra as montagens que você salvou e continue de onde parou.')}</p>
+      {corpo}
+    </>
   )
 }
 

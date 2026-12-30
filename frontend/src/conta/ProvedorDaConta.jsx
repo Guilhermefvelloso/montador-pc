@@ -6,6 +6,8 @@ import JanelaDaConta from './JanelaDaConta'
 
 export default function ProvedorDaConta({ children }) {
   const [conta, setConta] = useState(() => (jaEntrou() ? undefined : null))
+  const [codigo, setCodigo] = useState(null)
+  const [cadastro, setCadastro] = useState(true)
   const [pedido, setPedido] = useState(null) // login pedido no meio de uma ação
   const mudou = useRef(false)
 
@@ -15,17 +17,42 @@ export default function ProvedorDaConta({ children }) {
     setConta(nova)
   }, [])
 
+  // Quase toda resposta da conta diz o estado inteiro: quem está logado e o código que falta digitar
+  const mudarSessao = useCallback(nova => {
+    mudarConta(nova.conta)
+    setCodigo(nova.codigo && { ...nova.codigo, liberadoEm: Date.now() + nova.codigo.reenviarEm * 1000 })
+    setCadastro(nova.cadastro)
+    return nova.conta
+  }, [mudarConta])
+
   // Se a pessoa entrar antes de esta resposta chegar, a resposta já não vale
   useEffect(() => {
     const controller = new AbortController()
     buscar('/sessao', controller.signal)
-      .then(s => { if (!mudou.current) mudarConta(s.conta) })
+      .then(s => { if (!mudou.current) mudarSessao(s) })
       .catch(e => { if (e.name !== 'AbortError' && !mudou.current) setConta(null) })
     return () => controller.abort()
-  }, [mudarConta])
+  }, [mudarSessao])
 
-  const entrar = useCallback(async dados => mudarConta((await enviar('POST', '/sessao', dados)).conta), [mudarConta])
-  const criarConta = useCallback(async dados => mudarConta((await enviar('POST', '/conta', dados)).conta), [mudarConta])
+  // Estes três respondem a conta de quem entrou, ou nada quando falta o código
+  const entrar = useCallback(async dados => mudarSessao(await enviar('POST', '/sessao', dados)), [mudarSessao])
+  const pedirConta = useCallback(async dados => mudarSessao(await enviar('POST', '/conta', dados)), [mudarSessao])
+  const esqueciASenha = useCallback(async dados => mudarSessao(await enviar('POST', '/senha/codigo', dados)), [mudarSessao])
+
+  const confirmarCodigo = useCallback(async numeros =>
+    mudarSessao(await enviar('POST', '/conta/confirmacao', { codigo: numeros })), [mudarSessao])
+  const reenviarCodigo = useCallback(async () => mudarSessao(await enviar('POST', '/codigo')), [mudarSessao])
+
+  const desistirDoCodigo = useCallback(async () => {
+    setCodigo(null)
+    await enviar('DELETE', '/codigo')
+  }, [])
+
+  const trocarSenhaEsquecida = useCallback(async (numeros, senha) => {
+    await enviar('POST', '/senha', { codigo: numeros, senha })
+    mudarConta(null)
+    setCodigo(null)
+  }, [mudarConta])
 
   const sair = useCallback(async () => {
     await enviar('DELETE', '/sessao')
@@ -59,8 +86,11 @@ export default function ProvedorDaConta({ children }) {
     })
   }, [conta, mudarConta])
 
-  const valor = useMemo(() => ({ conta, entrar, criarConta, sair, apagarConta, comLogin }),
-    [conta, entrar, criarConta, sair, apagarConta, comLogin])
+  const valor = useMemo(() => ({
+    conta, codigo, cadastro, entrar, pedirConta, esqueciASenha, confirmarCodigo, reenviarCodigo, desistirDoCodigo,
+    trocarSenhaEsquecida, sair, apagarConta, comLogin,
+  }), [conta, codigo, cadastro, entrar, pedirConta, esqueciASenha, confirmarCodigo, reenviarCodigo, desistirDoCodigo,
+    trocarSenhaEsquecida, sair, apagarConta, comLogin])
 
   return (
     <ContextoDaConta value={valor}>

@@ -13,17 +13,17 @@ import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import jakarta.validation.Payload;
 
-/** Pelo menos 8 caracteres e no máximo 72 bytes: o BCrypt ignora o que passa disso. */
+/** Só para senha nova: pelo menos 12 caracteres e no máximo 72 bytes, porque o BCrypt ignora o que passa disso. */
 @Documented
 @Constraint(validatedBy = SenhaValida.Validador.class)
 @Target({ElementType.FIELD, ElementType.PARAMETER, ElementType.RECORD_COMPONENT})
 @Retention(RetentionPolicy.RUNTIME)
 @interface SenhaValida {
 
-    int MINIMO_DE_CARACTERES = 8;
+    int MINIMO_DE_CARACTERES = 12;
     int MAXIMO_DE_BYTES = 72;
 
-    String message() default "A senha precisa ter pelo menos 8 caracteres.";
+    String message() default "A senha precisa ter pelo menos 12 caracteres.";
 
     Class<?>[] groups() default {};
 

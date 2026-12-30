@@ -26,6 +26,6 @@ COPY --from=java /obra/site/montador-pc.jar .
 # Liga uma vez com o banco em memória e guarda as classes já lidas, para o site acordar mais rápido
 RUN java -XX:ArchiveClassesAtExit=site.jsa -Dspring.context.exit=onRefresh -jar montador-pc.jar
 USER 10001:10001
-ENV SPRING_PROFILES_ACTIVE=postgres PORT=8080
+ENV SPRING_PROFILES_ACTIVE=postgres,publicado PORT=8080
 EXPOSE 8080
 ENTRYPOINT ["java", "-XX:SharedArchiveFile=site.jsa", "-XX:TieredStopAtLevel=1", "-XX:+UseSerialGC", "-jar", "montador-pc.jar"]

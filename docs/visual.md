@@ -212,6 +212,13 @@ Palco igual ao da vitrine. Em cima da foto, uma fila com a miniatura de todas as
 
 Metade PC, metade formulário na folha branca. Quem deixou uma montagem aberta vê o próprio PC, aceso no que já tem, e "Sua montagem continua aqui". Dentro do montador, o mesmo formulário abre em janela, para não perder as peças.
 
+O caminho é um passo por vez, sempre no mesmo lugar: formulário, código do e-mail e pronto. O título diz o passo, e recarregar a página não perde ele.
+
+- **Senha nova:** o que ela precisa ter fica embaixo do campo e recebe uma marca verde enquanto a pessoa digita. A régua de força tem quatro partes e o nome escrito ao lado. Ela conta palavras e pedaços, não tipos de caractere, e se diz estimada.
+- **Código:** um campo só, com seis casas desenhadas atrás. A casa da vez tem o contorno verde do foco. Embaixo, a contagem para pedir outro à esquerda e a saída ("Trocar e-mail") à direita.
+- **Resposta igual:** a tela nunca diz se um e-mail tem conta. Quem conta isso é o e-mail.
+- **E-mails:** folha branca sobre a bancada, o código grande sobre a cor Bancada com a barra verde ao lado, sem link e sem imagem.
+
 ### Minhas montagens, `/minhas-montagens`
 
 Uma linha larga por montagem. Primeiro o PC dela, aceso no que já tem: dá para ver de longe o que falta. Depois nome, data, total, situação e ações e, ao lado, as peças, com a vaga das que faltam. Vazia, a tela mostra o PC desligado e leva para o montador.

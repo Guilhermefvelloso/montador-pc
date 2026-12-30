@@ -58,12 +58,22 @@ class NavegadorNaRede {
         return pedir(porta, "GET", "/api/sessao", null).body();
     }
 
-    HttpResponse<String> cadastrar(int porta, String email) throws IOException, InterruptedException {
+    HttpResponse<String> pedirConta(int porta, String email) throws IOException, InterruptedException {
         if (!cookies.containsKey(CSRF)) {
             conta(porta);
         }
         return pedir(porta, "POST", "/api/conta", """
                 {"nome": "Ana", "email": "%s", "senha": "%s"}""".formatted(email, Navegador.SENHA));
+    }
+
+    HttpResponse<String> confirmar(int porta, String codigo) throws IOException, InterruptedException {
+        return pedir(porta, "POST", "/api/conta/confirmacao", "{\"codigo\": \"%s\"}".formatted(codigo));
+    }
+
+    /** O cadastro inteiro, com o código do e-mail. Se o pedido for recusado, devolve a recusa. */
+    HttpResponse<String> cadastrar(int porta, String email) throws IOException, InterruptedException {
+        HttpResponse<String> pedido = pedirConta(porta, email);
+        return pedido.statusCode() == 202 ? confirmar(porta, CarteiroDeMentira.codigoPara(email)) : pedido;
     }
 
     HttpResponse<String> entrar(int porta, String email, String senha) throws IOException, InterruptedException {

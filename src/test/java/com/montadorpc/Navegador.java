@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.util.concurrent.atomic.AtomicInteger;
 
+import com.montadorpc.conta.CarteiroDeMentira;
 import jakarta.servlet.http.Cookie;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
@@ -70,9 +71,20 @@ public class Navegador {
         return pedir(HttpMethod.DELETE, caminho, null);
     }
 
-    public ResultActions cadastrar(String nome, String email, String senha) throws Exception {
+    /** Só preenche o formulário: o código vai por e-mail e a conta ainda não existe. */
+    public ResultActions pedirConta(String nome, String email, String senha) throws Exception {
         return post("/api/conta", """
                 {"nome": "%s", "email": "%s", "senha": "%s"}""".formatted(nome, email, senha));
+    }
+
+    public ResultActions confirmar(String codigo) throws Exception {
+        return post("/api/conta/confirmacao", "{\"codigo\": \"%s\"}".formatted(codigo));
+    }
+
+    /** O cadastro inteiro, com o código do e-mail. */
+    public ResultActions cadastrar(String nome, String email, String senha) throws Exception {
+        pedirConta(nome, email, senha).andExpect(status().isAccepted());
+        return confirmar(CarteiroDeMentira.codigoPara(email.strip().toLowerCase()));
     }
 
     public ResultActions entrar(String email, String senha) throws Exception {
@@ -83,12 +95,17 @@ public class Navegador {
     /** Cria uma conta qualquer e devolve o e-mail dela. */
     public String comConta() throws Exception {
         String email = emailNovo();
-        cadastrar("Pessoa", email, SENHA).andExpect(status().isCreated());
+        cadastrar("Pessoa", email, SENHA).andExpect(status().isOk());
         return email;
     }
 
     /** O valor do cookie, ou null para quem ainda não entrou. */
     public String idDaSessao() {
         return sessao == null ? null : sessao.getValue();
+    }
+
+    /** Outra aba do mesmo navegador. */
+    public void usarSessao(String id) {
+        sessao = new Cookie(COOKIE, id);
     }
 }

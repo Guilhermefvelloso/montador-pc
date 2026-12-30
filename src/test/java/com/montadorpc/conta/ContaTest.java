@@ -47,7 +47,7 @@ class ContaTest {
         String email = emailNovo();
 
         navegador.cadastrar("  Ana Lima ", "  " + email.toUpperCase() + " ", SENHA)
-                .andExpect(status().isCreated())
+                .andExpect(status().isOk())
                 .andExpect(jsonPath("$.conta.nome").value("Ana Lima"))
                 .andExpect(jsonPath("$.conta.email").value(email));
 
@@ -57,30 +57,45 @@ class ContaTest {
     }
 
     @Test
-    void emailRepetidoNaoPassaNemTrocandoMaiusculas() throws Exception {
-        String email = navegador.comConta();
-
-        new Navegador(mvc).cadastrar("Outra", email.toUpperCase(), SENHA)
-                .andExpect(status().isConflict())
-                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
-                .andExpect(jsonPath("$.detail").value("Já existe uma conta com esse e-mail."));
-    }
-
-    @Test
-    void senhaVaiDe8CaracteresAte72Bytes() throws Exception {
-        navegador.cadastrar("Ana", emailNovo(), "1234567")
+    void senhaNovaVaiDe12CaracteresAte72Bytes() throws Exception {
+        navegador.pedirConta("Ana", emailNovo(), "12345678901")
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.campos.senha").value("A senha precisa ter pelo menos 8 caracteres."));
-        navegador.cadastrar("Ana", emailNovo(), "a".repeat(73))
+                .andExpect(jsonPath("$.campos.senha").value("A senha precisa ter pelo menos 12 caracteres."));
+        navegador.pedirConta("Ana", emailNovo(), "a".repeat(73))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.campos.senha", containsString("longa demais")));
         // 37 letras, mas 74 bytes: cada "é" ocupa dois
-        navegador.cadastrar("Ana", emailNovo(), "é".repeat(37)).andExpect(status().isBadRequest());
+        navegador.pedirConta("Ana", emailNovo(), "é".repeat(37)).andExpect(status().isBadRequest());
 
-        navegador.cadastrar("Ana", emailNovo(), "12345678").andExpect(status().isCreated());
+        // sem número, símbolo nem maiúscula: o tamanho basta
+        navegador.pedirConta("Ana", emailNovo(), "cavalo bateria").andExpect(status().isAccepted());
         String email = emailNovo();
-        new Navegador(mvc).cadastrar("Ana", email, "é".repeat(36)).andExpect(status().isCreated());
+        new Navegador(mvc).cadastrar("Ana", email, "é".repeat(36)).andExpect(status().isOk());
         new Navegador(mvc).entrar(email, "é".repeat(36)).andExpect(status().isOk());
+    }
+
+    @Test
+    void senhaNovaNaoPodeSerONomeOEmailNemUmaQueVazou() throws Exception {
+        String email = "usuario.comprido." + emailNovo();
+        for (String senha : new String[] {"guilherme tell", "GuilhermeTell", email, email.split("@")[0]}) {
+            navegador.pedirConta("Guilherme Tell", email, senha)
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.campos.senha").value("A senha não pode ser o seu nome nem o seu e-mail."));
+        }
+        navegador.pedirConta("Ana", email, VazadasDeMentira.VAZADA)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.campos.senha", containsString("vazamentos")));
+        assertThat(CarteiroDeMentira.cartasPara(email)).isEmpty();
+    }
+
+    @Test
+    void emailQueOCorreioNaoEntregaNaoPassa() throws Exception {
+        for (String email : new String[] {"ana@gmail", "ana", "an a@teste.com", "joão@teste.com", "a@b@teste.com",
+                "ana@teste.com,bia@teste.com", "a".repeat(250) + "@teste.com"}) {
+            navegador.pedirConta("Ana", email, SENHA)
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.campos.email", containsString("e-mail válido")));
+        }
     }
 
     @Test
@@ -91,7 +106,7 @@ class ContaTest {
                 .andExpect(jsonPath("$.title").value("Pedido inválido"))
                 .andExpect(jsonPath("$.campos.nome").value("Informe o seu nome."))
                 .andExpect(jsonPath("$.campos.email", containsString("e-mail válido")))
-                .andExpect(jsonPath("$.campos.senha", containsString("8 caracteres")));
+                .andExpect(jsonPath("$.campos.senha", containsString("12 caracteres")));
     }
 
     @Test
@@ -186,7 +201,7 @@ class ContaTest {
     void emailCompridoTambemEntra() throws Exception {
         String email = emailNovo().replace("@", "@" + "departamento.".repeat(14)); // mais de 200 letras
 
-        navegador.cadastrar("Ana", email, SENHA).andExpect(status().isCreated());
+        navegador.cadastrar("Ana", email, SENHA).andExpect(status().isOk());
 
         navegador.get("/api/sessao").andExpect(jsonPath("$.conta.email").value(email));
     }
@@ -204,7 +219,8 @@ class ContaTest {
 
     @Test
     void semTokenCsrfOPedidoEhRecusado() throws Exception {
-        for (String caminho : new String[] {"/api/conta", "/api/sessao", "/api/montagens", "/api/conta/exclusao"}) {
+        for (String caminho : new String[] {"/api/conta", "/api/conta/confirmacao", "/api/sessao", "/api/senha/codigo",
+                "/api/senha", "/api/codigo", "/api/montagens", "/api/conta/exclusao"}) {
             mvc.perform(post(caminho).contentType(MediaType.APPLICATION_JSON).content("{}"))
                     .andExpect(status().isForbidden())
                     .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
@@ -212,6 +228,7 @@ class ContaTest {
                     .andExpect(jsonPath("$.detail", containsString("Recarregue a página")));
         }
         mvc.perform(delete("/api/sessao")).andExpect(status().isForbidden());
+        mvc.perform(delete("/api/codigo")).andExpect(status().isForbidden());
     }
 
     @Test
@@ -231,7 +248,7 @@ class ContaTest {
         assertThat(montagensDe(id)).isZero();
         navegador.get("/api/sessao").andExpect(jsonPath("$.conta").value(nullValue()));
         navegador.entrar(email, SENHA).andExpect(status().isUnauthorized());
-        navegador.cadastrar("De volta", email, SENHA).andExpect(status().isCreated());
+        navegador.cadastrar("De volta", email, SENHA).andExpect(status().isOk());
     }
 
     @Test

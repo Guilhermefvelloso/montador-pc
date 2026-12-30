@@ -1,4 +1,4 @@
-# Banco PostgreSQL local. Porta 5433 para nao brigar com outro PostgreSQL na 5432.
+# O que o projeto usa no computador. O banco fica na porta 5433 para nao brigar com outro PostgreSQL na 5432.
 services:
   banco:
     image: postgres:17-alpine
@@ -15,6 +15,15 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+
+  # Recebe os e-mails do site e mostra em http://localhost:8025. Nada sai para a internet.
+  correio:
+    image: axllent/mailpit:v1.35
+    environment:
+      MP_DISABLE_VERSION_CHECK: "true"
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
 
 volumes:
   dados:

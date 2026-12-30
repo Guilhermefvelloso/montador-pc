@@ -97,7 +97,7 @@ O tamanho e o consumo das placas de vídeo, e o espaço e os lugares para ventoi
 
 ## Como rodar
 
-Precisa do **JDK 21**, do **Node.js 22.22** (ou mais novos) e do **Docker**, que roda o banco PostgreSQL.
+Precisa do **JDK 21**, do **Node.js 22.22** (ou mais novos) e do **Docker**, que roda o banco PostgreSQL e o [Mailpit](https://mailpit.axllent.org), um correio de teste.
 
 **No Windows:** com o Docker Desktop aberto, dê dois cliques em `iniciar.bat`. Ele liga o banco, prepara a tela e abre <http://localhost:8080>.
 
@@ -109,11 +109,13 @@ cd frontend && npm ci && npm run build && cd ..
 ./mvnw spring-boot:run "-Dspring-boot.run.profiles=postgres"
 ```
 
+Os e-mails com código não saem do computador: o Mailpit guarda e mostra todos em <http://localhost:8025>.
+
 Para mexer nas telas com atualização automática, use `desenvolver.bat`, que abre em <http://localhost:5173>.
 
-Os dados ficam guardados no Docker mesmo com o projeto desligado. `docker compose stop` desliga o banco.
+Os dados ficam guardados no Docker mesmo com o projeto desligado. `docker compose stop` desliga o banco e o correio.
 
-Sem Docker, `./mvnw spring-boot:run` usa um banco em memória (H2), que se apaga ao fechar. É o mesmo dos testes.
+Sem Docker, `./mvnw spring-boot:run` usa um banco em memória (H2), que se apaga ao fechar. É o mesmo dos testes. Criar conta precisa do Mailpit; o resto funciona sem ele.
 
 ## Como publicar
 
@@ -123,6 +125,8 @@ O [`Dockerfile`](Dockerfile) põe a tela e a API em uma imagem só, sem o banco 
 docker build -t montador-pc .
 docker run -p 8080:8080 -e DATABASE_URL=postgresql://usuario:senha@servidor/banco montador-pc
 ```
+
+Sem as três variáveis do e-mail, criar conta e recuperar a senha ficam indisponíveis, e o resto do site funciona.
 
 O site foi feito para rodar na [Vercel](https://vercel.com/docs/functions/runtimes/container) com o banco no [Neon](https://neon.com), que desligam quando ninguém usa e podem ter várias cópias no ar ao mesmo tempo:
 
@@ -134,6 +138,7 @@ Para publicar o seu:
 
 1. No Neon, crie um projeto, abra **Connect** e copie o endereço do banco.
 2. Na Vercel, importe o repositório. Antes do **Deploy**, cole o endereço em `DATABASE_URL` e acrescente `PORT=8080`, `COOKIE_SEGURO=true` e `CABECALHOS_DO_PROXY=native`.
+3. No Google, com a verificação em duas etapas ligada, crie uma [senha de app](https://support.google.com/accounts/answer/185833). Na Vercel, crie `EMAIL_USUARIO`, `EMAIL_SENHA` e `CODIGO_SEGREDO`.
 
 Depois disso, cada envio para a `main` publica de novo. As outras branches ficam de fora, porque usariam o mesmo banco.
 
@@ -145,6 +150,8 @@ Tudo o que muda de um lugar para outro vem de variáveis de ambiente:
 | `DATABASE_URL` | Endereço do PostgreSQL, como o Neon mostra (`postgresql://usuario:senha@servidor/banco`) ou em jdbc | o do Docker, no próprio computador |
 | `DATABASE_USER`, `DATABASE_PASSWORD` | Só se o usuário e a senha não estiverem no endereço | os do Docker |
 | `DATABASE_CONEXOES` | Máximo de conexões que cada cópia do site abre com o banco | `5` |
+| `EMAIL_USUARIO`, `EMAIL_SENHA` | Endereço do Gmail que manda os códigos e a senha de app dele | nenhum: sem elas, não há cadastro |
+| `CODIGO_SEGREDO` | Chave que protege os códigos no banco. Um texto sorteado, com 32 letras ou mais | nenhum: sem ela, não há cadastro |
 | `COOKIE_SEGURO` | Com `true`, os cookies só andam por https. Ligue no site publicado | `false` |
 | `CABECALHOS_DO_PROXY` | Com `native`, o endereço de quem acessa vem do proxy. Ligue só se houver um na frente do site, como na Vercel | `none` |
 
@@ -160,7 +167,11 @@ A documentação interativa fica em <http://localhost:8080/swagger-ui.html>.
 | GET | `/api/montagem/opcoes/{tipo}?...` | Diz quais peças de um tipo servem na montagem |
 | GET | `/api/montagem/prontas` | Mostra as três montagens prontas, com o preço atual |
 | GET | `/api/montagem/sugestao?orcamento=5000&uso=JOGOS_PESADOS` | Sugere uma montagem completa que cabe no valor |
-| POST | `/api/conta` | Cria a conta e já entra nela |
+| POST | `/api/conta` | Começa uma conta e manda o código por e-mail |
+| POST | `/api/conta/confirmacao` | Com o código certo, cria a conta e entra nela |
+| POST, DELETE | `/api/codigo` | Manda outro código ou desiste dele |
+| POST | `/api/senha/codigo` | Manda o código de quem esqueceu a senha |
+| POST | `/api/senha` | Com o código certo, troca a senha |
 | POST | `/api/conta/exclusao` | Apaga a conta e as montagens dela, confirmando a senha |
 | GET, POST, DELETE | `/api/sessao` | Diz quem está logado, entra e sai |
 | GET, POST | `/api/montagens` | Lista as montagens salvas e salva uma nova |
@@ -171,9 +182,13 @@ Os erros saem em português, no formato `application/problem+json`.
 
 ## Conta e segurança
 
+- A conta só nasce depois de a pessoa digitar o código de 6 números que chega no e-mail dela. Ele vale por 10 minutos, uma vez só e no navegador que pediu, e 5 erros o invalidam. O banco guarda só um resumo com chave secreta (HMAC).
+- Quem tenta usar o e-mail de outra pessoa não descobre se ele tem conta: a tela responde igual, e quem recebe a explicação é o dono do e-mail. Vale também para "Esqueci minha senha".
+- Senha nova tem 12 caracteres ou mais, não pode ser o nome nem o e-mail e não pode ter aparecido em vazamentos. Para conferir isso, só as 5 primeiras letras do resumo dela vão ao [Have I Been Pwned](https://haveibeenpwned.com/Passwords). Símbolo e maiúscula não são obrigatórios, como recomenda o [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html).
+- Contas de antes dos códigos continuam com as montagens e confirmam o e-mail no próximo login.
 - A senha é guardada só como hash BCrypt, e o login usa sessão com cookie `HttpOnly` e `SameSite`. A sessão fica no banco, sem a senha nem o hash.
 - O que muda dados exige um token CSRF: a API manda no cookie `MONTADOR_XSRF` e espera de volta no cabeçalho `X-XSRF-TOKEN`.
-- Depois de 5 senhas erradas seguidas, o e-mail fica travado por 10 minutos. Cada endereço de internet cria no máximo 10 contas por hora. O banco guarda só um resumo (SHA-256) do e-mail e do endereço para fazer essa conta.
+- Depois de 5 senhas erradas seguidas, o e-mail fica travado por 10 minutos. Cada e-mail recebe um código por minuto e 5 por hora, cada endereço de internet pede 20 por hora, e o site inteiro para antes do limite diário do Gmail. O banco guarda só um resumo (SHA-256) do e-mail e do endereço para fazer essas contas.
 - Cada pessoa só acessa as próprias montagens. A de outra responde 404.
 - Apagar a conta apaga também as montagens e fecha o login em todos os navegadores.
 
@@ -185,7 +200,7 @@ montador-pc/
 │   ├── peca/          catálogo: um tipo de peça por classe
 │   ├── montagem/      verificação, com uma classe por regra em regras/, e montagens prontas
 │   ├── sugestao/      montagem por orçamento
-│   ├── conta/         cadastro, login, sessão e limites de tentativas
+│   ├── conta/         cadastro, códigos por e-mail, login, sessão e limites
 │   ├── salvas/        montagens guardadas na conta
 │   └── web/           segurança, endereços das telas, o que a CDN pode guardar e formato dos erros
 ├── src/main/resources/db/migration/   tabelas e catálogo inicial (Flyway)

@@ -35,8 +35,10 @@ class VariasCopiasTest {
         NavegadorNaRede ana = new NavegadorNaRede();
         ana.encaminhadoDe = "203.0.113.1";
 
-        assertThat(ana.cadastrar(porta(uma), email).statusCode()).isEqualTo(201);
-        assertThat(ana.conta(porta(outra))).contains(email);
+        // o pedido em uma cópia e o código na outra, como acontece com o site publicado
+        assertThat(ana.pedirConta(porta(uma), email).statusCode()).isEqualTo(202);
+        assertThat(ana.confirmar(porta(outra), CarteiroDeMentira.codigoPara(email)).statusCode()).isEqualTo(200);
+        assertThat(ana.conta(porta(uma))).contains(email);
 
         outra.close();
         outra = ligar();
@@ -63,21 +65,22 @@ class VariasCopiasTest {
     @Test
     void osCadastrosContamPeloEnderecoRealENaoPeloInventado() throws Exception {
         NavegadorNaRede robo = new NavegadorNaRede();
-        for (int i = 0; i < LimiteDeCadastros.MAXIMO; i++) {
+        for (int i = 0; i < LimiteDeEnvios.POR_REDE; i++) {
             robo.encaminhadoDe = "198.51.100." + i + ", 203.0.113.7";
-            assertThat(robo.cadastrar(porta(i % 2 == 0 ? uma : outra), emailNovo()).statusCode()).isEqualTo(201);
+            assertThat(robo.cadastrar(porta(i % 2 == 0 ? uma : outra), emailNovo()).statusCode()).isEqualTo(200);
         }
         robo.encaminhadoDe = "198.51.100.200, 203.0.113.7";
         assertThat(robo.cadastrar(porta(uma), emailNovo()).statusCode()).isEqualTo(429);
 
         robo.encaminhadoDe = "203.0.113.8";
-        assertThat(robo.cadastrar(porta(uma), emailNovo()).statusCode()).isEqualTo(201);
+        assertThat(robo.cadastrar(porta(uma), emailNovo()).statusCode()).isEqualTo(200);
     }
 
     /** Com nome próprio, o banco em memória é só destas cópias: desligá-las não atrapalha os outros testes. */
     private static ConfigurableApplicationContext ligar() {
         return new SpringApplicationBuilder(MontadorPcApplication.class).run("--server.port=0",
-                "--spring.application.name=varias-copias", "--CABECALHOS_DO_PROXY=native");
+                "--spring.application.name=varias-copias", "--CABECALHOS_DO_PROXY=native",
+                "--montador.codigo-segredo=o-mesmo-nas-duas-copias");
     }
 
     private static int porta(ConfigurableApplicationContext copia) {

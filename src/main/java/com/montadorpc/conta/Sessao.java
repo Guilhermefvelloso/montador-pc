@@ -23,6 +23,8 @@ import org.springframework.stereotype.Component;
 @Component
 class Sessao {
 
+    private static final String CODIGO = "codigo";
+
     private final SecurityContextRepository contextos = new HttpSessionSecurityContextRepository();
     private final FindByIndexNameSessionRepository<? extends Session> guardadas;
     private final CsrfAuthenticationStrategy trocarToken;
@@ -56,8 +58,25 @@ class Sessao {
     }
 
     /** Fecha nos outros navegadores também: de uma conta apagada, não sobra nem a sessão. */
-    void fecharTodas(ContaLogada conta, HttpServletRequest req, HttpServletResponse res) {
+    void fecharTodas(String email, HttpServletRequest req, HttpServletResponse res) {
         fechar(req, res);
-        guardadas.findByPrincipalName(conta.getUsername()).keySet().forEach(guardadas::deleteById);
+        guardadas.findByPrincipalName(email).keySet().forEach(guardadas::deleteById);
+    }
+
+    /** O código em andamento vale só para o navegador que tem esta sessão. */
+    String codigo(HttpServletRequest req) {
+        HttpSession sessao = req.getSession(false);
+        return sessao == null ? null : (String) sessao.getAttribute(CODIGO);
+    }
+
+    void guardarCodigo(String id, HttpServletRequest req) {
+        req.getSession().setAttribute(CODIGO, id);
+    }
+
+    void esquecerCodigo(HttpServletRequest req) {
+        HttpSession sessao = req.getSession(false);
+        if (sessao != null) {
+            sessao.removeAttribute(CODIGO);
+        }
     }
 }

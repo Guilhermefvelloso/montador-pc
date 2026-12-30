@@ -1,49 +1,68 @@
 import { useRef, useState } from 'react'
 import Campo from '../componentes/Campo'
 import { useConta } from './conta'
+import SenhaNova from './SenhaNova'
 
-// O mesmo formulário serve para entrar e para criar conta. Ao trocar, o e-mail digitado vai junto.
-export default function FormularioDaConta({ criando, email, onTrocar, onPronto }) {
-  const { entrar, criarConta } = useConta()
+const BOTAO = { entrar: 'Entrar', criar: 'Continuar', esqueci: 'Mandar o código' }
+
+// O mesmo formulário serve para entrar, criar conta e pedir a senha nova. Ao trocar, o que foi digitado vai junto.
+export default function FormularioDaConta({ tela, inicial, recado, onMudarTela, onPronto }) {
+  const { entrar, pedirConta, esqueciASenha } = useConta()
   const [erro, setErro] = useState(null)
   const [enviando, setEnviando] = useState(false)
+  const [digitado, setDigitado] = useState(inicial)
   const form = useRef(null)
   const campos = erro?.campos ?? {}
+  const criando = tela === 'criar'
+
+  const ler = () => {
+    const { nome = digitado.nome, email } = Object.fromEntries(new FormData(form.current))
+    return { nome, email: email.trim() }
+  }
 
   async function enviar(e) {
     e.preventDefault()
-    const dados = Object.fromEntries(new FormData(form.current))
+    const { repetida, ...dados } = Object.fromEntries(new FormData(form.current))
+    if (criando && dados.senha !== repetida) {
+      setErro({ campos: { repetida: 'As duas senhas precisam ser iguais.' } })
+      form.current.elements.repetida.focus()
+      return
+    }
     setEnviando(true)
     setErro(null)
     try {
-      await (criando ? criarConta(dados) : entrar(dados))
+      const conta = await { entrar, criar: pedirConta, esqueci: esqueciASenha }[tela](dados)
+      if (conta) onPronto()
+      else onMudarTela('codigo', ler())
     } catch (falha) {
       setErro(falha)
       setEnviando(false)
       const comErro = [...form.current.elements].find(campo => falha.campos?.[campo.name])
       ;(comErro ?? form.current.elements[falha.status === 401 ? 'senha' : 'email']).focus()
-      return
     }
-    onPronto()
   }
 
   return (
-    <form ref={form} className="formulario" onSubmit={enviar} noValidate>
-      {erro && Object.keys(campos).length === 0 && <p className="faixa erro" role="alert">{erro.message}{!criando && erro.status === 401 && ' Se ainda não tem conta, crie uma abaixo.'}</p>}
-      {criando && <Campo rotulo="Nome" name="nome" autoComplete="name" maxLength={80} erro={campos.nome} autoFocus />}
-      <Campo rotulo="E-mail" name="email" type="email" autoComplete="email" inputMode="email" defaultValue={email}
-        erro={campos.email} autoFocus={!criando && !email} />
-      <Campo rotulo="Senha" name="senha" type="password" autoComplete={criando ? 'new-password' : 'current-password'}
-        ajuda={criando ? 'Pelo menos 8 caracteres.' : undefined} erro={campos.senha} autoFocus={!criando && Boolean(email)} />
-      <button type="submit" className="botao" disabled={enviando}>
-        {enviando ? 'Um momento...' : criando ? 'Criar conta' : 'Entrar'}
-      </button>
-      <p className="formulario-troca">
-        {criando ? 'Já tem conta?' : 'Ainda não tem conta?'}{' '}
-        <button type="button" className="link" onClick={() => onTrocar(form.current.elements.email.value.trim())}>
-          {criando ? 'Entrar' : 'Criar conta'}
-        </button>
-      </p>
+    <form ref={form} className="formulario" onSubmit={enviar} onInput={() => criando && setDigitado(ler())} noValidate>
+      {erro && Object.keys(campos).length === 0 && <p className="faixa erro" role="alert">{erro.message}{tela === 'entrar' && erro.status === 401 && ' Se ainda não tem conta, crie uma abaixo.'}</p>}
+      {recado && !erro && <p className="faixa certo" role="status">{recado}</p>}
+      {criando && <Campo rotulo="Nome" name="nome" autoComplete="name" maxLength={80} defaultValue={inicial.nome} erro={campos.nome} autoFocus={!inicial.nome} />}
+      <Campo rotulo="E-mail" name="email" type="email" autoComplete={criando ? 'email' : 'username'} inputMode="email"
+        defaultValue={inicial.email} erro={campos.email} autoFocus={criando ? Boolean(inicial.nome) : tela === 'esqueci' || !inicial.email} />
+      {tela === 'entrar' && (
+        <Campo rotulo="Senha" name="senha" type="password" autoComplete="current-password" erro={campos.senha} autoFocus={Boolean(inicial.email)} />
+      )}
+      {criando && <SenhaNova nome={digitado.nome} email={digitado.email} erros={campos} />}
+      <button type="submit" className="botao" disabled={enviando}>{enviando ? 'Um momento...' : BOTAO[tela]}</button>
+      <div className="formulario-troca">
+        {tela === 'entrar' && <button type="button" className="link" onClick={() => onMudarTela('esqueci', ler())}>Esqueci minha senha</button>}
+        <p>
+          {tela === 'entrar' ? 'Ainda não tem conta?' : criando ? 'Já tem conta?' : 'Lembrou da senha?'}{' '}
+          <button type="button" className="link" onClick={() => onMudarTela(tela === 'entrar' ? 'criar' : 'entrar', ler())}>
+            {tela === 'entrar' ? 'Criar conta' : 'Entrar'}
+          </button>
+        </p>
+      </div>
     </form>
   )
 }

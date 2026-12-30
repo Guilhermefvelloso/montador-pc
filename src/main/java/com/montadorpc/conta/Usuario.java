@@ -9,7 +9,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/** Quem tem conta no site. */
+/** Quem tem conta no site. Quem grava é o {@link ContasNoBanco}. */
 @Entity
 @Table(name = "usuarios")
 public class Usuario {
@@ -32,15 +32,11 @@ public class Usuario {
     @Column(nullable = false, updatable = false)
     private Instant criadoEm;
 
+    /** Vazio nas contas de antes dos códigos, até o próximo login. */
+    private Instant emailConfirmadoEm;
+
     /** Exigido pela JPA. */
     protected Usuario() {
-    }
-
-    public Usuario(String nome, String email, String senhaHash) {
-        this.nome = nome;
-        this.email = email;
-        this.senhaHash = senhaHash;
-        this.criadoEm = Instant.now();
     }
 
     public Long getId() {
@@ -57,5 +53,9 @@ public class Usuario {
 
     public String getSenhaHash() {
         return senhaHash;
+    }
+
+    public boolean isEmailConfirmado() {
+        return emailConfirmadoEm != null;
     }
 }

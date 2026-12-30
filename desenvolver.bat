@@ -26,10 +26,10 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Ligando o banco de dados. Na primeira vez ele e baixado e demora mais...
+echo Ligando o banco de dados e o correio de teste. Na primeira vez eles sao baixados e demora mais...
 docker compose up -d --wait
 if errorlevel 1 (
-  echo O banco nao ligou. A mensagem do Docker esta logo acima.
+  echo O banco ou o correio de teste nao ligou. A mensagem do Docker esta logo acima.
   pause
   exit /b 1
 )
@@ -39,6 +39,7 @@ pushd frontend
 call npm install --no-audit --no-fund || (popd & pause & exit /b 1)
 popd
 echo Modo desenvolvimento: a tela atualiza sozinha em http://localhost:5173
+echo Os codigos por e-mail aparecem em http://localhost:8025
 echo Para parar, aperte Ctrl+C nas duas janelas.
 start "Tela (Vite)" /d "%~dp0frontend" cmd /k npm run dev
 start "" /min powershell -NoProfile -Command "for ($i=0; $i -lt 180; $i++) { try { Invoke-WebRequest -UseBasicParsing http://localhost:8080/api/pecas | Out-Null; Start-Process http://localhost:5173; break } catch { Start-Sleep 1 } }"
