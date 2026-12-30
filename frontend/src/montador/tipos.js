@@ -77,6 +77,26 @@ export function motivoOpcional(montagem, tipo) {
   return vem > 0 ? `Opcional: o gabinete já vem com ${vem} ${vem > 1 ? 'ventoinhas' : 'ventoinha'} e tem lugar para ${lugares}.` : null
 }
 
+// O que as peças já escolhidas pedem desta, para a pessoa saber o que procurar na lista
+export function pedidoDaMontagem(montagem, tipo) {
+  const da = (outro, fato) => espec(pecaDe(montagem, outro), fato)
+  const soquete = da(tipo === 'PLACA_MAE' ? 'PROCESSADOR' : 'PLACA_MAE', 'Soquete')
+  const placa = da('PLACA_MAE', 'Tamanho')
+  const comprimento = da('PLACA_DE_VIDEO', 'Comprimento')
+  switch (tipo) {
+    case 'PROCESSADOR': return soquete && `Sua placa-mãe tem soquete ${soquete}.`
+    case 'PLACA_MAE': return soquete && `Seu processador pede soquete ${soquete}.`
+    case 'MEMORIA': return da('PLACA_MAE', 'Memória') && `Sua placa-mãe usa ${da('PLACA_MAE', 'Memória').replace(', ', ' e tem ')}.`
+    case 'PLACA_DE_VIDEO': return da('GABINETE', 'Vídeo até') && `No seu gabinete cabe uma placa de até ${da('GABINETE', 'Vídeo até')}.`
+    case 'ARMAZENAMENTO': return da('PLACA_MAE', 'M.2') && `O encaixe M.2 da sua placa-mãe é ${da('PLACA_MAE', 'M.2')}.`
+    case 'FONTE': return montagem?.consumoWatts > 0
+      && `Sua montagem consome ${montagem.consumoWatts} W e pede uma fonte de ${montagem.fonteRecomendadaWatts} W ou mais.`
+    case 'GABINETE': return (placa || comprimento)
+      && `Precisa aceitar ${[placa && `placa-mãe ${placa}`, comprimento && `placa de vídeo de ${comprimento}`].filter(Boolean).join(' e ')}.`
+    default: return null
+  }
+}
+
 export const ventoinhasDoGabinete = montagem => numero(pecaDe(montagem, 'GABINETE'), 'Ventoinhas')
 
 // Segue a ordem da lista. A placa de vídeo opcional também é um passo, a não ser que a pessoa pule.
@@ -90,6 +110,12 @@ export function proximoPasso(montagem, pulados) {
     return Boolean(pecaDe(montagem, 'GABINETE')) && !motivoOpcional(montagem, id)
   }) ?? null
 }
+
+export const naoServe = opcao => opcao.situacao === 'INCOMPATIVEL'
+
+// As opções de um tipo: quem não encaixa vai para o fim e, dentro de cada grupo, vale o preço
+export const emOrdem = (opcoes, ordem = 'menor') => [...opcoes]
+  .sort((a, b) => naoServe(a) - naoServe(b) || (a.peca.preco - b.peca.preco) * (ordem === 'menor' ? 1 : -1))
 
 // "vazio", "ok", "aviso" ou "erro"
 export function estadoDaPeca(montagem, tipo) {

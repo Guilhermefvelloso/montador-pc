@@ -21,47 +21,47 @@
 .usos label:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .usos label:has(:checked) strong { font-weight: 700; }
 
-/* Na página inicial, o mesmo formulário em uma linha */
-.pelo-valor { padding: 64px var(--borda) 72px; background: var(--folha); }
-.pelo-valor-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 48px; }
-.pelo-valor-topo p { font-size: 18px; color: var(--grafite); }
-.pelo-valor .formulario-orcamento { margin-top: 32px; }
-@media (min-width: 1101px) {
-  .pelo-valor .formulario-orcamento { grid-template-columns: minmax(220px, 3fr) minmax(0, 9fr) auto; align-items: end; gap: 24px clamp(28px, 3vw, 56px); }
-  .pelo-valor .campo { align-self: start; }
-  .pelo-valor .usos > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-  .pelo-valor .usos label { min-height: 86px; padding: 0; border: 0; }
-  .pelo-valor .botao { min-height: 79px; }
-}
-
 /* Resposta */
-.resposta { padding: 48px var(--borda) 48px 48px; }
+.resposta { padding: 48px var(--borda) 56px clamp(32px, 3.4vw, 64px); }
 .resposta h2:focus, .resposta-palco h2:focus { outline: none; }
 .resposta-motivo { max-width: 78ch; margin-top: 12px; font-size: 18px; line-height: 1.45; }
 .resposta .faixa { max-width: 78ch; margin-top: 16px; }
-.escolhidas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 4vw, 72px); align-items: start; margin-top: 24px; }
+.escolhidas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px clamp(32px, 4vw, 80px); align-items: start; margin-top: 28px; }
+.principal { position: sticky; top: 32px; }
 /* Placa de vídeo é larga e baixa: sobra fundo em cima e embaixo dela na foto */
-.principal.PLACA_DE_VIDEO > .foto { margin-block: -11% -9%; }
+.principal.PLACA_DE_VIDEO > .foto { margin-block: -9% -9%; }
 .principal.PROCESSADOR > .foto { margin-block: -9% -8%; }
 .principal-tipo { color: var(--grafite); font-size: 15px; }
-.principal > .preco { display: block; margin-top: 14px; }
-.escolhidas ul { border-top: 2px solid var(--tinta); }
-.escolhidas li { --queda: 4px; display: grid; grid-template-columns: clamp(76px, 5.6vw, 104px) minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 4px 0; border-bottom: 1px solid var(--linha); }
-.escolhidas li p { font-weight: 600; line-height: 1.3; }
-.escolhidas li small { display: block; font-weight: 400; line-height: 1.4; color: var(--grafite); }
-.escolhida-preco { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.principal .fatos { margin-top: 18px; border-top: 1px solid var(--linha); }
+.principal .fatos div { display: flex; justify-content: space-between; gap: 24px; padding: 7px 0; border-bottom: 1px solid var(--linha); line-height: 1.4; }
+.principal .fatos dt { color: var(--grafite); }
+.principal .fatos dd { font-weight: 600; text-align: right; }
+
+/* O recibo: a linha embaixo de cada peça também é a escala, e o traço grosso é a parte dela no preço */
+.recibo h3 { font-size: 18px; letter-spacing: -.01em; }
+.recibo ul { display: grid; gap: 10px; margin-top: 12px; }
+.recibo li { --queda: 4px; display: grid; grid-template-columns: clamp(60px, 4.2vw, 80px) minmax(0, 1fr) auto; align-items: center; column-gap: 16px; }
+.recibo li > .foto { grid-row: 1 / 3; }
+.recibo li > p { grid-column: 2; font-weight: 600; line-height: 1.3; }
+.recibo li > .recibo-valor { grid-column: 3; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.recibo small { display: block; font-weight: 400; line-height: 1.4; color: var(--grafite); }
+.recibo-valor small { order: 1; }
+.recibo li::after {
+  content: ''; grid-column: 2 / -1; height: 5px; margin-top: 6px;
+  background: linear-gradient(var(--barra, var(--tinta)) 0 0) 0 0 / max(3px, var(--parte) * 100%) 100% no-repeat, linear-gradient(var(--linha) 0 0) 0 100% / 100% 1px no-repeat;
+}
+.recibo .sobra { --barra: #7c8784; padding-top: 6px; }
 .por-orcamento .resumo { grid-column: 1 / -1; padding-inline: var(--borda); }
 
-/* Sem montagem para mostrar: o palco com o PC apagado */
-.resposta-palco { position: relative; display: grid; align-content: end; background: #000; overflow: hidden; }
-.resposta-foto { position: absolute; inset: 0; display: grid; place-items: center; }
-.resposta-foto .pc-foto { width: auto; height: 100%; max-height: none; min-width: 100%; }
-.resposta-dica, .resposta-texto { position: relative; padding: 24px var(--borda) 28px 48px; background: #000; }
-.resposta-dica { font-size: 18px; font-weight: 600; }
-.resposta-texto { display: grid; justify-items: start; gap: 12px; border-top: 4px solid var(--aviso); }
-.resposta-texto[role='alert'] { border-color: var(--erro); }
+/* Sem montagem para mostrar: o PC no escuro, com o que pesa mais para o uso aceso */
+.resposta-palco { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; background: #000; }
+.resposta-foto { container-type: size; display: grid; place-items: center; overflow: hidden; }
+.resposta-foto .pc { width: max(100cqw, 100cqh); }
+.resposta-texto { display: grid; justify-items: start; gap: 10px; padding: 24px var(--borda) 12px clamp(32px, 3.4vw, 64px); }
+.resposta-texto h2 { max-width: 24ch; }
 .resposta-texto p { max-width: 60ch; font-size: 18px; line-height: 1.45; }
-.resposta-texto .botao { margin-top: 6px; }
+.resposta-texto .botao { margin-top: 8px; }
+.resposta-palco .palco-credito { position: static; padding: 0 var(--borda) 20px clamp(32px, 3.4vw, 64px); }
 
 /* Em tela baixa, a pergunta inteira cabe acima do resumo */
 @media (min-width: 1101px) and (max-height: 860px) {
@@ -76,12 +76,13 @@
   .pergunta { padding: 36px var(--margem) 40px; }
   .pergunta > div { position: static; max-width: 560px; }
   .resposta { padding: 36px var(--margem) 40px; }
-  .resposta-palco { min-height: min(100vw, 560px); }
-  .resposta-dica, .resposta-texto { padding-inline: var(--margem); }
+  .resposta-foto { height: min(84vw, 520px); }
+  .resposta-texto, .resposta-palco .palco-credito { padding-inline: var(--margem); }
   /* Depois de pedir, a resposta sobe para o alto da tela, e não para trás do resumo */
   .resposta h2, .resposta-palco h2 { scroll-margin-block: 24px 80vh; }
 }
 @media (max-width: 620px) {
-  .escolhidas { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .escolhidas { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .principal { position: static; }
   .por-orcamento { --resumo: 134px; }
 }

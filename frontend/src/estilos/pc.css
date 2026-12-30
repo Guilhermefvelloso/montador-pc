@@ -1,0 +1,25 @@
+/* O PC de verdade: a foto desligada embaixo e, por cima, a foto acesa recortada no lugar de cada peça */
+.pc { position: relative; width: 100%; aspect-ratio: 1; transition: transform .7s cubic-bezier(.3, 0, .15, 1); }
+.pc-foto { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pc-parte { mask-size: 100% 100%; transition: opacity .25s; }
+.pc-parte.meia { opacity: .5; animation: pc-meia .16s; }
+.pc-parte.nova { animation: pc-acender .55s calc(var(--vez) * 110ms) both; }
+.pc-tudo { opacity: 0; transition: opacity .5s; }
+.pc.ligado .pc-tudo { opacity: 1; transition: opacity 1s .2s; }
+
+/* Só uma parte acesa, para mostrar onde a peça vai */
+.pc.so-uma .pc-tudo { opacity: 0; transition: opacity .25s; }
+.pc.so-uma .pc-parte:not(.mostrada) { opacity: .1; }
+
+/* A partida: tudo apaga, a energia sai da fonte, passa por cada peça e a luz toma o gabinete */
+.pc.ligando .pc-parte { animation: pc-partida .6s calc(.35s + var(--ordem) * .17s) both; }
+.pc.ligando .pc-tudo { animation: pc-tudo 1s 1.75s both; }
+
+@keyframes pc-meia { from { opacity: 0; } }
+@keyframes pc-acender { 0% { opacity: 0; } 22% { opacity: .95; } 38% { opacity: .5; } 62%, 100% { opacity: 1; } }
+@keyframes pc-partida { 0% { opacity: 0; } 22% { opacity: .95; } 38% { opacity: .5; } 62%, 100% { opacity: 1; } }
+@keyframes pc-tudo { from { opacity: 0; } to { opacity: 1; } }
+
+.pc-areas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pc-areas g { cursor: pointer; }
+.pc-areas polygon { fill: transparent; }

@@ -7,15 +7,17 @@ import { avisar } from '../componentes/recado'
 import Rodape from '../componentes/Rodape'
 import Topo from '../componentes/Topo'
 import { useTitulo } from '../componentes/useTitulo'
+import Vaga from '../componentes/Vaga'
 import ApagarConta from '../conta/ApagarConta'
 import { avisoDeFora } from '../conta/avisoDeFora'
 import { LoginCancelado, useConta } from '../conta/conta'
 import PcMontado from '../montador/componentes/PcMontado'
 import { enderecoDe, selecaoDe } from '../montador/hooks/useSelecao'
-import { brl, nomeComKits } from '../montador/tipos'
+import { luzesDe } from '../montador/luz'
+import { brl, nomeComKits, pecaDe, TIPOS } from '../montador/tipos'
 import { caminhoDoMontador } from '../montador/ultimaMontagem'
 
-const data = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+const data = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
 
 export default function MinhasMontagens() {
   useTitulo('Minhas montagens')
@@ -110,7 +112,7 @@ function Lista({ conta }) {
 function Nenhuma() {
   return (
     <div className="tela-vazia">
-      <div className="tela-vazia-foto"><PcMontado montagem={null} /></div>
+      <div className="tela-vazia-foto"><PcMontado /></div>
       <div>
         <h2>Nenhuma montagem salva</h2>
         <p>Escolha as peças no montador e use "Salvar montagem". Ela aparece aqui com o preço do dia.</p>
@@ -135,6 +137,7 @@ function Salva({ salva, onRenomear, onApagar }) {
 
   return (
     <li className="salva">
+      <Link className="salva-pc" to={abrir} tabIndex={-1} aria-hidden="true"><PcMontado {...luzesDe(montagem)} quieto tamanhos="268px" /></Link>
       <div className="salva-dados">
         {modo === 'renomear' ? (
           <form onSubmit={renomear} noValidate>
@@ -162,7 +165,11 @@ function Salva({ salva, onRenomear, onApagar }) {
         )}
       </div>
       <ul className="salva-pecas">
-        {montagem.pecas.map(p => <li key={p.codigo}><Foto peca={p} /><span>{nomeComKits(montagem, p)}</span></li>)}
+        {TIPOS.map(t => {
+          const peca = pecaDe(montagem, t.id)
+          if (peca) return <li key={t.id}><Foto peca={peca} /><span>{nomeComKits(montagem, peca)}</span></li>
+          return montagem.faltando.includes(t.id) && <li key={t.id} className="falta"><Vaga tipo={t.id} /><span>{t.nome}</span></li>
+        })}
       </ul>
     </li>
   )

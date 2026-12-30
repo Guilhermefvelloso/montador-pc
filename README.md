@@ -23,10 +23,10 @@ Comprar peça que não encaixa é um erro caro. O montador confere cada escolha,
 
 **Principais funcionalidades:**
 
-- **PC montado em foto real:** a foto começa apagada, e cada parte acende quando a peça é escolhida. Cada peça fica ao lado do lugar dela, e clicar em uma parte do PC leva à peça.
+- **PC montado em foto real:** o PC começa desligado, e cada parte acende quando a peça é escolhida. Na última, ele liga inteiro, na ordem em que a energia passa pelas peças. Cada peça fica ao lado do lugar dela, e clicar em uma parte do PC leva à peça.
 - **Três montagens prontas:** entrada, intermediária e avançada, completas e já conferidas. Abrem no montador para trocar o que quiser.
-- **PC por orçamento:** você diz quanto quer gastar e para quê, e o site sugere um PC completo que cabe no valor, com o motivo das escolhas. Se o dinheiro não dá, ele diz a partir de quanto dá.
-- **Vitrine com fotos reais:** foto grande, o que importa em cada peça, filtro por marca, ordem por preço e o aviso de compatibilidade antes da escolha.
+- **PC por orçamento:** você diz quanto quer gastar e para quê, e o site sugere um PC completo que cabe no valor, com o motivo das escolhas e para onde foi o dinheiro. Se o valor não dá, ele diz a partir de quanto dá.
+- **Vitrine para comparar:** fotos reais, o que decide a compra em colunas, filtro por marca, ordem por preço e o aviso de compatibilidade antes da escolha.
 - **Motivo explicado:** em vez de só bloquear, o sistema diz o porquê, como "O processador usa soquete AM5 e a placa-mãe é AM4", e leva para as peças que resolvem.
 - **Cálculo da fonte:** estima o consumo e recomenda a potência com folga, sem ficar abaixo do que a fabricante da placa de vídeo pede.
 - **Link da montagem:** a seleção fica no endereço da página, então dá para recarregar ou mandar para alguém.
@@ -38,21 +38,21 @@ Comprar peça que não encaixa é um erro caro. O montador confere cada escolha,
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/inicio.webp" alt="Página inicial, com a foto de um PC iluminado e o botão Montar meu PC"/><br/><b>Página inicial</b><br/>Leva ao montador, ao PC por orçamento ou a uma montagem pronta.</td>
-    <td width="50%"><img src="docs/orcamento.webp" alt="Pedido de um PC de 5 mil reais para jogos pesados e a montagem sugerida, com o motivo, os preços e quanto sobrou"/><br/><b>Por orçamento</b><br/>Um PC completo que cabe no valor, e por que essas peças.</td>
+    <td width="50%"><img src="docs/inicio.webp" alt="Página inicial, com o título Monte seu PC sem comprar peça errada, um PC aceso e, embaixo, as peças de uma montagem com o total e o aviso de que tudo encaixa"/><br/><b>Página inicial</b><br/>As peças entram uma a uma e o PC acende. Dali se vai ao montador, ao orçamento ou a uma montagem pronta.</td>
+    <td width="50%"><img src="docs/orcamento.webp" alt="Pedido de um PC de 5 mil reais para jogos pesados e a montagem sugerida, com o motivo e a parte de cada peça no preço"/><br/><b>Por orçamento</b><br/>Um PC completo que cabe no valor, por que essas peças e para onde vai o dinheiro.</td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/vitrine.webp" alt="Vitrine de placas de vídeo, com duas peças grandes, preço e o aviso de que encaixam"/><br/><b>Vitrine</b><br/>Cada peça diz se encaixa no que já foi escolhido.</td>
-    <td width="50%"><img src="docs/peca.webp" alt="Página de uma placa de vídeo, com foto grande, preço, medidas e se ela encaixa na montagem"/><br/><b>Página da peça</b><br/>Foto grande, o que decide a compra e se ela encaixa.</td>
+    <td width="50%"><img src="docs/vitrine.webp" alt="Vitrine de placas de vídeo, com foto, memória, consumo, comprimento e preço em colunas, e o PC de perto no lugar da peça"/><br/><b>Vitrine</b><br/>O que decide a compra em colunas, e se cada peça encaixa no que já foi escolhido.</td>
+    <td width="50%"><img src="docs/peca.webp" alt="Página de uma placa de vídeo, com foto grande, preço, medidas, se ela encaixa na montagem e a miniatura das outras placas"/><br/><b>Página da peça</b><br/>Foto grande, a ficha, se ela encaixa e as outras do mesmo tipo a um clique.</td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/problema.webp" alt="Montador com peças que não funcionam juntas e o motivo de cada problema"/><br/><b>Quando não encaixa</b><br/>O motivo aparece junto do PC, com o link para trocar a peça.</td>
-    <td width="50%"><img src="docs/minhas-montagens.webp" alt="Lista de montagens salvas, com as peças, o total e a situação de cada uma"/><br/><b>Minhas montagens</b><br/>As peças, o total de hoje e se tudo encaixa.</td>
+    <td width="50%"><img src="docs/minhas-montagens.webp" alt="Lista de montagens salvas, cada uma com o PC aceso no que já tem, as peças, o total e a situação"/><br/><b>Minhas montagens</b><br/>O PC de cada uma, as peças, o total de hoje e o que falta.</td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="docs/celular.webp" alt="Página inicial, montador, vitrine e página da peça no celular" width="900"/>
+  <img src="docs/celular.webp" alt="Página inicial, montador, vitrine e montagem por orçamento no celular" width="900"/>
 </p>
 
 O porquê de cada cor, letra e tela está em [`docs/visual.md`](docs/visual.md).
@@ -154,9 +154,10 @@ montador-pc/
 ├── src/main/resources/db/migration/   tabelas e catálogo inicial (Flyway)
 ├── frontend/          telas em React, compiladas para dentro do Java
 │   ├── src/paginas/         página inicial, por orçamento, login, "Minhas montagens" e créditos
+│   ├── src/inicio/          as partes da página inicial: abertura, montagens prontas e conferências
 │   ├── src/montador/        o montador, a vitrine e a página da peça
 │   │   └── cena/            o PC em 3D (Three.js)
-│   ├── src/orcamento/       o formulário de quanto gastar e para quê
+│   ├── src/orcamento/       o formulário de quanto gastar e para quê, e o recibo da sugestão
 │   ├── src/conta/           quem está logado e os formulários da conta
 │   ├── src/componentes/     o que várias telas usam: topo, foto, crédito, janela
 │   ├── src/estilos/         cores, letras e o desenho de cada tela

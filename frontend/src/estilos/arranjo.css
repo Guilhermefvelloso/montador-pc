@@ -1,0 +1,62 @@
+/* As peças de cada montagem pronta, em esquadro: linhas e colunas com as bordas batendo, como em foto de oficina.
+   x e y são o centro da foto, w a largura. Com mais de um kit de memória, cada pente desce um passo.
+   Os números foram medidos no contorno de cada foto: se trocar uma peça em MontagemPronta.java, confira aqui. */
+.arranjo { position: relative; aspect-ratio: 1000 / 348; }
+.no-arranjo { position: absolute; left: var(--x); top: calc(var(--y) + var(--n) * var(--passo, 0%)); width: var(--w); translate: -50% -50%; }
+.arranjo.m1 {
+  .GABINETE { --x: 21.5%; --y: 50%; --w: 60.1%; }
+  .PLACA_MAE { --x: 58.7%; --y: 49.9%; --w: 53.6%; }
+  .FONTE { --x: 81.2%; --y: 13.9%; --w: 18.2%; }
+  .PROCESSADOR { --x: 94.2%; --y: 13.9%; --w: 21.5%; }
+  .MEMORIA { --x: 87.2%; --y: 42.8%; --w: 29.1%; --passo: 23.3%; }
+  .ARMAZENAMENTO { --x: 87.2%; --y: 90.5%; --w: 29.1%; }
+}
+.arranjo.m2 {
+  .GABINETE { --x: 8.1%; --y: 50%; --w: 52.2%; }
+  .PLACA_MAE { --x: 33.3%; --y: 50%; --w: 53.4%; }
+  .PLACA_DE_VIDEO { --x: 67.9%; --y: 32.8%; --w: 42.7%; }
+  .ARMAZENAMENTO { --x: 67.9%; --y: 85.9%; --w: 42.7%; }
+  .PROCESSADOR { --x: 93.9%; --y: 17.9%; --w: 26.4%; }
+  .FONTE { --x: 93.9%; --y: 54.8%; --w: 18%; }
+  .MEMORIA { --x: 93.9%; --y: 86.9%; --w: 16.9%; }
+}
+.arranjo.m3 {
+  .GABINETE { --x: 15.1%; --y: 50%; --w: 49.7%; }
+  .PLACA_DE_VIDEO { --x: 51%; --y: 26.6%; --w: 45.1%; }
+  .PLACA_MAE { --x: 78.5%; --y: 27%; --w: 26.2%; }
+  .FONTE { --x: 47.1%; --y: 77.4%; --w: 38.9%; }
+  .MEMORIA { --x: 74.6%; --y: 77.5%; --w: 26.1%; }
+  .PROCESSADOR { --x: 93.8%; --y: 20.4%; --w: 26.6%; }
+  .VENTOINHA { --x: 93.8%; --y: 62.9%; --w: 21.7%; }
+  .ARMAZENAMENTO { --x: 93.8%; --y: 92.5%; --w: 15.2%; }
+}
+@media (max-width: 760px) {
+  .arranjo { aspect-ratio: 1000 / 860; }
+  .arranjo.m1 {
+    .GABINETE { --x: 28.8%; --y: 31.9%; --w: 84.2%; }
+    .PLACA_MAE { --x: 80%; --y: 31.8%; --w: 75.2%; }
+    .FONTE { --x: 17.4%; --y: 79.7%; --w: 54.3%; }
+    .PROCESSADOR { --x: 51.7%; --y: 79.7%; --w: 64%; }
+    .MEMORIA { --x: 84.2%; --y: 67.4%; --w: 38.7%; --passo: 11.7%; }
+    .ARMAZENAMENTO { --x: 84.2%; --y: 91.4%; --w: 38.7%; }
+  }
+  .arranjo.m2 {
+    .GABINETE { --x: 13.8%; --y: 30.2%; --w: 78.1%; }
+    .PLACA_MAE { --x: 50.3%; --y: 30.2%; --w: 79.9%; }
+    .PROCESSADOR { --x: 86.5%; --y: 13.7%; --w: 50.5%; }
+    .MEMORIA { --x: 86.5%; --y: 40.1%; --w: 32.4%; }
+    .ARMAZENAMENTO { --x: 86.5%; --y: 56.5%; --w: 28.9%; }
+    .PLACA_DE_VIDEO { --x: 26.1%; --y: 81.5%; --w: 59.9%; }
+    .FONTE { --x: 75.6%; --y: 81.5%; --w: 66.7%; }
+  }
+  .arranjo.m3 {
+    .GABINETE { --x: 20.6%; --y: 29.8%; --w: 67.9%; }
+    .PLACA_MAE { --x: 61.8%; --y: 30.2%; --w: 70.6%; }
+    .PROCESSADOR { --x: 91.2%; --y: 13.8%; --w: 38%; }
+    .VENTOINHA { --x: 91.2%; --y: 37.2%; --w: 31%; }
+    .ARMAZENAMENTO { --x: 91.2%; --y: 53.2%; --w: 21.7%; }
+    .PLACA_DE_VIDEO { --x: 35.5%; --y: 77.6%; --w: 87.3%; }
+    .FONTE { --x: 86.8%; --y: 66.1%; --w: 35.4%; }
+    .MEMORIA { --x: 86.8%; --y: 86.3%; --w: 32.6%; }
+  }
+}

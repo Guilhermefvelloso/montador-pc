@@ -4,7 +4,11 @@ As fotos `.webp` desta pasta vieram do Wikimedia Commons e já estão prontas: f
 
 Em `creditos.json` estão o autor, o endereço da foto original, a licença e o que foi mudado. O crédito aparece na página da peça e em "Créditos das fotos", porque as licenças pedem. A foto recortada continua com a licença da original.
 
-`capa.webp`, `pc-montado.webp` e `entrar.webp` são fotos inteiras, usadas na página inicial, no montador e no login.
+`pc-montado.webp` e `entrar.webp` são fotos inteiras. A primeira é o PC que acende na página inicial, no montador e no orçamento; a segunda fica no login.
+
+- `pc-desligado.webp` é a mesma foto do PC com as luzes apagadas por edição, e `pc-reflexo.webp` é a luz dele na bancada. As duas saíram de `pc-montado.webp`: se ele mudar, elas mudam junto, e os lugares das peças em `montador/lugares.js` também.
+- Os finais `-1200` e `-600` são a mesma foto menor, para telas menores.
+- A pasta `vagas` tem o recorte claro de cada tipo de peça, que aparece no lugar da que ainda falta. Cada um saiu da foto de uma peça desta pasta.
 
 ## Usar uma foto sua
 

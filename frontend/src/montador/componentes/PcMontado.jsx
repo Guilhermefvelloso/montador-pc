@@ -1,49 +1,74 @@
-import { useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { fotoDe } from '../../componentes/Foto'
 import { LUGARES } from '../lugares'
-import { estaLigado, pecaDe, tipoPorId, TIPOS, ventoinhasDoGabinete } from '../tipos'
+import { MASCARAS, ORDEM_DE_LIGAR } from '../luz'
+import { tipoPorId } from '../tipos'
 
-const FOTO = fotoDe('pc-montado')
+const fontes = nome => `${fotoDe(`${nome}-600`)} 600w, ${fotoDe(`${nome}-1200`)} 1200w, ${fotoDe(nome)} 1800w`
+const LIGADO = { src: fotoDe('pc-montado'), srcSet: fontes('pc-montado') }
+const DESLIGADO = { src: fotoDe('pc-desligado'), srcSet: fontes('pc-desligado') }
 
 // De baixo para cima: o que fica por cima recebe o clique
 const CAMADAS = ['GABINETE', 'PLACA_MAE', 'FONTE', 'ARMAZENAMENTO', 'PLACA_DE_VIDEO', 'VENTOINHA', 'PROCESSADOR', 'MEMORIA'].map(tipoPorId)
 
-// Foto real de um PC aberto. Ela começa apagada, e cada parte acende quando a peça é escolhida.
-// foco: a parte que a vitrine mostra de perto. apontado: a parte da chamada sob o mouse.
-export default function PcMontado({ montagem, foco, apontado, onApontar, onAbrir }) {
-  const [falhou, setFalhou] = useState(false)
-  const ligado = estaLigado(montagem)
-  const [x, y, vezes] = foco ? LUGARES[foco].zoom : [50, 50, 1]
+// O que já acendeu e qual PC já ligou nesta visita: trocar de tela não pode repetir a cena
+let jaAcenderam = new Set()
+let jaLigou = ''
 
-  function luz(tipo) {
-    if (pecaDe(montagem, tipo)) return 'acesa'
-    if (tipo === 'VENTOINHA' && ventoinhasDoGabinete(montagem) > 0) return 'acesa'
-    return tipo === apontado || tipo === foco ? 'meia' : ''
-  }
+const chaveDe = ({ tipo, codigo }) => `${tipo}:${codigo}`
+
+// Foto real de um PC aberto. Ela começa desligada, e cada parte acende quando a peça é escolhida.
+// acesas: [{ tipo, codigo }]. partida: com o PC completo, ele liga do zero, na ordem da energia.
+// foco: a parte que a vitrine mostra de perto. apontado: a parte da chamada sob o mouse. so: apaga as outras.
+export default function PcMontado({
+  acesas = [], ligado = false, partida = false, quieto = false, foco, apontado, so, onApontar, onAbrir, onPronto, tamanhos = '100vw',
+}) {
+  const [falhou, setFalhou] = useState(false)
+  const [ligando, setLigando] = useState(false)
+  const [x, y, vezes] = foco ? LUGARES[foco].zoom : [50, 50, 1]
+  const chaves = acesas.map(chaveDe).join(' ')
+  const meia = [apontado, foco].filter(t => t && !acesas.some(a => a.tipo === t))
+  const novas = quieto ? [] : acesas.map(chaveDe).filter(c => !jaAcenderam.has(c))
+
+  useEffect(() => {
+    if (!quieto) jaAcenderam = new Set(chaves.split(' '))
+  }, [chaves, quieto])
+
+  useLayoutEffect(() => {
+    if (!partida || !ligado || jaLigou === chaves) return
+    jaLigou = chaves
+    setLigando(true)
+    setTimeout(() => setLigando(false), 3200)
+  }, [partida, ligado, chaves])
 
   if (falhou) return <p className="palco-recado">A foto do PC não carregou. A escolha das peças funciona normalmente.</p>
   return (
-    <svg className="pc-foto" viewBox="0 0 100 100" role="img"
-      aria-label="PC montado e aberto, com as partes que você já escolheu acesas"
+    <div className={`pc ${ligado ? 'ligado' : ''} ${ligando ? 'ligando' : ''} ${so ? 'so-uma' : ''}`} role="img"
+      aria-label={ligado ? 'PC montado, aberto e ligado' : 'PC montado e aberto, com as partes que já foram escolhidas acesas'}
       style={{ transform: `scale(${vezes}) translate(${50 - x}%, ${50 - y}%)` }}>
-      <defs>
-        <filter id="pc-borrar" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.9" /></filter>
-        <mask id="pc-acesas" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-          <g fill="#fff" filter="url(#pc-borrar)">
-            {TIPOS.map(t => LUGARES[t.id].areas.map(a => <polygon key={a} points={a} className={`pc-luz ${luz(t.id)}`} />))}
-          </g>
-          <rect width="100" height="100" fill="#fff" className={`pc-luz tudo ${ligado ? 'acesa' : ''}`} />
-        </mask>
-      </defs>
-      <image href={FOTO} width="100" height="100" className="pc-apagado" onError={() => setFalhou(true)} />
-      <image href={FOTO} width="100" height="100" mask="url(#pc-acesas)" />
-      {onAbrir && CAMADAS.map(t => (
-        <g key={t.id} className="pc-area" onClick={() => onAbrir(t.id)}
-          onPointerEnter={() => onApontar?.(t.id)} onPointerLeave={() => onApontar?.(null)}>
-          <title>{t.nome}</title>
-          {(LUGARES[t.id].contorno ?? LUGARES[t.id].areas).map(a => <polygon key={a} points={a} />)}
-        </g>
-      ))}
-    </svg>
+      <img {...DESLIGADO} sizes={tamanhos} alt="" className="pc-foto" onError={() => setFalhou(true)} />
+      {meia.map(tipo => <img key={tipo} {...LIGADO} sizes={tamanhos} alt="" className="pc-foto pc-parte meia" style={{ maskImage: MASCARAS[tipo] }} />)}
+      {acesas.map(a => <Parte key={chaveDe(a)} tipo={a.tipo} vez={novas.indexOf(chaveDe(a))} mostrada={a.tipo === so} tamanhos={tamanhos} />)}
+      <img {...LIGADO} sizes={tamanhos} alt="" className="pc-foto pc-tudo" onLoad={onPronto} />
+      {onAbrir && (
+        <svg className="pc-areas" viewBox="0 0 100 100" aria-hidden="true">
+          {CAMADAS.map(t => (
+            <g key={t.id} onClick={() => onAbrir(t.id)} onPointerEnter={() => onApontar?.(t.id)} onPointerLeave={() => onApontar?.(null)}>
+              <title>{t.nome}</title>
+              {(LUGARES[t.id].contorno ?? LUGARES[t.id].areas).map(a => <polygon key={a} points={a} />)}
+            </g>
+          ))}
+        </svg>
+      )}
+    </div>
+  )
+}
+
+// vez: a posição entre as peças que acabaram de entrar; -1 é peça que já estava acesa
+function Parte({ tipo, vez, mostrada, tamanhos }) {
+  const [entrada] = useState(vez)
+  return (
+    <img {...LIGADO} sizes={tamanhos} alt="" className={`pc-foto pc-parte ${entrada >= 0 ? 'nova' : ''} ${mostrada ? 'mostrada' : ''}`}
+      style={{ maskImage: MASCARAS[tipo], '--vez': Math.max(entrada, 0), '--ordem': ORDEM_DE_LIGAR.indexOf(tipo) }} />
   )
 }

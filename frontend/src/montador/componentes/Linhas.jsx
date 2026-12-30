@@ -27,7 +27,7 @@ function Linha({ tipo, palco: { width, height }, visivel, destaque }) {
   const { lado, linha } = posicaoDaChamada(tipo)
   const foto = Math.min(width, height)
   const [ax, ay] = LUGARES[tipo].ancora
-  const x = (width - foto) / 2 + (ax / 100) * foto
+  const x = Math.min(width - 16, (width - foto) / 2 + (ax / 100) * foto)
   const y = (height - foto) / 2 + (ay / 100) * foto
   const borda = lado === 'esquerda' ? 0 : width
   const altura = ((linha + 0.5) / 4) * height
@@ -37,6 +37,7 @@ function Linha({ tipo, palco: { width, height }, visivel, destaque }) {
     <g className={`linha ${visivel ? 'visivel' : ''} ${destaque ? 'destaque' : ''}`}>
       <path d={`M${borda} ${altura}H${dobra}L${x} ${y}`} />
       <circle cx={x} cy={y} r="4.5" />
+      <path className="linha-mais" d={`M${x - 5} ${y}h10M${x} ${y - 5}v10`} />
     </g>
   )
 }

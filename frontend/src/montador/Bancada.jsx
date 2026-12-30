@@ -2,14 +2,16 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import Credito from '../componentes/Credito'
 import Foto from '../componentes/Foto'
-import Miniatura from '../componentes/Miniatura'
 import { useTitulo } from '../componentes/useTitulo'
+import Vaga from '../componentes/Vaga'
+import Energia from './componentes/Energia'
 import Linhas from './componentes/Linhas'
 import Palco3D, { WEBGL } from './componentes/Palco3D'
 import PcMontado from './componentes/PcMontado'
 import Problemas from './componentes/Problemas'
 import { useMontador } from './contexto'
 import { posicaoDaChamada } from './lugares'
+import { luzesDe } from './luz'
 import {
   brl, comArtigo, estadoDaPeca, kitsDe, motivoOpcional, nomeComKits, pecaDe, proximoPasso, TEXTO_DO_ESTADO, TIPOS,
   ventoinhasDoGabinete,
@@ -24,28 +26,33 @@ export default function Bancada() {
   const [apontado, setApontado] = useState(null)
   const abrir = tipo => navigate(irPara(tipo))
   const proximo = montagem && proximoPasso(montagem, pulados)?.id
+  const luzes = luzesDe(montagem)
 
   return (
-    <div className="bancada">
+    <div className={`bancada ${luzes.ligado && !em3d ? 'iluminada' : ''}`}>
       <h1 className="so-leitor">Montador</h1>
       <section className="palco" aria-label="Seu PC">
         {em3d
           ? <Palco3D montagem={montagem} aberto={apontado} onAbrir={abrir} />
           : (
             <>
-              <PcMontado montagem={montagem} apontado={apontado} onApontar={setApontado} onAbrir={abrir} />
-              <Linhas destaque={apontado ?? proximo}
-                visivel={tipo => tipo === apontado || (montagem && !pecaDe(montagem, tipo) && !motivoOpcional(montagem, tipo))} />
+              <div className="palco-pc">
+                <PcMontado {...luzes} partida apontado={apontado} onApontar={setApontado} onAbrir={abrir}
+                  tamanhos="(max-width: 1100px) 100vw, 1000px" />
+                <Linhas destaque={apontado ?? proximo}
+                  visivel={tipo => tipo === apontado || (montagem && !pecaDe(montagem, tipo) && !motivoOpcional(montagem, tipo))} />
+              </div>
               <p className="palco-credito">PC de exemplo. <Credito nome="pc-montado" /></p>
             </>
           )}
         {WEBGL && (
           <button type="button" className="palco-visao" onClick={() => setEm3d(v => !v)}>
-            {em3d ? 'Ver a foto' : 'Ver em 3D'}
+            <span className="so-no-largo">Ver {em3d ? 'a' : 'em'} </span>{em3d ? 'foto' : '3D'}
           </button>
         )}
         <Problemas />
       </section>
+      {montagem && <Energia montagem={montagem} />}
       <ul className="chamadas" aria-label="Peças">
         {TIPOS.map(t => (
           <Chamada key={t.id} tipo={t} montagem={montagem} proximo={t.id === proximo} para={irPara(t.id)}
@@ -65,7 +72,7 @@ function Chamada({ tipo, montagem, proximo, para, apontada, onApontar }) {
       <Link to={para} onPointerEnter={() => onApontar(tipo.id)} onPointerLeave={() => onApontar(null)}
         onFocus={() => onApontar(tipo.id)} onBlur={() => onApontar(null)}>
         <span className="chamada-foto">
-          {peca ? <Foto key={peca.codigo} peca={peca} prioridade /> : <Miniatura tipo={tipo.id} />}
+          {peca ? <Foto key={peca.codigo} peca={peca} prioridade /> : <Vaga tipo={tipo.id} />}
         </span>
         <span className="chamada-dados">
           <span className="chamada-tipo">{peca && <i className="pino" />}{tipo.nome}</span>

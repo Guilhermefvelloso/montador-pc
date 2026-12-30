@@ -19,7 +19,7 @@ export function ConteudoNaoEncontrado() {
   useTitulo('Página não encontrada')
   return (
     <div className="tela-vazia">
-      <div className="tela-vazia-foto"><PcMontado montagem={null} /></div>
+      <div className="tela-vazia-foto"><PcMontado /></div>
       <div>
         <h1>Esta página não existe</h1>
         <p>O endereço pode ter sido digitado errado ou a página mudou de lugar.</p>

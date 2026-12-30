@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useMatch, useNavigate } from 'react-router'
 import { avisar } from '../componentes/recado'
 import Topo from '../componentes/Topo'
@@ -10,7 +10,7 @@ import Salvar from './componentes/Salvar'
 import { useBusca } from './hooks/useBusca'
 import { useMontagemSalva } from './hooks/useMontagemSalva'
 import { useSelecao } from './hooks/useSelecao'
-import { proximoPasso, tipoPorId } from './tipos'
+import { estaLigado, proximoPasso, tipoPorId } from './tipos'
 
 // Casca das telas do montador: guarda a montagem e mostra o resumo, que nunca sai da tela.
 export default function Montador() {
@@ -31,6 +31,15 @@ export default function Montador() {
     pathname: ['/montador', tipo && tipoPorId(tipo).slug, codigo].filter(Boolean).join('/'),
     search: endereco,
   })
+
+  // A última peça que faltava leva de volta ao PC inteiro, que liga na frente da pessoa
+  const estavaLigado = useRef(null)
+  useEffect(() => {
+    if (!montagem.dados) return
+    const ligado = estaLigado(montagem.dados)
+    if (ligado && estavaLigado.current === false && !noInicio) navigate({ pathname: '/montador', search: endereco })
+    estavaLigado.current = ligado
+  }, [montagem.dados, noInicio, endereco, navigate])
 
   function pular(tipo) {
     const novos = [...pulados, tipo]
@@ -100,7 +109,7 @@ export default function Montador() {
 function NaoAbriu({ erro, onTentar, onRecomecar }) {
   return (
     <div className="tela-vazia">
-      <div className="tela-vazia-foto"><PcMontado montagem={null} /></div>
+      <div className="tela-vazia-foto"><PcMontado /></div>
       <div role="alert">
         <h1>Não deu para abrir a montagem</h1>
         <p>{erro}</p>

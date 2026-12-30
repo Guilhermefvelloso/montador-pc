@@ -21,4 +21,11 @@ export function lembrarMontagem(endereco) {
 }
 
 export const temMontagemAberta = () => ultima !== ''
+
+// Só as peças, sem o número da montagem salva
+export function pecasAbertas() {
+  const params = new URLSearchParams(ultima)
+  params.delete('salva')
+  return params.toString()
+}
 export const caminhoDoMontador = () => `/montador${ultima}`

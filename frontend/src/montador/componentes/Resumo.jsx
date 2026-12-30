@@ -1,11 +1,12 @@
 import { Link, useParams } from 'react-router'
-import { brl, comArtigo, numero, pecaDe, proximoPasso, tipoPorSlug } from '../tipos'
+import { brl, comArtigo, proximoPasso, tipoPorSlug } from '../tipos'
+import Energia from './Energia'
 
 // Presa embaixo em todas as telas do montador: total, energia, veredito e o próximo passo.
 export default function Resumo({ montagem, pulados, salva, irPara, onSalvar }) {
   const { tipo: aberto } = useParams()
   if (!montagem) return <footer className="resumo" aria-busy="true" />
-  const { total, consumoWatts, fonteRecomendadaWatts, pecas } = montagem
+  const { total, pecas } = montagem
   const proximo = proximoPasso(montagem, pulados)
   const jaEstaNele = proximo && tipoPorSlug(aberto)?.id === proximo.id
 
@@ -15,7 +16,7 @@ export default function Resumo({ montagem, pulados, salva, irPara, onSalvar }) {
         <strong className="preco">{brl(total)}</strong>
         <small>{salva ? `${salva.nome}, preços ilustrativos` : 'Preços ilustrativos'}</small>
       </div>
-      <Energia consumo={consumoWatts} recomendada={fonteRecomendadaWatts} fonte={numero(pecaDe(montagem, 'FONTE'), 'Potência')} />
+      <Energia montagem={montagem} />
       <Veredito montagem={montagem} />
       <div className="resumo-acoes">
         <button type="button" className={`botao ${proximo ? 'segundo' : ''}`} disabled={pecas.length === 0} onClick={onSalvar}>
@@ -25,29 +26,6 @@ export default function Resumo({ montagem, pulados, salva, irPara, onSalvar }) {
         {jaEstaNele && <p className="resumo-passo"><small>Próximo passo</small>{proximo.nome}</p>}
       </div>
     </footer>
-  )
-}
-
-// A escala vai até a maior das potências; o risco marca o recomendado.
-function Energia({ consumo, recomendada, fonte }) {
-  const maximo = Math.max(consumo, recomendada, fonte)
-  const pct = w => `${(w / maximo) * 100}%`
-  const nivel = !fonte ? '' : fonte < consumo ? 'erro' : fonte < recomendada ? 'aviso' : 'ok'
-  return (
-    <div className={`energia ${nivel}`}>
-      <dl>
-        <div><dt>Consumo</dt><dd>{consumo > 0 ? `${consumo} W` : '0 W'}</dd></div>
-        <div><dt>Fonte recomendada</dt><dd>{consumo > 0 ? `${recomendada} W` : 'a calcular'}</dd></div>
-        {fonte > 0 && <div><dt>Sua fonte</dt><dd className="energia-fonte">{fonte} W</dd></div>}
-      </dl>
-      {consumo > 0 && (
-        <div className="medidor" aria-hidden="true">
-          {fonte > 0 && <i className="medidor-fonte" style={{ width: pct(fonte) }} />}
-          <i className="medidor-consumo" style={{ width: pct(consumo) }} />
-          <i className="medidor-marca" style={{ left: pct(recomendada) }} />
-        </div>
-      )}
-    </div>
   )
 }
 

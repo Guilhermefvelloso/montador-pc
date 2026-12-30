@@ -7,8 +7,7 @@ import { useBusca } from '../montador/hooks/useBusca'
 import { TIPOS } from '../montador/tipos'
 
 const DO_SITE = [
-  ['capa', 'Página inicial'],
-  ['pc-montado', 'PC do montador, escurecido até as peças serem escolhidas'],
+  ['pc-montado', 'O PC do montador, com uma versão de luzes apagadas feita por edição'],
   ['entrar', 'Entrar e criar conta'],
 ]
 

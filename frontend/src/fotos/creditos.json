@@ -1,10 +1,4 @@
 {
-  "capa": {
-    "autor": "Benlisquare",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090_operational_corner_view.jpg",
-    "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
   "entrar": {
     "autor": "Jacek Halicki",
     "pagina": "https://commons.wikimedia.org/wiki/File:2026_Wn%C4%99trze_komputera_PC.jpg",
@@ -15,7 +9,8 @@
     "autor": "Jacek Halicki",
     "pagina": "https://commons.wikimedia.org/wiki/File:2025_Wn%C4%99trze_komputera_PC.jpg",
     "licenca": "CC BY-SA 4.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "mudanca": "editada"
   },
   "ryzen-5-5600g": {
     "autor": "FritzchensFritz",

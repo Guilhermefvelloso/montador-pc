@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import Credito from '../componentes/Credito'
 import Foto from '../componentes/Foto'
@@ -8,9 +8,10 @@ import { useTitulo } from '../componentes/useTitulo'
 import PcMontado from '../montador/componentes/PcMontado'
 import { useBusca } from '../montador/hooks/useBusca'
 import { enderecoDe, selecaoDe } from '../montador/hooks/useSelecao'
-import { brl, espec, kitsDe, nomeComKits, pecaDe, tipoPorId } from '../montador/tipos'
+import { brl, espec, pecaDe, tipoPorId } from '../montador/tipos'
 import FormularioDoOrcamento from '../orcamento/FormularioDoOrcamento'
-import { enderecoDoOrcamento, milhar, usoPorId, usoPorSlug } from '../orcamento/usos'
+import Recibo from '../orcamento/Recibo'
+import { enderecoDoOrcamento, milhar, USOS, usoPorId, usoPorSlug } from '../orcamento/usos'
 
 // O pedido mora no endereço: recarregar, voltar ou mandar o link mostra a mesma sugestão.
 export default function PorOrcamento() {
@@ -18,6 +19,7 @@ export default function PorOrcamento() {
   const [params] = useSearchParams()
   const uso = usoPorSlug(params.get('uso'))
   const orcamento = /^[1-9]\d{0,5}$/.test(params.get('orcamento') ?? '') ? params.get('orcamento') : undefined
+  const [marcado, setMarcado] = useState(uso ?? USOS[0])
 
   return (
     <>
@@ -27,11 +29,11 @@ export default function PorOrcamento() {
           <section className="pergunta">
             <div>
               <h1>Quanto você quer gastar?</h1>
-              <FormularioDoOrcamento key={params.toString()} orcamento={orcamento} uso={uso} />
+              <FormularioDoOrcamento key={params.toString()} orcamento={orcamento} uso={uso} onUso={setMarcado} />
               <p className="pergunta-nota">O valor é só do PC. Monitor, teclado, mouse e Windows ficam de fora.</p>
             </div>
           </section>
-          {orcamento && uso ? <Resposta orcamento={orcamento} uso={uso} /> : <PalcoApagado />}
+          {orcamento && uso ? <Resposta orcamento={orcamento} uso={uso} /> : <PalcoApagado uso={marcado} />}
         </main>
       </div>
       <Rodape />
@@ -39,11 +41,14 @@ export default function PorOrcamento() {
   )
 }
 
-function PalcoApagado({ children }) {
+// Sem montagem para mostrar, o PC acende só no que pesa mais para o uso marcado
+function PalcoApagado({ uso, children }) {
   return (
     <section className="resposta-palco no-preto" aria-live="polite">
-      <div className="resposta-foto"><PcMontado montagem={null} /></div>
-      {children ?? <p className="resposta-dica">A montagem aparece aqui.</p>}
+      <div className="resposta-foto"><PcMontado acesas={(uso?.pesam ?? []).map(tipo => ({ tipo, codigo: 'uso' }))} tamanhos="(max-width: 1100px) 100vw, 1200px" /></div>
+      <div className="resposta-texto">
+        {children ?? <><h2>{uso.regra}</h2><p>Diga o valor, e a montagem aparece aqui.</p></>}
+      </div>
       <p className="palco-credito"><Credito nome="pc-montado" /></p>
     </section>
   )
@@ -64,15 +69,15 @@ function Resposta({ orcamento, uso }) {
   if (erro) {
     return (
       <PalcoApagado>
-        <div className="resposta-texto" role="alert">
+        <div role="alert">
           <h2>A sugestão não chegou</h2>
           <p>{erro}</p>
-          <button type="button" className="botao" onClick={tentarDeNovo}>Tentar de novo</button>
         </div>
+        <button type="button" className="botao" onClick={tentarDeNovo}>Tentar de novo</button>
       </PalcoApagado>
     )
   }
-  if (!dados) return <PalcoApagado><p className="resposta-dica" role="status">Escolhendo as peças...</p></PalcoApagado>
+  if (!dados) return <PalcoApagado uso={uso}><h2>{uso.regra}</h2><p role="status">Escolhendo as peças...</p></PalcoApagado>
   const daResposta = { sugestao: dados, uso: usoPorId(dados.uso), titulo }
   return dados.montagem ? <Sugestao {...daResposta} atualizando={atualizando} /> : <SemDinheiro {...daResposta} />
 }
@@ -81,11 +86,9 @@ function SemDinheiro({ sugestao: { orcamento, valorMinimo }, uso, titulo }) {
   const bastante = Math.ceil(valorMinimo)
   return (
     <PalcoApagado>
-      <div className="resposta-texto">
-        <h2 ref={titulo} tabIndex={-1}>R$ {milhar(orcamento)} não dá para um PC completo</h2>
-        <p>Para {uso.nome.toLowerCase()}, o PC mais barato que dá para montar com este catálogo custa {brl(valorMinimo)}.</p>
-        <Link className="botao" to={enderecoDoOrcamento(bastante, uso)} state={{ mostrar: true }}>Ver a montagem de R$ {milhar(bastante)}</Link>
-      </div>
+      <h2 ref={titulo} tabIndex={-1}>R$ {milhar(orcamento)} não dá para um PC completo</h2>
+      <p>Para {uso.nome.toLowerCase()}, o PC mais barato que dá para montar com este catálogo custa {brl(valorMinimo)}.</p>
+      <Link className="botao" to={enderecoDoOrcamento(bastante, uso)} state={{ mostrar: true }}>Ver a montagem de R$ {milhar(bastante)}</Link>
     </PalcoApagado>
   )
 }
@@ -100,15 +103,7 @@ function Sugestao({ sugestao: { montagem, orcamento, sobra, motivo, noMaximo }, 
         {montagem.problemas.map(p => <p key={p.titulo} className="faixa aviso"><strong>{p.titulo}.</strong> {p.mensagem}</p>)}
         <div className="escolhidas">
           <Principal peca={principal} />
-          <ul>
-            {montagem.pecas.filter(p => p !== principal).map(p => (
-              <li key={p.codigo}>
-                <Foto peca={p} prioridade />
-                <p><small>{tipoPorId(p.tipo).nome}</small>{nomeComKits(montagem, p)}</p>
-                <span className="escolhida-preco">{brl(p.preco * kitsDe(montagem, p))}</span>
-              </li>
-            ))}
-          </ul>
+          <Recibo montagem={montagem} orcamento={orcamento} sobra={sobra} />
         </div>
       </section>
       <footer className="resumo" aria-label="Resumo da sugestão">
@@ -128,6 +123,7 @@ function Sugestao({ sugestao: { montagem, orcamento, sobra, motivo, noMaximo }, 
   )
 }
 
+// A peça que mais pesou na escolha, de perto. O preço dela está no recibo.
 function Principal({ peca }) {
   const tipo = tipoPorId(peca.tipo)
   return (
@@ -138,7 +134,6 @@ function Principal({ peca }) {
       <dl className="fatos">
         {tipo.fatos.filter(f => espec(peca, f)).map(f => <div key={f}><dt>{f}</dt><dd>{espec(peca, f)}</dd></div>)}
       </dl>
-      <strong className="preco">{brl(peca.preco)}</strong>
     </article>
   )
 }

@@ -5,8 +5,8 @@ import { enderecoDoOrcamento, milhar, ORCAMENTO_MAXIMO, USOS, usoPorSlug } from 
 
 const soDigitos = texto => texto.replace(/\D/g, '')
 
-// Quanto gastar e para quê. A página inicial usa o mesmo formulário, em uma linha só.
-export default function FormularioDoOrcamento({ orcamento = '5000', uso = USOS[0] }) {
+// Quanto gastar e para quê. O valor é o maior texto do formulário, e dá para escrever direto nele.
+export default function FormularioDoOrcamento({ orcamento = '5000', uso = USOS[0], onUso }) {
   const navigate = useNavigate()
   const [valor, setValor] = useState(orcamento)
   const [erro, setErro] = useState(null)
@@ -53,7 +53,7 @@ export default function FormularioDoOrcamento({ orcamento = '5000', uso = USOS[0
         <div>
           {USOS.map(u => (
             <label key={u.id}>
-              <input type="radio" name="uso" value={u.slug} defaultChecked={u === uso} />
+              <input type="radio" name="uso" value={u.slug} defaultChecked={u === uso} onChange={() => onUso?.(u)} />
               <span><strong>{u.nome}</strong><small>{u.exemplo}</small></span>
             </label>
           ))}

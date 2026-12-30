@@ -5,6 +5,11 @@ import Topo from '../componentes/Topo'
 import { useTitulo } from '../componentes/useTitulo'
 import { useConta } from '../conta/conta'
 import FormularioDaConta from '../conta/FormularioDaConta'
+import PcMontado from '../montador/componentes/PcMontado'
+import { useBusca } from '../montador/hooks/useBusca'
+import { luzesDe } from '../montador/luz'
+import { brl } from '../montador/tipos'
+import { pecasAbertas } from '../montador/ultimaMontagem'
 
 const DEPOIS = '/minhas-montagens'
 
@@ -15,25 +20,45 @@ export default function Entrar({ criando = false }) {
   const { state } = useLocation()
   const navigate = useNavigate()
   const destino = state?.voltar ?? DEPOIS
+  const pecas = pecasAbertas()
 
   if (conta) return <Navigate to={destino} replace />
   return (
     <div className="entrar">
       <Topo />
       <main id="conteudo" tabIndex={-1}>
-        <div className="entrar-foto">
-          <img src={fotoDe('entrar')} alt="" />
-          <Credito nome="entrar" />
-        </div>
+        {pecas ? <SuaMontagem pecas={pecas} /> : <UmPc />}
         <div className="entrar-formulario">
           <h1>{criando ? 'Criar conta' : 'Entrar'}</h1>
           <p>{state?.recado ?? (criando
-            ? 'Com uma conta, as suas montagens ficam guardadas e abrem em qualquer computador.'
+            ? 'Com uma conta, as suas montagens ficam guardadas e abrem em qualquer computador ou celular.'
             : 'Abra as montagens que você salvou e continue de onde parou.')}</p>
           <FormularioDaConta key={String(criando)} criando={criando} email={state?.email}
             onTrocar={email => navigate(criando ? '/entrar' : '/criar-conta', { state: { ...state, email }, replace: true })} onPronto={() => {}} />
         </div>
       </main>
+    </div>
+  )
+}
+
+const UmPc = () => (
+  <div className="entrar-foto"><img src={fotoDe('entrar')} alt="" /><Credito nome="entrar" /></div>
+)
+
+// Quem estava montando vê o próprio PC, do jeito que deixou
+function SuaMontagem({ pecas }) {
+  const { dados, erro } = useBusca(`/montagem?${pecas}`)
+  if (erro) return <UmPc />
+  return (
+    <div className="entrar-foto no-preto">
+      <div className="entrar-pc"><PcMontado {...luzesDe(dados)} tamanhos="(max-width: 820px) 100vw, 60vw" /></div>
+      {dados && (
+        <p className="entrar-montagem">
+          <strong>Sua montagem continua aqui</strong>
+          {dados.pecas.length === 1 ? '1 peça' : `${dados.pecas.length} peças`}, {brl(dados.total)}
+        </p>
+      )}
+      <Credito nome="pc-montado" />
     </div>
   )
 }
