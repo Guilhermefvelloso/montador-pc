@@ -1,0 +1,10 @@
+# Só entra na imagem o que o Dockerfile usa
+*
+!.mvn
+!mvnw
+!pom.xml
+!src
+!frontend
+frontend/node_modules
+src/main/resources/static
+src/test

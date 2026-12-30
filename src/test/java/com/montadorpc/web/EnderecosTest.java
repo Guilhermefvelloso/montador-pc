@@ -59,6 +59,7 @@ class EnderecosTest {
     void arquivoQueNaoExisteNaoViraATela() throws Exception {
         mvc.perform(get("/assets/nao-existe.js").header("Accept", "*/*"))
                 .andExpect(status().isNotFound())
-                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON));
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(jsonPath("$.detail").value("O endereço \"/assets/nao-existe.js\" não existe."));
     }
 }

@@ -1,6 +1,7 @@
 // Único arquivo do projeto que chama fetch.
 
 const COOKIE_CSRF = 'MONTADOR_XSRF'
+const SEM_RESPOSTA = 'O site não respondeu. Confira a internet e tente de novo em instantes.'
 
 // O erro que a API explicou: mensagem em português, status e, nos formulários, o erro de cada campo.
 export class ErroDaApi extends Error {
@@ -26,11 +27,13 @@ async function chamar(metodo, caminho, { corpo, token, signal } = {}) {
     })
   } catch (e) {
     if (e.name === 'AbortError') throw e
-    throw new ErroDaApi('Sem conexão com o servidor. Confira se ele está ligado.', 0)
+    throw new ErroDaApi(SEM_RESPOSTA, 0)
   }
   const dados = await res.json().catch(() => null)
   if (!res.ok) {
-    throw new ErroDaApi(dados?.detail ?? `O servidor respondeu com erro ${res.status}.`, res.status, dados?.campos)
+    // sem explicação da API, quem respondeu foi o que está na frente dela
+    const mensagem = dados?.detail ?? (res.status >= 500 ? SEM_RESPOSTA : `O site respondeu com erro ${res.status}.`)
+    throw new ErroDaApi(mensagem, res.status, dados?.campos)
   }
   return dados
 }

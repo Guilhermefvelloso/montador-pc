@@ -1,5 +1,6 @@
 package com.montadorpc.web;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Map;
 import java.util.TreeMap;
@@ -24,10 +25,12 @@ import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import org.springframework.web.util.UriUtils;
 
 /** Todo erro da API sai daqui, em português e no formato padrão (application/problem+json). */
 @RestControllerAdvice
@@ -131,10 +134,13 @@ class ErrosDaApi extends ResponseEntityExceptionHandler {
     @Override
     protected ResponseEntity<Object> handleNoResourceFoundException(NoResourceFoundException e,
             HttpHeaders cabecalhos, HttpStatusCode status, WebRequest pedido) {
-        if (Paginas.pediuUmaTela(e.getResourcePath(), pedido) && tela.exists()) {
+        String uri = ((ServletWebRequest) pedido).getRequest().getRequestURI();
+        String caminho = UriUtils.decode(uri, StandardCharsets.UTF_8);
+        if (Paginas.pediuUmaTela(caminho, pedido) && tela.exists()) {
+            naoGuardar(pedido);
             return ResponseEntity.status(status).contentType(MediaType.TEXT_HTML).body(tela);
         }
-        return responder(e, status, "O endereço \"/" + e.getResourcePath() + "\" não existe.", cabecalhos, pedido);
+        return responder(e, status, "O endereço \"" + caminho + "\" não existe.", cabecalhos, pedido);
     }
 
     private ResponseEntity<Object> responder(Exception e, HttpStatusCode status, String detalhe,
@@ -145,10 +151,17 @@ class ErrosDaApi extends ResponseEntityExceptionHandler {
     @Override
     protected ResponseEntity<Object> handleExceptionInternal(Exception e, Object corpo, HttpHeaders cabecalhos,
             HttpStatusCode status, WebRequest pedido) {
+        naoGuardar(pedido);
         ResponseEntity<Object> resposta = super.handleExceptionInternal(e, corpo, cabecalhos, status, pedido);
         if (resposta != null && resposta.getBody() instanceof ProblemDetail problema) {
             problema.setTitle(TITULOS.getOrDefault(status.value(), "Erro " + status.value()));
         }
         return resposta;
+    }
+
+    private static void naoGuardar(WebRequest pedido) {
+        if (pedido instanceof ServletWebRequest web && web.getResponse() != null) {
+            LeituraPublica.naoGuardar(web.getResponse());
+        }
     }
 }

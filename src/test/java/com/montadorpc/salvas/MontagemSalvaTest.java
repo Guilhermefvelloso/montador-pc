@@ -8,6 +8,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.Instant;
+
 import com.jayway.jsonpath.JsonPath;
 import com.montadorpc.Navegador;
 import org.junit.jupiter.api.AfterEach;
@@ -95,9 +97,11 @@ class MontagemSalvaTest {
     @Test
     void aMexidaPorUltimoVemPrimeiro() throws Exception {
         String primeira = salvar(ana, "Primeira");
+        esperarORelogioAndar();
         salvar(ana, "Segunda");
         ana.get("/api/montagens").andExpect(jsonPath("$[*].nome", contains("Segunda", "Primeira")));
 
+        esperarORelogioAndar();
         ana.patch("/api/montagens/" + primeira, "{\"nome\": \"Primeira, mexida\"}");
         ana.get("/api/montagens").andExpect(jsonPath("$[*].nome", contains("Primeira, mexida", "Segunda")));
     }
@@ -198,6 +202,14 @@ class MontagemSalvaTest {
 
         trabalho.post("/api/montagens", PC.formatted("PC")).andExpect(status().isUnauthorized());
         trabalho.get("/api/sessao").andExpect(jsonPath("$.conta").doesNotExist());
+    }
+
+    /** No Windows ele anda aos saltos, e o teste é rápido a ponto de duas mexidas caírem na mesma hora. */
+    private static void esperarORelogioAndar() {
+        Instant antes = Instant.now();
+        while (!Instant.now().isAfter(antes)) {
+            Thread.onSpinWait();
+        }
     }
 
     private static String salvar(Navegador navegador, String nome) throws Exception {

@@ -1,32 +1,41 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { buscar, enviar } from '../api/http'
 import { ContextoDaConta, LoginCancelado } from './conta'
+import { jaEntrou, lembrarSeEntrou } from './jaEntrou'
 import JanelaDaConta from './JanelaDaConta'
 
 export default function ProvedorDaConta({ children }) {
-  const [conta, setConta] = useState(undefined)
+  const [conta, setConta] = useState(() => (jaEntrou() ? undefined : null))
   const [pedido, setPedido] = useState(null) // login pedido no meio de uma ação
+  const mudou = useRef(false)
 
+  const mudarConta = useCallback(nova => {
+    mudou.current = true
+    lembrarSeEntrou(nova)
+    setConta(nova)
+  }, [])
+
+  // Se a pessoa entrar antes de esta resposta chegar, a resposta já não vale
   useEffect(() => {
     const controller = new AbortController()
     buscar('/sessao', controller.signal)
-      .then(s => setConta(s.conta))
-      .catch(e => { if (e.name !== 'AbortError') setConta(null) })
+      .then(s => { if (!mudou.current) mudarConta(s.conta) })
+      .catch(e => { if (e.name !== 'AbortError' && !mudou.current) setConta(null) })
     return () => controller.abort()
-  }, [])
+  }, [mudarConta])
 
-  const entrar = useCallback(async dados => setConta((await enviar('POST', '/sessao', dados)).conta), [])
-  const criarConta = useCallback(async dados => setConta((await enviar('POST', '/conta', dados)).conta), [])
+  const entrar = useCallback(async dados => mudarConta((await enviar('POST', '/sessao', dados)).conta), [mudarConta])
+  const criarConta = useCallback(async dados => mudarConta((await enviar('POST', '/conta', dados)).conta), [mudarConta])
 
   const sair = useCallback(async () => {
     await enviar('DELETE', '/sessao')
-    setConta(null)
-  }, [])
+    mudarConta(null)
+  }, [mudarConta])
 
   const apagarConta = useCallback(async senha => {
     await enviar('POST', '/conta/exclusao', { senha })
-    setConta(null)
-  }, [])
+    mudarConta(null)
+  }, [mudarConta])
 
   // Roda a ação com a pessoa logada. Sem login, ou se a sessão venceu, abre o login
   // por cima da tela e continua de onde parou assim que ela entrar.
@@ -37,7 +46,7 @@ export default function ProvedorDaConta({ children }) {
         return await acao()
       } catch (e) {
         if (e.status !== 401) throw e
-        setConta(null)
+        mudarConta(null)
         recado = 'Sua sessão terminou. Entre de novo para continuar de onde parou.'
       }
     }
@@ -48,7 +57,7 @@ export default function ProvedorDaConta({ children }) {
         cancelar: () => { setPedido(null); reject(new LoginCancelado()) },
       })
     })
-  }, [conta])
+  }, [conta, mudarConta])
 
   const valor = useMemo(() => ({ conta, entrar, criarConta, sair, apagarConta, comLogin }),
     [conta, entrar, criarConta, sair, apagarConta, comLogin])

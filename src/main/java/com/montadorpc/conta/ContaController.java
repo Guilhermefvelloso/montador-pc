@@ -66,7 +66,7 @@ public class ContaController {
     public void apagar(@AuthenticationPrincipal ContaLogada conta, @Valid @RequestBody ExclusaoRequest pedido,
                        HttpServletRequest req, HttpServletResponse res) {
         contas.apagar(conta, pedido);
-        sessao.fechar(req, res);
+        sessao.fecharTodas(conta, req, res);
     }
 
     private SessaoResponse abrir(Authentication pessoa, HttpServletRequest req, HttpServletResponse res) {

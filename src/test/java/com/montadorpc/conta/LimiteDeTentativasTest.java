@@ -1,5 +1,6 @@
 package com.montadorpc.conta;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -8,16 +9,39 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.transaction.support.TransactionOperations;
 
 /** O limite sozinho, com um relógio que o teste adianta. */
+@SpringBootTest
+@AutoConfigureMockMvc // o mesmo site dos outros testes, para não ligar mais um
 class LimiteDeTentativasTest {
 
     private static final String EMAIL = "ana@teste.com";
 
+    @Autowired
+    private JdbcClient banco;
+
     private final Relogio relogio = new Relogio();
-    private final LimiteDeTentativas limite = new LimiteDeTentativas(relogio);
+    private LimiteDeTentativas limite;
+
+    @BeforeEach
+    void comecarDoZero(@Autowired TransactionOperations transacao) {
+        banco.sql("delete from limites").update();
+        limite = new LimiteDeTentativas(new Contador(banco, transacao, relogio));
+    }
 
     @Test
     void travaNaSextaEDestravaDepoisDaEspera() {
@@ -29,6 +53,15 @@ class LimiteDeTentativasTest {
 
         relogio.adiantar(Duration.ofSeconds(1));
         assertThatCode(() -> limite.contar(EMAIL)).doesNotThrowAnyException();
+    }
+
+    @Test
+    void cadaSenhaErradaRecomecaAEspera() {
+        for (int i = 0; i < LimiteDeTentativas.MAXIMO; i++) {
+            relogio.adiantar(LimiteDeTentativas.ESPERA.minusSeconds(1));
+            limite.contar(EMAIL);
+        }
+        assertTravado();
     }
 
     @Test
@@ -50,13 +83,39 @@ class LimiteDeTentativasTest {
     }
 
     @Test
-    void muitosEmailsInventadosNaoDestravamQuemEstaTravado() {
-        contar(LimiteDeTentativas.MAXIMO);
-        assertTravado();
-        for (int i = 0; i < LimiteDeTentativas.MAXIMO_DE_EMAILS + 50; i++) {
-            limite.contar("robo" + i + "@teste.com");
+    void pedidosAoMesmoTempoNaoFuramOLimite() throws Exception {
+        try (ExecutorService robos = Executors.newFixedThreadPool(12)) {
+            List<Callable<Boolean>> pedidos = new ArrayList<>();
+            for (int i = 0; i < 40; i++) {
+                pedidos.add(() -> {
+                    try {
+                        limite.contar(EMAIL);
+                        return true;
+                    } catch (MuitasTentativasException e) {
+                        return false;
+                    }
+                });
+            }
+            int passaram = 0;
+            for (Future<Boolean> resposta : robos.invokeAll(pedidos)) {
+                passaram += resposta.get() ? 1 : 0;
+            }
+            assertThat(passaram).isEqualTo(LimiteDeTentativas.MAXIMO);
         }
-        assertTravado();
+    }
+
+    @Test
+    void oBancoNaoGuardaOEmailEAsContagensVencidasSaem() {
+        contar(1);
+        assertThat(chaves()).singleElement().asString().matches("[0-9a-f]{64}");
+
+        relogio.adiantar(LimiteDeTentativas.ESPERA);
+        limite.contar("bia@teste.com");
+        assertThat(chaves()).hasSize(1); // só a da Bia
+    }
+
+    private List<String> chaves() {
+        return banco.sql("select chave from limites").query(String.class).list();
     }
 
     private void contar(int vezes) {

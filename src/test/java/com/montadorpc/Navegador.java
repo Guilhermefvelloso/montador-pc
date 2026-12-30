@@ -6,24 +6,26 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.util.concurrent.atomic.AtomicInteger;
 
+import jakarta.servlet.http.Cookie;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
-import org.springframework.mock.web.MockHttpServletRequest;
-import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
-/** Um navegador de mentira: guarda a sessão entre um pedido e outro e manda o token CSRF. */
+/** Um navegador de mentira: guarda o cookie da sessão entre um pedido e outro e manda o token CSRF. */
 public class Navegador {
 
     public static final String SENHA = "senha-boa-123";
 
+    /** O nome que o Spring Session usa sem um servidor ligado. O cookie de verdade é conferido no SessaoTest. */
+    private static final String COOKIE = "SESSION";
     private static final AtomicInteger CONTADOR = new AtomicInteger();
 
     private final MockMvc mvc;
     /** Cada navegador vem de um endereço, para um teste não gastar o limite de cadastros do outro. */
     private final String endereco = "teste-" + CONTADOR.incrementAndGet();
-    private MockHttpSession sessao = new MockHttpSession();
+    private Cookie sessao;
 
     public Navegador(MockMvc mvc) {
         this.mvc = mvc;
@@ -35,18 +37,17 @@ public class Navegador {
     }
 
     public ResultActions pedir(HttpMethod metodo, String caminho, String json) throws Exception {
-        if (sessao.isInvalid()) { // saiu da conta: o próximo pedido começa outra sessão
-            sessao = new MockHttpSession();
+        MockHttpServletRequestBuilder pedido = request(metodo, caminho).with(csrf()).remoteAddress(endereco)
+                .contentType(MediaType.APPLICATION_JSON).content(json == null ? "" : json);
+        if (sessao != null) {
+            pedido.cookie(sessao);
         }
-        return mvc.perform(request(metodo, caminho).session(sessao).with(csrf()).with(this::mandarIdDaSessao)
-                .contentType(MediaType.APPLICATION_JSON).content(json == null ? "" : json));
-    }
-
-    /** Como o cookie faz no navegador: sem isso, o Spring não troca o id no login. */
-    private MockHttpServletRequest mandarIdDaSessao(MockHttpServletRequest pedido) {
-        pedido.setRequestedSessionId(sessao.getId());
-        pedido.setRemoteAddr(endereco);
-        return pedido;
+        ResultActions resposta = mvc.perform(pedido);
+        Cookie novo = resposta.andReturn().getResponse().getCookie(COOKIE);
+        if (novo != null) {
+            sessao = novo.getMaxAge() == 0 ? null : new Cookie(COOKIE, novo.getValue());
+        }
+        return resposta;
     }
 
     public ResultActions get(String caminho) throws Exception {
@@ -86,7 +87,8 @@ public class Navegador {
         return email;
     }
 
+    /** O valor do cookie, ou null para quem ainda não entrou. */
     public String idDaSessao() {
-        return sessao.getId();
+        return sessao == null ? null : sessao.getValue();
     }
 }

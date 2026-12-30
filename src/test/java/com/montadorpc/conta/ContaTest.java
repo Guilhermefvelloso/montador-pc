@@ -12,6 +12,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.nio.charset.StandardCharsets;
+
 import com.montadorpc.Navegador;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -96,13 +98,14 @@ class ContaTest {
     void loginAceitaOEmailEscritoDeOutroJeitoETrocaOIdDaSessao() throws Exception {
         String email = navegador.comConta();
         Navegador outro = new Navegador(mvc);
+        outro.comConta(); // estava em outra conta
         String idAntes = outro.idDaSessao();
 
         outro.entrar(" " + email.toUpperCase(), SENHA)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.conta.email").value(email));
 
-        assertThat(outro.idDaSessao()).isNotEqualTo(idAntes);
+        assertThat(outro.idDaSessao()).isNotNull().isNotEqualTo(idAntes);
         outro.get("/api/montagens").andExpect(status().isOk());
     }
 
@@ -155,11 +158,46 @@ class ContaTest {
     }
 
     @Test
+    void aSessaoVaiParaOBancoSemOHashDaSenha() throws Exception {
+        String email = navegador.comConta();
+
+        byte[] guardado = banco.queryForObject("""
+                select attribute_bytes from spring_session_attributes where session_primary_id =
+                    (select primary_id from spring_session where principal_name = ?)""", byte[].class, email);
+
+        assertThat(new String(guardado, StandardCharsets.ISO_8859_1)).contains(email).doesNotContain("$2a$");
+    }
+
+    /** Acontece quando uma atualização do site muda as classes que estavam guardadas. */
+    @Test
+    void sessaoQueNaoAbreMaisViraVisitanteEmVezDeErro() throws Exception {
+        String email = navegador.comConta();
+        banco.update("""
+                update spring_session_attributes set attribute_bytes = ? where session_primary_id =
+                    (select primary_id from spring_session where principal_name = ?)""", new byte[] {1, 2, 3}, email);
+
+        navegador.get("/api/sessao").andExpect(status().isOk()).andExpect(jsonPath("$.conta").value(nullValue()));
+        navegador.get("/api/montagens").andExpect(status().isUnauthorized());
+        navegador.entrar(email, SENHA).andExpect(status().isOk());
+        navegador.get("/api/montagens").andExpect(status().isOk());
+    }
+
+    @Test
+    void emailCompridoTambemEntra() throws Exception {
+        String email = emailNovo().replace("@", "@" + "departamento.".repeat(14)); // mais de 200 letras
+
+        navegador.cadastrar("Ana", email, SENHA).andExpect(status().isCreated());
+
+        navegador.get("/api/sessao").andExpect(jsonPath("$.conta.email").value(email));
+    }
+
+    @Test
     void sairEncerraASessao() throws Exception {
-        navegador.comConta();
+        String email = navegador.comConta();
 
         navegador.delete("/api/sessao").andExpect(status().isNoContent());
 
+        assertThat(sessoesDe(email)).isZero();
         navegador.get("/api/sessao").andExpect(status().isOk()).andExpect(jsonPath("$.conta").value(nullValue()));
         navegador.get("/api/montagens").andExpect(status().isUnauthorized());
     }
@@ -201,6 +239,24 @@ class ContaTest {
         navegador.post("/api/conta/exclusao", "{\"senha\": \"%s\"}".formatted(SENHA))
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.detail").value("Entre na sua conta para continuar."));
+    }
+
+    @Test
+    void apagarAContaFechaElaNosOutrosNavegadores() throws Exception {
+        String email = navegador.comConta();
+        Navegador outro = new Navegador(mvc);
+        outro.entrar(email, SENHA).andExpect(status().isOk());
+        assertThat(sessoesDe(email)).isEqualTo(2);
+
+        navegador.post("/api/conta/exclusao", "{\"senha\": \"%s\"}".formatted(SENHA)).andExpect(status().isNoContent());
+
+        assertThat(sessoesDe(email)).isZero();
+        outro.get("/api/sessao").andExpect(jsonPath("$.conta").value(nullValue()));
+    }
+
+    private Integer sessoesDe(String email) {
+        return banco.queryForObject("select count(*) from spring_session where principal_name = ?", Integer.class,
+                email);
     }
 
     private Integer montagensDe(Long usuarioId) {

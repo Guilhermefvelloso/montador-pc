@@ -5,12 +5,20 @@
 </p>
 
 <p align="center">
+  <b>Site no ar:</b> em breve
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Java_21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21"/>
   <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot"/>
   <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React"/>
   <img src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js"/>
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
   <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker"/>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Guilhermefvelloso/montador-pc/actions/workflows/testes.yml"><img src="https://github.com/Guilhermefvelloso/montador-pc/actions/workflows/testes.yml/badge.svg" alt="Situação dos testes"/></a>
 </p>
 
 <p align="center">
@@ -32,7 +40,7 @@ Comprar peça que não encaixa é um erro caro. O montador confere cada escolha,
 - **Link da montagem:** a seleção fica no endereço da página, então dá para recarregar ou mandar para alguém.
 - **Minhas montagens:** com uma conta, dá para salvar, abrir, renomear e apagar montagens. O total usa sempre o preço atual e, se uma peça sair do catálogo, o site avisa qual falta. Montar e ver peças continua aberto, sem login.
 - **PC em 3D (opcional):** em "Ver em 3D", dá para girar o gabinete e ver cada peça entrar no lugar. Quando tudo encaixa, o PC liga: as ventoinhas giram e o RGB acende na cor que a pessoa escolher.
-- **Funciona sem internet:** fotos, letras e peças ficam no projeto.
+- **Tudo dentro do projeto:** fotos, letras e peças não dependem de outro site. No seu computador, funciona até sem internet.
 
 ## Telas
 
@@ -107,6 +115,32 @@ Os dados ficam guardados no Docker mesmo com o projeto desligado. `docker compos
 
 Sem Docker, `./mvnw spring-boot:run` usa um banco em memória (H2), que se apaga ao fechar. É o mesmo dos testes.
 
+## Como publicar
+
+O [`Dockerfile`](Dockerfile) põe a tela e a API em uma imagem só, sem o banco e sem usuário root. Ela roda com 1 GB de memória e acorda em poucos segundos.
+
+```bash
+docker build -t montador-pc .
+docker run -p 8080:8080 -e DATABASE_URL=jdbc:postgresql://servidor:5432/banco \
+  -e DATABASE_USER=usuario -e DATABASE_PASSWORD=senha montador-pc
+```
+
+O site foi feito para rodar na [Vercel](https://vercel.com/docs/functions/runtimes/container) com o banco no [Neon](https://neon.com), que desligam quando ninguém usa e podem ter várias cópias no ar ao mesmo tempo:
+
+- **Nada importante fica na memória:** o login e os limites de tentativas ficam no PostgreSQL. Quem entrou continua dentro depois de um reinício e em qualquer cópia.
+- **A página abre antes de o Java acordar:** telas, fotos e catálogo são iguais para todo mundo, então a CDN guarda uma cópia. Só o que é de cada pessoa espera o servidor.
+- **As tabelas se atualizam sozinhas:** o Flyway aplica as migrações novas na partida.
+
+Tudo o que muda de um lugar para outro vem de variáveis de ambiente:
+
+| Variável | Para que serve | Padrão |
+|---|---|---|
+| `PORT` | Porta do site | `8080` |
+| `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD` | Banco PostgreSQL | o do Docker, no próprio computador |
+| `DATABASE_CONEXOES` | Máximo de conexões que cada cópia do site abre com o banco | `5` |
+| `COOKIE_SEGURO` | Com `true`, os cookies só andam por https. Ligue no site publicado | `false` |
+| `CABECALHOS_DO_PROXY` | Com `native`, o endereço de quem acessa vem do proxy. Ligue só se houver um na frente do site, como na Vercel | `none` |
+
 ## API
 
 A documentação interativa fica em <http://localhost:8080/swagger-ui.html>.
@@ -124,21 +158,17 @@ A documentação interativa fica em <http://localhost:8080/swagger-ui.html>.
 | GET, POST, DELETE | `/api/sessao` | Diz quem está logado, entra e sai |
 | GET, POST | `/api/montagens` | Lista as montagens salvas e salva uma nova |
 | GET, PUT, PATCH, DELETE | `/api/montagens/{id}` | Abre, salva por cima, renomeia e apaga |
+| GET | `/api/saude` | Diz se o site e o banco respondem. Sem o banco, responde 503 |
 
 Os erros saem em português, no formato `application/problem+json`.
 
 ## Conta e segurança
 
-- A senha é guardada só como hash BCrypt, e o login usa sessão com cookie `HttpOnly` e `SameSite`.
+- A senha é guardada só como hash BCrypt, e o login usa sessão com cookie `HttpOnly` e `SameSite`. A sessão fica no banco, sem a senha nem o hash.
 - O que muda dados exige um token CSRF: a API manda no cookie `MONTADOR_XSRF` e espera de volta no cabeçalho `X-XSRF-TOKEN`.
-- Depois de 5 senhas erradas seguidas, o e-mail fica travado por 10 minutos.
+- Depois de 5 senhas erradas seguidas, o e-mail fica travado por 10 minutos. Cada endereço de internet cria no máximo 10 contas por hora. O banco guarda só um resumo (SHA-256) do e-mail e do endereço para fazer essa conta.
 - Cada pessoa só acessa as próprias montagens. A de outra responde 404.
-
-| Variável | Para que serve | Padrão |
-|---|---|---|
-| `PORT` | Porta do site | `8080` |
-| `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD` | Banco PostgreSQL | o do Docker |
-| `COOKIE_SEGURO` | Com `true`, os cookies só andam por https. Ligue quando publicar o site | `false` |
+- Apagar a conta apaga também as montagens e fecha o login em todos os navegadores.
 
 ## Organização
 
@@ -148,9 +178,9 @@ montador-pc/
 │   ├── peca/          catálogo: um tipo de peça por classe
 │   ├── montagem/      verificação, com uma classe por regra em regras/, e montagens prontas
 │   ├── sugestao/      montagem por orçamento
-│   ├── conta/         cadastro, login e sessão
+│   ├── conta/         cadastro, login, sessão e limites de tentativas
 │   ├── salvas/        montagens guardadas na conta
-│   └── web/           segurança, endereços das telas e formato dos erros
+│   └── web/           segurança, endereços das telas, o que a CDN pode guardar e formato dos erros
 ├── src/main/resources/db/migration/   tabelas e catálogo inicial (Flyway)
 ├── frontend/          telas em React, compiladas para dentro do Java
 │   ├── src/paginas/         página inicial, por orçamento, login, "Minhas montagens" e créditos
@@ -163,12 +193,14 @@ montador-pc/
 │   ├── src/estilos/         cores, letras e o desenho de cada tela
 │   └── src/fotos/           fotos das peças e o crédito de cada uma
 ├── docs/              decisões do visual, fontes dos dados e prints
+├── .github/workflows/ testes, lint e build a cada envio
+├── Dockerfile         o site inteiro em uma imagem
 └── iniciar.bat
 ```
 
 Tela nova precisa entrar em dois lugares: `App.jsx`, no React, e `Paginas.java`, para o endereço também abrir direto pelo Java.
 
-Testes: `./mvnw test`
+Testes: `./mvnw test`. A cada envio, o GitHub roda os testes duas vezes, com o H2 e com o PostgreSQL, e confere a tela com lint e build.
 
 ## Fotos
 

@@ -5,11 +5,14 @@ import java.time.Clock;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -20,6 +23,20 @@ import org.springframework.security.web.csrf.CsrfTokenRepository;
 /** Login por sessão e proteção CSRF. Montar, ver peças e a documentação da API são abertos. */
 @Configuration
 class Seguranca {
+
+    /** Só leitura, igual para todo mundo. Sem token CSRF, a resposta não leva cookie e a CDN pode guardar. */
+    @Bean
+    @Order(1)
+    SecurityFilterChain filtrosDaLeitura(HttpSecurity http) {
+        return http
+                .securityMatchers(pedidos -> pedidos.requestMatchers(HttpMethod.GET, LeituraPublica.ENDERECOS))
+                .authorizeHttpRequests(pedidos -> pedidos.anyRequest().permitAll())
+                .csrf(AbstractHttpConfigurer::disable)
+                .headers(cabecalhos -> cabecalhos.cacheControl(HeadersConfigurer.CacheControlConfig::disable))
+                .logout(AbstractHttpConfigurer::disable)
+                .requestCache(AbstractHttpConfigurer::disable)
+                .build();
+    }
 
     @Bean
     SecurityFilterChain filtros(HttpSecurity http, CsrfTokenRepository csrf, ErrosDeSeguranca erros) {
