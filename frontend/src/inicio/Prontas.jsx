@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import Foto from '../componentes/Foto'
+import { useNaTela } from '../componentes/useNaTela'
 import { enderecoDe, selecaoDe } from '../montador/hooks/useSelecao'
 import { brl, kitsDe, nomeComKits, pecaDe, tipoPorId } from '../montador/tipos'
 
@@ -59,9 +60,11 @@ function Pronta({ pronta: { nome, para, montagem }, aberta, onAbrir }) {
 }
 
 // Todas as peças arrumadas em esquadro, como em foto de oficina. As posições estão em arranjo.css.
+// Elas pousam tortas e se alinham, quando a pessoa chega nesta parte e a cada troca.
 function Arranjo({ numero, montagem }) {
+  const [bancada, visto] = useNaTela({ umaVez: true, quanto: 0.2 })
   return (
-    <div className={`arranjo m${numero}`} aria-hidden="true">
+    <div ref={bancada} className={`arranjo m${numero} ${visto ? 'visto' : ''}`} aria-hidden="true">
       {montagem.pecas.flatMap((p, ordem) => Array.from({ length: kitsDe(montagem, p) }, (_, i) => (
         <span key={`${p.codigo}-${i}`} className={`no-arranjo ${p.tipo}`} style={{ '--n': i, '--ordem': ordem + i }}><Foto peca={p} prioridade /></span>
       )))}

@@ -10,6 +10,7 @@ import Palco3D, { WEBGL } from './componentes/Palco3D'
 import PcMontado from './componentes/PcMontado'
 import Problemas from './componentes/Problemas'
 import { useMontador } from './contexto'
+import { useConflito } from './hooks/useConflito'
 import { posicaoDaChamada } from './lugares'
 import { luzesDe } from './luz'
 import {
@@ -27,6 +28,7 @@ export default function Bancada() {
   const abrir = tipo => navigate(irPara(tipo))
   const proximo = montagem && proximoPasso(montagem, pulados)?.id
   const luzes = luzesDe(montagem)
+  const conflito = useConflito(montagem, 'bancada')
 
   return (
     <div className={`bancada ${luzes.ligado && !em3d ? 'iluminada' : ''}`}>
@@ -37,7 +39,7 @@ export default function Bancada() {
           : (
             <>
               <div className="palco-pc">
-                <PcMontado {...luzes} partida apontado={apontado} onApontar={setApontado} onAbrir={abrir}
+                <PcMontado {...luzes} partida vivo conflito={conflito} apontado={apontado} onApontar={setApontado} onAbrir={abrir}
                   tamanhos="(max-width: 1100px) 100vw, 1000px" />
                 <Linhas destaque={apontado ?? proximo}
                   visivel={tipo => tipo === apontado || (montagem && !pecaDe(montagem, tipo) && !motivoOpcional(montagem, tipo))} />
@@ -56,14 +58,14 @@ export default function Bancada() {
       <ul className="chamadas" aria-label="Peças">
         {TIPOS.map(t => (
           <Chamada key={t.id} tipo={t} montagem={montagem} codigo={selecao[t.campo]} proximo={t.id === proximo} para={irPara(t.id)}
-            apontada={apontado === t.id} onApontar={setApontado} />
+            apontada={apontado === t.id} conflito={conflito.includes(t.id)} onApontar={setApontado} />
         ))}
       </ul>
     </div>
   )
 }
 
-function Chamada({ tipo, montagem, codigo, proximo, para, apontada, onApontar }) {
+function Chamada({ tipo, montagem, codigo, proximo, para, apontada, conflito, onApontar }) {
   const peca = pecaDe(montagem, tipo.id)
   // O endereço já diz qual é a peça: a foto aparece na hora, e o nome e o preço chegam com a resposta do servidor
   const chegando = !montagem && codigo && { codigo, tipo: tipo.id }
@@ -71,7 +73,7 @@ function Chamada({ tipo, montagem, codigo, proximo, para, apontada, onApontar })
   const estado = chegando ? 'chegando' : estadoDaPeca(montagem, tipo.id)
   const { lado, linha } = posicaoDaChamada(tipo.id)
   return (
-    <li className={`chamada ${tipo.id} ${lado} ${estado} ${proximo ? 'proxima' : ''} ${apontada ? 'apontada' : ''}`} style={{ '--fila': linha + 1 }}>
+    <li className={`chamada ${tipo.id} ${lado} ${estado} ${proximo ? 'proxima' : ''} ${apontada ? 'apontada' : ''} ${conflito ? 'conflito' : ''}`} style={{ '--fila': linha + 1 }}>
       <Link to={para} onPointerEnter={() => onApontar(tipo.id)} onPointerLeave={() => onApontar(null)}
         onFocus={() => onApontar(tipo.id)} onBlur={() => onApontar(null)}>
         <span className="chamada-foto">

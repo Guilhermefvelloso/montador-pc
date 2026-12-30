@@ -14,6 +14,9 @@
 .lateral .ok .pino { box-shadow: inset 0 0 0 20px var(--verde); }
 .lateral .aviso .pino { box-shadow: inset 0 0 0 20px var(--aviso); }
 .lateral .erro .pino { box-shadow: inset 0 0 0 20px var(--erro); }
+.lateral nav a { position: relative; }
+.lateral nav a.conflito::before { content: ''; position: absolute; inset: 0; background: var(--erro); opacity: 0; animation: conflito-lista 1.4s ease-in-out; }
+@keyframes conflito-lista { 25%, 60% { opacity: .34; } 100% { opacity: 0; } }
 .lateral-estado { margin-left: auto; font-size: 13px; font-weight: 500; }
 .lateral .erro .lateral-estado { color: var(--erro); }
 .lateral .aviso .lateral-estado { color: var(--aviso); }

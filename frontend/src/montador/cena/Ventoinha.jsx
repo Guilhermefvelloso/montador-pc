@@ -49,12 +49,20 @@ const tampa = new THREE.CylinderGeometry(0.115, 0.115, 0.004, 40).rotateX(Math.P
 const anel = new THREE.TorusGeometry(0.474, 0.0105, 12, 72)
 const braco = new THREE.BoxGeometry(0.33, 0.03, 0.02)
 
+const VELOCIDADE = 11 // radianos por segundo
+
 export default function Ventoinha({ tamanho = 1.2, redonda = false, rgb = true, pas = 9, ...props }) {
   const helice = useRef()
   const ligado = useContext(Energia)
 
+  const giro = useRef(0)
+
+  // Como as de verdade, ela pega velocidade aos poucos
   useFrame((_, delta) => {
-    if (ligado && helice.current) helice.current.rotation.z -= Math.min(delta, 0.05) * 11
+    if (!ligado || !helice.current) return
+    const tempo = Math.min(delta, 0.05)
+    giro.current += (VELOCIDADE - giro.current) * Math.min(1, tempo * 1.6)
+    helice.current.rotation.z -= tempo * giro.current
   })
 
   return (

@@ -1,5 +1,6 @@
 import { Navigate, useSearchParams } from 'react-router'
 import Rodape from '../componentes/Rodape'
+import { useNaTela } from '../componentes/useNaTela'
 import { useTitulo } from '../componentes/useTitulo'
 import Abertura from '../inicio/Abertura'
 import Conferencias from '../inicio/Conferencias'
@@ -21,10 +22,11 @@ export default function Inicio() {
 function Pagina() {
   useTitulo(null)
   const prontas = useBusca('/montagem/prontas')
+  const [valor, vistoValor] = useNaTela({ umaVez: true, quanto: 0.4 })
   return (
     <>
       <Abertura pronta={prontas.dados?.[DA_ABERTURA]} falhou={Boolean(prontas.erro)} />
-      <section className="pelo-valor" aria-labelledby="valor-titulo">
+      <section ref={valor} className={`pelo-valor ${vistoValor ? 'visto' : ''}`} aria-labelledby="valor-titulo">
         <h2 id="valor-titulo">Quanto você quer gastar?</h2>
         <p>O site escolhe um PC completo que cabe no valor. Depois você troca o que quiser.</p>
         <FormularioDoOrcamento />

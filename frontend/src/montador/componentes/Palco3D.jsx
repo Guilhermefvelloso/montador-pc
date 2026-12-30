@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useSyncExternalStore } from 'react'
+import { useNaTela } from '../../componentes/useNaTela'
 import { CORES, useCorRgb } from '../hooks/useCorRgb'
 import { estaLigado } from '../tipos'
 
@@ -22,12 +23,13 @@ export const WEBGL = temWebgl()
 // O modelo 3D é uma opção: só carrega quando a pessoa pede. A cor do RGB mora aqui dentro.
 export default function Palco3D({ montagem, aberto, onAbrir }) {
   const [cor, setCor] = useCorRgb()
+  const [palco, naTela] = useNaTela()
   const estreito = useSyncExternalStore(assinar, () => consulta.matches)
   return (
-    <div className="palco-3d">
+    <div ref={palco} className="palco-3d">
       <SemQuebrar>
         <Suspense fallback={<p className="palco-recado">Preparando o PC em 3D...</p>}>
-          <Cena montagem={montagem} ligado={estaLigado(montagem)} cor={cor} aberto={aberto} onAbrir={onAbrir} estreito={estreito} />
+          <Cena montagem={montagem} ligado={estaLigado(montagem)} cor={cor} aberto={aberto} onAbrir={onAbrir} estreito={estreito} naTela={naTela} />
         </Suspense>
       </SemQuebrar>
       <fieldset className="cores">

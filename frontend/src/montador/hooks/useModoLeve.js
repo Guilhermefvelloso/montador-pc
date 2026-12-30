@@ -14,9 +14,10 @@ function semPlacaDeVideo() {
 }
 const SEM_PLACA = semPlacaDeVideo()
 
-// Modo leve: sem sombras, brilho nem ventoinhas girando. Só redesenha quando algo muda.
+// Dois degraus para o computador que não acompanha. Leve: sem sombras nem brilho, mas as ventoinhas giram.
+// Quieto: também sem ventoinhas, e só redesenha quando algo muda. Sem placa de vídeo já começa quieto.
 export function useModoLeve() {
-  const [leve, setLeve] = useState(SEM_PLACA)
-  const aliviar = useCallback(() => setLeve(true), [])
-  return [leve, aliviar]
+  const [nivel, setNivel] = useState(SEM_PLACA ? 2 : 0)
+  const aliviar = useCallback(() => setNivel(n => Math.min(2, n + 1)), [])
+  return { leve: nivel > 0, quieto: nivel > 1, nivel, aliviar }
 }

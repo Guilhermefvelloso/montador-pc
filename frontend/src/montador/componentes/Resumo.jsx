@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router'
+import Contado from '../../componentes/Contado'
 import { brl, comArtigo, proximoPasso, tipoPorSlug } from '../tipos'
 import Energia from './Energia'
 
@@ -13,7 +14,7 @@ export default function Resumo({ montagem, pulados, salva, irPara, onSalvar }) {
   return (
     <footer className="resumo" aria-label="Resumo da montagem">
       <div className="resumo-total">
-        <strong className="preco">{brl(total)}</strong>
+        <strong className="preco"><Contado valor={total} formato={brl} /></strong>
         <small>{salva ? `${salva.nome}, preços ilustrativos` : 'Preços ilustrativos'}</small>
       </div>
       <Energia montagem={montagem} />

@@ -18,10 +18,10 @@ import PlacaMae3D, { alturaDaPlaca, CPU, LARGURA, M2, PCIE_Y, quantosSlots, xDoS
 const PLACA = [-2.1, 4.55, -0.74]
 const naPlaca = (x, y, z = 0) => [PLACA[0] + x, PLACA[1] - y, PLACA[2] + z]
 
-export default function Cena({ montagem, ligado, cor, aberto, onAbrir, estreito }) {
+export default function Cena({ montagem, ligado, cor, aberto, onAbrir, estreito, naTela }) {
   const parado = useMovimentoReduzido()
-  const [leve, aliviar] = useModoLeve()
-  const girando = ligado && !parado && !leve
+  const { leve, quieto, nivel, aliviar } = useModoLeve()
+  const girando = ligado && !parado && !quieto && naTela
   const etiquetas = useRef({})
   const planta = useMemo(() => planejar(montagem), [montagem])
   const vazios = TIPOS.filter(t => planta.lugares[t.id] && !planta.pecas[t.id])
@@ -34,7 +34,7 @@ export default function Cena({ montagem, ligado, cor, aberto, onAbrir, estreito 
         <color attach="background" args={['#121316']} />
         <fog attach="fog" args={['#121316', 16, 32]} />
         <Estudio ligado={ligado} cor={cor} leve={leve} />
-        {girando && <Vigia onLento={aliviar} />}
+        {girando && <Vigia key={nivel} onLento={aliviar} />}
         <Energia.Provider value={girando}>
           <Leve.Provider value={leve}>
             <Montagem montagem={montagem} planta={planta} aberto={aberto} onAbrir={onAbrir} />
@@ -65,7 +65,7 @@ export default function Cena({ montagem, ligado, cor, aberto, onAbrir, estreito 
   )
 }
 
-// Mede os quadros com o PC ligado. Abaixo de 25 por segundo, passa para o modo leve.
+// Mede os quadros com o PC ligado. Abaixo de 25 por segundo, desce um degrau.
 function Vigia({ onLento }) {
   const conta = useRef({ tempo: -1, quadros: 0 })
   useFrame((_, delta) => {

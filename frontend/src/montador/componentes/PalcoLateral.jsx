@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import { useMontador } from '../contexto'
+import { useConflito } from '../hooks/useConflito'
 import { luzesDe } from '../luz'
 import { estadoDaPeca, textoDoEstado, TIPOS } from '../tipos'
 import PcMontado from './PcMontado'
@@ -9,6 +10,7 @@ import PcMontado from './PcMontado'
 export default function PalcoLateral({ tipo, daPeca = false }) {
   const { montagem, irPara } = useMontador()
   const lista = useRef(null)
+  const conflito = useConflito(montagem, 'lista')
 
   // No celular os tipos correm para o lado: o aberto vai para o meio
   useEffect(() => {
@@ -32,7 +34,7 @@ export default function PalcoLateral({ tipo, daPeca = false }) {
               const estado = estadoDaPeca(montagem, t.id)
               return (
                 <li key={t.id}>
-                  <Link to={irPara(t.id)} className={estado} aria-current={t.id === tipo.id ? 'page' : undefined}>
+                  <Link to={irPara(t.id)} className={`${estado} ${conflito.includes(t.id) ? 'conflito' : ''}`} aria-current={t.id === tipo.id ? 'page' : undefined}>
                     <i className="pino" aria-hidden="true" />{t.nome}
                     <span className="lateral-estado"><span className={estado === 'ok' ? 'so-leitor' : ''}>{textoDoEstado(montagem, t.id)}</span></span>
                   </Link>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { movimentoReduzido } from '../componentes/aparencia'
+import Contado from '../componentes/Contado'
 import Credito from '../componentes/Credito'
 import Foto from '../componentes/Foto'
 import Topo from '../componentes/Topo'
@@ -10,6 +11,7 @@ import { enderecoDe, selecaoDe } from '../montador/hooks/useSelecao'
 import { luzesDe } from '../montador/luz'
 import { brl, kitsDe, nomeComKits, TIPOS } from '../montador/tipos'
 import { caminhoDoMontador, temMontagemAberta } from '../montador/ultimaMontagem'
+import { useProfundidade } from './useProfundidade'
 
 const ESPERA = 700 // antes da primeira peça, em ms
 const PASSO = 400 // entre uma peça e outra
@@ -38,11 +40,12 @@ export default function Abertura({ pronta, falhou }) {
   const [fotoChegou, setFotoChegou] = useState(false)
   const passo = useMontando(fotoChegou ? pecas.length : 0)
   const [mostrada, setMostrada] = useState(null)
+  const { area, fundo } = useProfundidade()
   const ligado = passo > pecas.length
   const luzes = montagem ? luzesDe({ ...montagem, pecas: pecas.slice(0, passo), completa: ligado }) : { acesas: [], ligado: falhou }
 
   return (
-    <div className="capa">
+    <div ref={area} className="capa">
       <Topo sobreFoto />
       <main id="conteudo" tabIndex={-1} className="capa-texto no-preto">
         <h1>Monte seu PC sem comprar peça errada.</h1>
@@ -53,7 +56,7 @@ export default function Abertura({ pronta, falhou }) {
         </p>
       </main>
       <div className="capa-pc">
-        <PcMontado {...luzes} quieto={passo === Infinity} so={ligado ? mostrada : null} onPronto={() => setFotoChegou(true)} tamanhos="(max-width: 960px) 100vw, 900px" />
+        <div ref={fundo}><PcMontado {...luzes} vivo quieto={passo === Infinity} so={ligado ? mostrada : null} onPronto={() => setFotoChegou(true)} tamanhos="(max-width: 960px) 100vw, 900px" /></div>
       </div>
       <p className="capa-credito no-preto"><Credito nome="pc-montado" /></p>
       {!falhou && (
@@ -74,7 +77,7 @@ export default function Abertura({ pronta, falhou }) {
           <div className="fileira-conta">
             {montagem && (
               <>
-                <strong className="preco">{brl(ligado ? montagem.total : pecas.slice(0, passo).reduce((soma, p) => soma + p.preco * kitsDe(montagem, p), 0))}</strong>
+                <strong className="preco"><Contado formato={brl} valor={ligado ? montagem.total : pecas.slice(0, passo).reduce((soma, p) => soma + p.preco * kitsDe(montagem, p), 0)} /></strong>
                 <p className={ligado ? 'encaixou' : ''}>
                   {ligado ? <><strong>Tudo encaixa</strong> e consome {montagem.consumoWatts} W</> : passo === 0 ? 'Nenhuma peça ainda' : 'Encaixa até aqui'}
                 </p>

@@ -39,10 +39,17 @@ export default function ProvedorDaConta({ children }) {
   const pedirConta = useCallback(async dados => mudarSessao(await enviar('POST', '/conta', dados)), [mudarSessao])
   const esqueciASenha = useCallback(async dados => mudarSessao(await enviar('POST', '/senha/codigo', dados)), [mudarSessao])
 
-  const confirmarCodigo = useCallback(async numeros =>
-    mudarSessao(await enviar('POST', '/conta/confirmacao', { codigo: numeros })), [mudarSessao])
-  const confirmarEmailNovo = useCallback(async numeros =>
-    mudarSessao(await enviar('POST', '/conta/email/confirmacao', { codigo: numeros })), [mudarSessao])
+  // aoAcertar: a tela mostra que o código está certo antes de sair de cena
+  const confirmarCodigo = useCallback(async (numeros, aoAcertar) => {
+    const nova = await enviar('POST', '/conta/confirmacao', { codigo: numeros })
+    await aoAcertar()
+    return mudarSessao(nova)
+  }, [mudarSessao])
+  const confirmarEmailNovo = useCallback(async (numeros, aoAcertar) => {
+    const nova = await enviar('POST', '/conta/email/confirmacao', { codigo: numeros })
+    await aoAcertar()
+    return mudarSessao(nova)
+  }, [mudarSessao])
   const trocarNome = useCallback(async nome => mudarSessao(await enviar('PATCH', '/conta', { nome })), [mudarSessao])
   const pedirEmailNovo = useCallback(async dados => mudarSessao(await enviar('POST', '/conta/email', dados)), [mudarSessao])
   const trocarSenha = useCallback(async dados => mudarSessao(await enviar('PUT', '/conta/senha', dados)), [mudarSessao])
@@ -53,8 +60,9 @@ export default function ProvedorDaConta({ children }) {
     await enviar('DELETE', '/codigo')
   }, [])
 
-  const trocarSenhaEsquecida = useCallback(async (numeros, senha) => {
+  const trocarSenhaEsquecida = useCallback(async (numeros, senha, aoAcertar) => {
     await enviar('POST', '/senha', { codigo: numeros, senha })
+    await aoAcertar()
     mudarConta(null)
     setCodigo(null)
   }, [mudarConta])

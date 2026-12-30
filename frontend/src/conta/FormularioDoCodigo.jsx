@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { movimentoReduzido } from '../componentes/aparencia'
 import { useConta } from './conta'
 import CampoDoCodigo from './CampoDoCodigo'
 import SenhaNova from './SenhaNova'
 
+const DURACAO_DO_CERTO = 560 // as seis casas ficando verdes
 const SAIDA = { CADASTRO: 'Trocar e-mail', LOGIN: 'Voltar', SENHA: 'Trocar e-mail', EMAIL: 'Cancelar' }
 
 // A tela do código. Na senha esquecida, a senha nova vai junto com ele.
@@ -12,9 +14,15 @@ export default function FormularioDoCodigo({ onPronto, onVoltar, onSenhaTrocada 
   const [erro, setErro] = useState(null)
   const [enviando, setEnviando] = useState(false)
   const [recado, setRecado] = useState('')
+  const [certo, setCerto] = useState(false)
   const form = useRef(null)
   const deSenha = codigo.para === 'SENHA'
   const campos = erro?.campos ?? {}
+
+  function acertou() {
+    setCerto(true)
+    return new Promise(seguir => setTimeout(seguir, movimentoReduzido() ? 0 : DURACAO_DO_CERTO))
+  }
 
   async function enviar(e) {
     e.preventDefault()
@@ -29,10 +37,10 @@ export default function FormularioDoCodigo({ onPronto, onVoltar, onSenhaTrocada 
     setRecado('')
     try {
       if (deSenha) {
-        await trocarSenhaEsquecida(numeros, senha)
+        await trocarSenhaEsquecida(numeros, senha, acertou)
         onSenhaTrocada()
       } else {
-        await (codigo.para === 'EMAIL' ? confirmarEmailNovo : confirmarCodigo)(numeros)
+        await (codigo.para === 'EMAIL' ? confirmarEmailNovo : confirmarCodigo)(numeros, acertou)
         onPronto()
       }
     } catch (falha) {
@@ -61,10 +69,10 @@ export default function FormularioDoCodigo({ onPronto, onVoltar, onSenhaTrocada 
     <form ref={form} className="formulario" onSubmit={enviar} noValidate>
       {erro && Object.keys(campos).length === 0 && <p className="faixa erro" role="alert">{erro.message}</p>}
       <p className={recado ? 'faixa certo' : 'so-leitor'} role="status">{recado}</p>
-      <CampoDoCodigo erro={campos.codigo} valor={numeros} onMudar={setNumeros} />
+      <CampoDoCodigo erro={campos.codigo} valor={numeros} certo={certo} onMudar={setNumeros} />
       {deSenha && <SenhaNova rotulo="Senha nova" erros={campos} />}
       <button type="submit" className="botao" disabled={enviando}>
-        {enviando ? 'Um momento...' : deSenha ? 'Trocar a senha' : 'Confirmar'}
+        {certo ? 'Código certo' : enviando ? 'Um momento...' : deSenha ? 'Trocar a senha' : 'Confirmar'}
       </button>
       <div className="codigo-saidas">
         <Reenviar liberadoEm={codigo.liberadoEm} onReenviar={reenviar} />

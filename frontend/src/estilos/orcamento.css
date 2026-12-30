@@ -49,6 +49,11 @@
   content: ''; grid-column: 2 / -1; height: 5px; margin-top: 6px;
   background: linear-gradient(var(--barra, var(--tinta)) 0 0) 0 0 / max(3px, var(--parte) * 100%) 100% no-repeat, linear-gradient(var(--linha) 0 0) 0 100% / 100% 1px no-repeat;
 }
+/* As barras crescem da mais cara para a mais barata */
+.recibo li::after { transform-origin: left; animation: encher .5s cubic-bezier(.2, .7, .3, 1) backwards; }
+.recibo li:nth-child(2)::after { animation-delay: 50ms; }
+.recibo li:nth-child(3)::after { animation-delay: 100ms; }
+.recibo li:nth-child(n + 4)::after { animation-delay: 150ms; }
 .recibo .sobra { --barra: var(--contorno); padding-top: 6px; }
 .por-orcamento .resumo { grid-column: 1 / -1; padding-inline: var(--borda); }
 

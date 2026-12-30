@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { createBrowserRouter, Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { movimentoReduzido } from './componentes/aparencia'
 import RecadoNaTela from './componentes/RecadoNaTela'
 import Bancada from './montador/Bancada'
 import Montador from './montador/Montador'
@@ -39,6 +40,15 @@ export const roteador = createBrowserRouter([
     ],
   },
 ])
+
+// Toda troca de tela passa por aqui, seja por link ou pelo código. A mesma tela com outro endereço, como
+// escolher uma peça, muda na hora. Navegador sem View Transitions ignora o pedido.
+const { navigate } = roteador
+roteador.navigate = (para, opcoes) => {
+  const caminho = typeof para === 'string' ? para.split(/[?#]/)[0] : para?.pathname
+  const outraTela = Boolean(caminho) && caminho !== roteador.state.location.pathname
+  return navigate(para, { ...opcoes, viewTransition: outraTela && !movimentoReduzido() })
+}
 
 function Site() {
   const { pathname } = useLocation()

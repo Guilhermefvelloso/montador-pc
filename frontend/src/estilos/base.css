@@ -117,5 +117,16 @@ input:autofill { -webkit-text-fill-color: var(--tinta); caret-color: var(--tinta
   :root { --topo: 56px; }
 }
 
+/* Troca de tela: a página some e aparece rápido, e o PC vai de um lugar para o outro.
+   O que está por cima durante a troca não segura o clique */
+::view-transition { pointer-events: none; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .2s; animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+::view-transition-old(root) { animation-duration: .1s; }
+::view-transition-group(pc) { overflow: clip; }
+:is(::view-transition-old(pc), ::view-transition-new(pc)) { height: 100%; object-fit: cover; }
+.capa-pc, .palco-pc, .lateral-foto, .resposta-foto, .entrar-foto { view-transition-name: pc; }
+/* Fica por cima do PC enquanto ele anda */
+.resumo { view-transition-name: resumo; }
+
 /* Do sistema ou de Configurações: quem decide é o componentes/aparencia.js */
 [data-movimento='reduzido'] :is(*, *::before, *::after) { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }

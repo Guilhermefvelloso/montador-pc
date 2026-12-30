@@ -3,7 +3,7 @@
 .pc-foto { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pc-parte { mask-size: 100% 100%; transition: opacity .25s; }
 .pc-parte.meia { opacity: .5; animation: pc-meia .16s; }
-.pc-parte.nova { animation: pc-acender .55s calc(var(--vez) * 110ms) both; }
+.pc-parte.nova { animation: pc-acender .55s calc(var(--espera, 0ms) + var(--vez) * 110ms) both; }
 .pc-tudo { opacity: 0; transition: opacity .5s; }
 .pc.ligado .pc-tudo { opacity: 1; transition: opacity 1s .2s; }
 
@@ -14,6 +14,20 @@
 /* A partida: tudo apaga, a energia sai da fonte, passa por cada peça e a luz toma o gabinete */
 .pc.ligando .pc-parte { animation: pc-partida .6s calc(.35s + var(--ordem) * .17s) both; }
 .pc.ligando .pc-tudo { animation: pc-tudo 1s 1.75s both; }
+
+/* Ligado, ele respira. Cada luz da foto tem mais duas cores por cima; quem muda a opacidade delas é o Ondas.jsx */
+.pc-ondas { position: absolute; inset: 0; animation: surgir 1.6s ease-out; transition: opacity .25s; }
+.pc-ondas span { position: absolute; }
+.pc-ondas :is(i, b) { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+.pc-ondas b { background: #000; }
+.pc.so-uma .pc-ondas { opacity: 0; }
+
+/* As duas peças que não encaixam se acendem juntas, uma vez */
+.pc-conflito { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: #ff5a4d; opacity: 0; animation: conflito 1.4s ease-in-out; }
+@keyframes conflito { 25%, 60% { opacity: .5; } 100% { opacity: 0; } }
+
+/* A cópia da foto, da lista até o PC */
+.foto.voando { position: fixed; z-index: 14; margin: 0; background: none; pointer-events: none; }
 
 @keyframes pc-meia { from { opacity: 0; } }
 @keyframes pc-acender { 0% { opacity: 0; } 22% { opacity: .95; } 38% { opacity: .5; } 62%, 100% { opacity: 1; } }

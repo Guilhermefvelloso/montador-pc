@@ -11,7 +11,7 @@ Quem monta o primeiro PC tem dois medos: comprar peça que não encaixa e não s
 Quatro regras seguram o resto:
 
 1. **Só o PC fica no preto.** Peça é quase sempre preta; no fundo escuro ela some. No tema claro as peças ficam direto na bancada. No escuro, em cima da manta cinza.
-2. **Luz é resposta.** O PC começa desligado. Só acende o que a pessoa escolheu ou está apontando, e as cores são as da própria foto. Nada mais no site brilha.
+2. **Luz é resposta.** O PC começa desligado. Só acende o que a pessoa escolheu ou está apontando, e as luzes só mudam de cor com o PC completo e ligado. Nada mais no site brilha.
 3. **Cada peça aparece em um lugar só.** Não existe lista repetindo o que o PC já mostra.
 4. **O verde significa "encaixa".** É a cor da máscara das placas de circuito e a única cor da marca. Se está verde, está certo ou é o próximo passo. Vermelho e âmbar só aparecem quando algo não encaixa ou pede atenção.
 
@@ -84,13 +84,37 @@ Um quadrado com um triângulo no canto. É o triângulo dourado que todo process
 
 ## Movimento
 
-Um momento só: **o PC ligando**.
+O PC é a única coisa viva. O resto só se mexe para mostrar o que mudou.
 
-- **Peça escolhida:** a parte dela pisca e firma em meio segundo, como uma lâmpada que pega.
+**O PC**
+
+- **Peça escolhida:** a foto vai da lista até o lugar dela no PC. Quando chega, aquela parte pisca e firma em meio segundo, como uma lâmpada que pega.
 - **Última peça:** tudo apaga e a energia sai da fonte, passa por placa-mãe, processador, memória, SSD, placa de vídeo e ventoinhas, e a luz toma o gabinete e bate na bancada. Dura três segundos, e trocar de tela não repete a cena.
-- **Abertura da página inicial:** as peças de uma montagem de verdade pousam na bancada, uma a cada 0,4 segundo. Cada uma acende o lugar dela, o total soma e, no fim, o PC liga. Passa uma vez por visita, e os botões funcionam desde o começo.
+- **Ligado, ele respira:** cada luz da foto passa por três cores em 14 segundos, uma atrás da outra em volta do gabinete, e o brilho sobe e desce de leve. Vale na página inicial e no montador.
+- **Profundidade:** na página inicial, ele se inclina até 1,7 grau para o lado do mouse.
+- **Em 3D:** as ventoinhas pegam velocidade aos poucos.
 
-O resto é resposta curta a mouse, clique e foco. Na vitrine, a foto do PC já abre de perto, no lugar da peça. Com "reduzir movimento" ligado, tudo muda na hora, sem animação.
+**A resposta**
+
+- **Preço, consumo e barras** andam até o valor novo em 0,45 segundo.
+- **Não encaixa:** as duas peças do conflito tentam ir para o lugar, juntas, e voltam. A borda delas e a parte do PC ficam vermelhas uma vez.
+- **Troca de tela:** 0,2 segundo, e o PC vai do meio para o lado. Escolher uma peça não é troca de tela e muda na hora.
+- **Conta:** a marca entra no lugar quando a senha cumpre o que falta, e as seis casas ficam verdes em sequência com o código certo.
+
+**A página inicial.** Cada parte se mexe do jeito do que ela diz, uma vez, quando a pessoa chega nela. Não existe um efeito de entrada igual para tudo.
+
+- **Abertura:** as peças de uma montagem de verdade pousam na bancada, uma a cada 0,4 segundo. Cada uma acende o lugar dela, o total soma e, no fim, o PC liga. Passa uma vez por visita, e os botões funcionam desde o começo.
+- **Quanto gastar:** o traço embaixo do valor se estica, como uma régua.
+- **Montagens prontas:** as peças pousam tortas e se alinham em esquadro.
+- **O que o site confere:** o processador e a placa-mãe se aproximam, batem, voltam, e o X marca a batida.
+
+**Os limites**
+
+- Só transform e opacity. O vermelho e o verde que piscam são camadas por cima, com a opacidade mudando.
+- As luzes mudam 20 vezes por segundo, e não a cada quadro do monitor. Ninguém vê a diferença em uma troca de 5 segundos, e a placa de vídeo trabalha bem menos com a página parada.
+- Fora da tela ou com a aba escondida, tudo para. Se o computador não acompanha, as luzes ficam paradas e o 3D perde sombras, brilho e, por último, o giro.
+- Nada pisca rápido, segura o clique ou empurra a página.
+- Com "reduzir movimento" no sistema ou em Configurações, tudo muda na hora.
 
 ## Espera
 

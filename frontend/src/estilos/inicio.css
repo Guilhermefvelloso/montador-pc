@@ -36,8 +36,12 @@
 .pelo-valor > p { font-size: 18px; color: var(--grafite); }
 .pelo-valor .formulario-orcamento { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; row-gap: 24px; column-gap: inherit; margin-top: clamp(24px, 2.4vw, 40px); }
 .pelo-valor .campo { grid-row: span 2; }
-.pelo-valor .campo-caixa { align-items: baseline; border: 0; border-bottom: 5px solid var(--tinta); border-radius: 0; }
-.pelo-valor .campo-caixa:hover, .pelo-valor .campo-caixa:focus-within { border-color: var(--verde); }
+/* O traço embaixo do valor se estica quando a pessoa chega aqui, como uma régua */
+.pelo-valor .campo-caixa { position: relative; align-items: baseline; padding-bottom: 5px; border: 0; border-radius: 0; }
+.pelo-valor .campo-caixa::after { content: ''; position: absolute; inset: auto 0 0; height: 5px; background: var(--tinta); transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.pelo-valor.visto .campo-caixa::after { transform: none; }
+.pelo-valor .campo-caixa:hover::after, .pelo-valor .campo-caixa:focus-within::after { background: var(--verde); }
+.pelo-valor .com-erro .campo-caixa::after { background: var(--erro); }
 .pelo-valor .campo input { height: auto; padding: 0; font-size: clamp(76px, 9.4vw, 176px); line-height: 1.06; letter-spacing: -.045em; }
 .pelo-valor .campo-prefixo { padding: 0 .3em 0 0; font-size: clamp(27px, 3.2vw, 60px); }
 .pelo-valor .usos label:last-child { border-bottom: 0; }
@@ -69,8 +73,17 @@
 .pronta-dados .botao { justify-self: start; margin-top: 20px; }
 
 .arranjo { grid-area: 2 / 1 / 3 / -1; margin: clamp(28px, 3vw, 52px) 0 clamp(28px, 3vw, 48px); }
-.no-arranjo { animation: pousar .36s calc(var(--ordem) * 34ms) cubic-bezier(.3, 0, .2, 1) backwards; }
-@keyframes pousar { from { opacity: 0; transform: translateY(-14px) scale(1.05); } }
+.no-arranjo { --torto: 5deg; animation: pousar .62s calc(var(--ordem) * 45ms) backwards paused; }
+.no-arranjo:nth-child(even) { --torto: -7deg; }
+.no-arranjo:nth-child(3n) { --torto: 3deg; }
+.visto .no-arranjo { animation-play-state: running; }
+@keyframes pousar {
+  0% { opacity: 0; transform: translateY(-20px) rotate(var(--torto)) scale(1.07); animation-timing-function: cubic-bezier(.5, 0, .8, .6); }
+  42% { opacity: 1; transform: rotate(var(--torto)); animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+  58% { transform: rotate(var(--torto)); animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+}
+
+[data-movimento='reduzido'] .no-arranjo { animation: none; }
 
 /* O que o site confere: um erro de verdade, em tamanho grande, e a lista */
 .conferencias { padding: clamp(56px, 6vw, 104px) var(--borda); background: var(--folha); }
@@ -81,6 +94,18 @@
 .exemplo-pecas strong { display: block; font-stretch: 125%; font-weight: 800; font-size: clamp(27px, 3.5vw, 68px); line-height: 1.04; letter-spacing: -.03em; }
 .exemplo-pecas p { line-height: 1.3; }
 .exemplo-x { position: absolute; left: 50%; top: 50%; width: clamp(40px, 4.4vw, 80px); translate: -50% -50%; fill: none; stroke: var(--erro); stroke-width: 2.6; }
+/* As duas se aproximam, batem e voltam; o X marca a batida */
+.exemplo-pecas .foto { --lado: 1; animation: nao-encaixa 1.1s .15s backwards paused; }
+.exemplo-pecas > div + div .foto { --lado: -1; }
+.exemplo-x { animation: marcar-x .3s .68s cubic-bezier(.2, .8, .3, 1.3) backwards paused; }
+.exemplo.visto :is(.foto, .exemplo-x) { animation-play-state: running; }
+@keyframes nao-encaixa {
+  0% { transform: translateX(calc(var(--lado) * -5%)); animation-timing-function: cubic-bezier(.6, 0, .8, .5); }
+  50% { transform: translateX(calc(var(--lado) * 9%)); animation-timing-function: cubic-bezier(.1, .6, .3, 1); }
+  72% { transform: translateX(calc(var(--lado) * -2%)); }
+}
+[data-movimento='reduzido'] .exemplo :is(.foto, .exemplo-x) { animation: none; }
+@keyframes marcar-x { from { opacity: 0; transform: scale(.3); } }
 .exemplo figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 40px; padding: 14px clamp(16px, 2vw, 40px); border-top: 5px solid var(--erro); background: var(--fundo-erro); font-size: clamp(16px, 1.15vw, 21px); }
 .conferencias dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(28px, 3.4vw, 64px); margin-top: clamp(28px, 3vw, 48px); }
 .conferencias dt { font-size: 18px; font-weight: 700; }

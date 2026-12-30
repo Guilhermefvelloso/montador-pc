@@ -6,7 +6,7 @@ Em `creditos.json` estão o autor, o endereço da foto original, a licença e o 
 
 `pc-montado.webp` e `entrar.webp` são fotos inteiras. A primeira é o PC que acende na página inicial, no montador e no orçamento; a segunda fica no login.
 
-- `pc-desligado.webp` é a mesma foto do PC com as luzes apagadas por edição, e `pc-reflexo.webp` é a luz dele na bancada. As duas saíram de `pc-montado.webp`: se ele mudar, elas mudam junto, e os lugares das peças em `montador/lugares.js` também.
+- `pc-desligado.webp` é a mesma foto do PC com as luzes apagadas por edição, e `pc-reflexo.webp` é a luz dele na bancada. `pc-ondas.webp` traz cada luz dele em mais duas cores, com as posições em `montador/ondas.js`. As três saíram de `pc-montado.webp`: se ele mudar, elas mudam junto, e os lugares das peças em `montador/lugares.js` também.
 - Os finais `-1200` e `-600` são a mesma foto menor, para telas menores.
 - A pasta `vagas` tem o recorte claro de cada tipo de peça, que aparece no lugar da que ainda falta. Cada um saiu da foto de uma peça desta pasta.
 

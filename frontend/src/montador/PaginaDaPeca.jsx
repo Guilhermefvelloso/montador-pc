@@ -10,6 +10,7 @@ import PalcoLateral from './componentes/PalcoLateral'
 import { useMontador } from './contexto'
 import { useBusca } from './hooks/useBusca'
 import { brl, emOrdem, espec, naoServe, pecaDe, tipoPorSlug } from './tipos'
+import { voar } from './voo'
 
 // A peça de perto, com a ficha completa e o crédito da foto.
 export default function PaginaDaPeca() {
@@ -103,7 +104,10 @@ function Peca({ tipo, codigo }) {
         <Encaixe opcao={opcao} temOutras={!escolhida && (montagem?.pecas.some(p => p.tipo !== tipo.id) ?? false)} />
         <div className="ficha-acoes">
           <BotaoDeEscolher peca={peca} escolhida={escolhida} contra={naoServe(opcao)}
-            onClick={() => escolher(tipo.campo, escolhida ? undefined : codigo)} />
+            onClick={e => {
+              if (!escolhida) voar(e.currentTarget.closest('.ficha').querySelector('.ficha-foto .foto'), tipo.id)
+              escolher(tipo.campo, escolhida ? undefined : codigo)
+            }} />
           {tipo.id === 'MEMORIA' && escolhida && <Kits kits={selecao.kits} onKits={mudarKits} />}
         </div>
       </div>

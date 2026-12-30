@@ -10,6 +10,7 @@ import PalcoLateral from './componentes/PalcoLateral'
 import { useMontador } from './contexto'
 import { useBusca } from './hooks/useBusca'
 import { brl, emOrdem, espec, motivoOpcional, naoServe, nomeNaFrase, pedidoDaMontagem, tipoPorSlug } from './tipos'
+import { voar } from './voo'
 
 export default function Vitrine() {
   const { tipo: slug } = useParams()
@@ -44,7 +45,11 @@ function Opcoes({ tipo }) {
     <Linha key={o.peca.codigo} opcao={o} tipo={tipo} prioridade={i < 6}
       escolhida={o.peca.codigo === escolhida} para={irPara(tipo.id, o.peca.codigo)}
       kits={tipo.id === 'MEMORIA' && o.peca.codigo === escolhida && <Kits kits={selecao.kits} onKits={mudarKits} />}
-      onEscolher={() => escolher(tipo.campo, o.peca.codigo === escolhida ? undefined : o.peca.codigo)} />
+      onEscolher={e => {
+        if (o.peca.codigo === escolhida) return escolher(tipo.campo, undefined)
+        voar(e.currentTarget.closest('.peca').querySelector('.foto'), tipo.id)
+        escolher(tipo.campo, o.peca.codigo)
+      }} />
   )
 
   return (

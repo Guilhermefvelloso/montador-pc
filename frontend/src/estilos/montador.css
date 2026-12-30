@@ -70,6 +70,12 @@
 /* A vaga fica do tamanho e no lugar da foto que vai entrar */
 .chamada-foto .vaga { max-height: calc(var(--altura) / 4 - 14px); min-height: 104px; scale: 1.14; }
 .chamada:is(.PROCESSADOR, .FONTE, .VENTOINHA) .vaga { scale: 1.3; }
+/* As duas que não encaixam tentam ir para o lugar delas, juntas, e voltam */
+.chamada.conflito .foto { animation: nao-coube 1.4s cubic-bezier(.3, 0, .2, 1); }
+.chamada.direita.conflito { --lado: -1; }
+.chamada.conflito a::before { content: ''; position: absolute; inset: 5px; border: 3px solid var(--erro); border-radius: 4px; opacity: 0; animation: conflito-borda 1.4s ease-in-out; }
+@keyframes nao-coube { 28% { transform: translateX(calc(var(--lado, 1) * 16px)); } 40% { transform: translateX(calc(var(--lado, 1) * -5px)); } 52%, 100% { transform: none; } }
+@keyframes conflito-borda { 25%, 65% { opacity: 1; } 100% { opacity: 0; } }
 .chamada-dados { display: grid; justify-items: start; gap: 4px; min-width: 0; }
 .chamada-tipo { display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 1.3; color: var(--grafite); }
 .chamada .pino { color: var(--verde); }
@@ -122,14 +128,17 @@
 .energia dd { font-size: 18px; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .energia.erro .energia-fonte { color: var(--erro); }
 .energia.aviso .energia-fonte { color: var(--aviso); }
-.medidor { position: relative; height: 5px; margin-top: 6px; background: var(--linha); }
-.medidor i { position: absolute; inset: 0 auto 0 0; }
-.medidor i:not(.medidor-marca) { transition: width .35s ease-out; }
+.medidor { position: relative; overflow-x: clip; height: 5px; margin-top: 6px; background: var(--linha); }
+.medidor i { position: absolute; inset: 0; transform: scaleX(var(--parte)); transform-origin: left; transition: transform .45s cubic-bezier(.2, .7, .3, 1); }
+.medidor i:not(.medidor-marca) { animation: encher .45s cubic-bezier(.2, .7, .3, 1); }
+@keyframes encher { from { transform: scaleX(0); } }
 .medidor-fonte { background: var(--regua); }
 .erro .medidor-fonte { background: var(--regua-erro); }
 .aviso .medidor-fonte { background: var(--regua-aviso); }
 .medidor-consumo { background: var(--tinta); }
-.medidor .medidor-marca { inset: -3px auto -3px 0; width: 3px; margin-left: -3px; background: var(--verde); }
+/* O risco anda com a caixa inteira, para mexer só no transform */
+.medidor .medidor-marca { inset-block: -3px; transform: translateX(calc(var(--parte) * 100%)); }
+.medidor-marca::before { content: ''; position: absolute; inset: 0 auto 0 -3px; width: 3px; background: var(--verde); }
 .veredito strong { display: block; font-size: 18px; font-weight: 650; line-height: 1.25; }
 .veredito.COMPATIVEL strong { color: var(--verde); }
 .veredito.COM_AVISOS strong { color: var(--aviso); }

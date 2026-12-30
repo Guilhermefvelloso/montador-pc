@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
+import Contado from '../componentes/Contado'
 import Credito from '../componentes/Credito'
 import Foto from '../componentes/Foto'
 import Rodape from '../componentes/Rodape'
@@ -108,7 +109,7 @@ function Sugestao({ sugestao: { montagem, orcamento, sobra, motivo, noMaximo }, 
       </section>
       <footer className="resumo" aria-label="Resumo da sugestão">
         <div className="resumo-total">
-          <strong className="preco">{brl(montagem.total)}</strong>
+          <strong className="preco"><Contado valor={montagem.total} formato={brl} /></strong>
           <small>Preços ilustrativos</small>
         </div>
         <p className="veredito">
