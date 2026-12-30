@@ -30,7 +30,7 @@ class EnderecosTest {
     @ParameterizedTest
     @ValueSource(strings = {"/montador", "/montador?processador=ryzen-5-7600", "/montador/placa-de-video",
             "/montador/placa-de-video/gigabyte-rtx-2060", "/por-orcamento?orcamento=5000&uso=jogos-pesados",
-            "/entrar", "/criar-conta", "/minhas-montagens", "/creditos"})
+            "/entrar", "/criar-conta", "/minhas-montagens", "/configuracoes", "/creditos"})
     void telaAbreDiretoPeloEndereco(String endereco) throws Exception {
         mvc.perform(get(endereco).header("Accept", NAVEGADOR))
                 .andExpect(status().isOk())

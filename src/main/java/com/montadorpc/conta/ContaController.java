@@ -2,7 +2,7 @@ package com.montadorpc.conta;
 
 import com.montadorpc.conta.Codigos.Pedido;
 import com.montadorpc.conta.ContaService.Entrada;
-import com.montadorpc.conta.ContaService.Navegador;
+import com.montadorpc.conta.Correspondencia.Navegador;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -25,10 +25,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class ContaController {
 
     private final ContaService contas;
+    private final Correspondencia correspondencia;
     private final Sessao sessao;
 
-    ContaController(ContaService contas, Sessao sessao) {
+    ContaController(ContaService contas, Correspondencia correspondencia, Sessao sessao) {
         this.contas = contas;
+        this.correspondencia = correspondencia;
         this.sessao = sessao;
     }
 
@@ -43,8 +45,8 @@ public class ContaController {
     @PostMapping("/sessao")
     public SessaoResponse entrar(@Valid @RequestBody EntradaRequest pedido, HttpServletRequest req,
                                  HttpServletResponse res) {
-        Entrada entrada = contas.entrar(pedido, navegador(req));
-        return entrada.pessoa() == null ? esperar(entrada.codigo(), req) : abrir(entrada.pessoa(), req, res);
+        Entrada entrada = contas.entrar(pedido, sessao.navegador(req));
+        return entrada.pessoa() == null ? esperar(entrada.codigo(), null, req) : abrir(entrada.pessoa(), req, res);
     }
 
     @Operation(summary = "Sai da conta")
@@ -57,8 +59,9 @@ public class ContaController {
     @Operation(summary = "Começa uma conta: manda o código por e-mail. A resposta é a mesma se o e-mail já tiver conta")
     @PostMapping("/conta")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public SessaoResponse criar(@Valid @RequestBody CadastroRequest pedido, HttpServletRequest req) {
-        return esperar(contas.pedirCadastro(pedido, navegador(req)), req);
+    public SessaoResponse criar(@AuthenticationPrincipal ContaLogada conta, @Valid @RequestBody CadastroRequest pedido,
+                                HttpServletRequest req) {
+        return esperar(contas.pedirCadastro(pedido, sessao.navegador(req)), conta, req);
     }
 
     @Operation(summary = "Com o código certo, cria a conta (ou confirma a antiga) e entra nela")
@@ -71,8 +74,9 @@ public class ContaController {
     @Operation(summary = "Manda um código para trocar a senha esquecida. A resposta é a mesma se não houver conta")
     @PostMapping("/senha/codigo")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public SessaoResponse esqueci(@Valid @RequestBody RecuperacaoRequest pedido, HttpServletRequest req) {
-        return esperar(contas.pedirSenhaNova(pedido, navegador(req)), req);
+    public SessaoResponse esqueci(@AuthenticationPrincipal ContaLogada conta,
+                                  @Valid @RequestBody RecuperacaoRequest pedido, HttpServletRequest req) {
+        return esperar(contas.pedirSenhaNova(pedido, sessao.navegador(req)), conta, req);
     }
 
     @Operation(summary = "Com o código certo, troca a senha e fecha a conta em todos os navegadores")
@@ -86,8 +90,8 @@ public class ContaController {
 
     @Operation(summary = "Manda outro código; o anterior deixa de valer")
     @PostMapping("/codigo")
-    public SessaoResponse reenviar(HttpServletRequest req) {
-        return esperar(contas.reenviar(navegador(req)), req);
+    public SessaoResponse reenviar(@AuthenticationPrincipal ContaLogada conta, HttpServletRequest req) {
+        return esperar(correspondencia.reenviar(sessao.navegador(req)), conta, req);
     }
 
     @Operation(summary = "Desiste do código em andamento")
@@ -98,25 +102,12 @@ public class ContaController {
         sessao.esquecerCodigo(req);
     }
 
-    @Operation(summary = "Apaga a conta e as montagens dela, confirmando a senha")
-    @PostMapping("/conta/exclusao")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void apagar(@AuthenticationPrincipal ContaLogada conta, @Valid @RequestBody ExclusaoRequest pedido,
-                       HttpServletRequest req, HttpServletResponse res) {
-        contas.apagar(conta, pedido);
-        sessao.fecharTodas(conta.getUsername(), req, res);
-    }
-
-    private Navegador navegador(HttpServletRequest req) {
-        return new Navegador(req.getRemoteAddr(), sessao.codigo(req));
-    }
-
-    private SessaoResponse esperar(Pedido codigo, HttpServletRequest req) {
+    private SessaoResponse esperar(Pedido codigo, ContaLogada conta, HttpServletRequest req) {
         sessao.guardarCodigo(codigo.id(), req);
-        return new SessaoResponse(null, contas.mostrar(codigo), true);
+        return atual(conta, req);
     }
 
-    private SessaoResponse abrir(Authentication pessoa, HttpServletRequest req, HttpServletResponse res) {
+    SessaoResponse abrir(Authentication pessoa, HttpServletRequest req, HttpServletResponse res) {
         sessao.abrir(pessoa, req, res);
         return new SessaoResponse(contas.atual((ContaLogada) pessoa.getPrincipal()).map(ContaResponse::de).orElse(null),
                 null, contas.cadastroAberto());

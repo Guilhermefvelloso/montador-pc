@@ -39,6 +39,7 @@ Comprar peça que não encaixa é um erro caro. O montador confere cada escolha,
 - **Cálculo da fonte:** estima o consumo e recomenda a potência com folga, sem ficar abaixo do que a fabricante da placa de vídeo pede.
 - **Link da montagem:** a seleção fica no endereço da página, então dá para recarregar ou mandar para alguém.
 - **Minhas montagens:** com uma conta, dá para salvar, abrir, renomear e apagar montagens. O total usa sempre o preço atual e, se uma peça sair do catálogo, o site avisa qual falta. Montar e ver peças continua aberto, sem login.
+- **Configurações:** a engrenagem do topo leva à aparência do site e, com uma conta, a nome, e-mail, senha, outros aparelhos e apagar a conta.
 - **PC em 3D (opcional):** em "Ver em 3D", dá para girar o gabinete e ver cada peça entrar no lugar. Quando tudo encaixa, o PC liga: as ventoinhas giram e o RGB acende na cor que a pessoa escolher.
 - **Tudo dentro do projeto:** fotos, letras e peças não dependem de outro site. No seu computador, funciona até sem internet.
 
@@ -172,6 +173,10 @@ A documentação interativa fica em <http://localhost:8080/swagger-ui.html>.
 | POST, DELETE | `/api/codigo` | Manda outro código ou desiste dele |
 | POST | `/api/senha/codigo` | Manda o código de quem esqueceu a senha |
 | POST | `/api/senha` | Com o código certo, troca a senha |
+| PATCH | `/api/conta` | Troca o nome |
+| POST | `/api/conta/email` e `/api/conta/email/confirmacao` | Confere a senha, manda o código ao e-mail novo e faz a troca |
+| PUT | `/api/conta/senha` | Confere a senha atual e troca pela nova |
+| GET, DELETE | `/api/conta/outras-sessoes` | Diz quantos outros aparelhos estão na conta e sai deles |
 | POST | `/api/conta/exclusao` | Apaga a conta e as montagens dela, confirmando a senha |
 | GET, POST, DELETE | `/api/sessao` | Diz quem está logado, entra e sai |
 | GET, POST | `/api/montagens` | Lista as montagens salvas e salva uma nova |
@@ -190,6 +195,7 @@ Os erros saem em português, no formato `application/problem+json`.
 - O que muda dados exige um token CSRF: a API manda no cookie `MONTADOR_XSRF` e espera de volta no cabeçalho `X-XSRF-TOKEN`.
 - Depois de 5 senhas erradas seguidas, o e-mail fica travado por 10 minutos. Cada e-mail recebe um código por minuto e 5 por hora, cada endereço de internet pede 20 por hora, e o site inteiro para antes do limite diário do Gmail. O banco guarda só um resumo (SHA-256) do e-mail e do endereço para fazer essas contas.
 - Cada pessoa só acessa as próprias montagens. A de outra responde 404.
+- Trocar a senha ou o e-mail pede a senha atual, tira a conta dos outros aparelhos e manda um aviso por e-mail. O da troca de e-mail vai para o endereço antigo.
 - Apagar a conta apaga também as montagens e fecha o login em todos os navegadores.
 
 ## Organização
@@ -205,12 +211,13 @@ montador-pc/
 │   └── web/           segurança, endereços das telas, o que a CDN pode guardar e formato dos erros
 ├── src/main/resources/db/migration/   tabelas e catálogo inicial (Flyway)
 ├── frontend/          telas em React, compiladas para dentro do Java
-│   ├── src/paginas/         página inicial, por orçamento, login, "Minhas montagens" e créditos
+│   ├── src/paginas/         página inicial, por orçamento, login, "Minhas montagens", configurações e créditos
 │   ├── src/inicio/          as partes da página inicial: abertura, montagens prontas e conferências
 │   ├── src/montador/        o montador, a vitrine e a página da peça
 │   │   └── cena/            o PC em 3D (Three.js)
 │   ├── src/orcamento/       o formulário de quanto gastar e para quê, e o recibo da sugestão
 │   ├── src/conta/           quem está logado e os formulários da conta
+│   ├── src/configuracoes/   cada parte da página de configurações
 │   ├── src/componentes/     o que várias telas usam: topo, foto, crédito, janela
 │   ├── src/estilos/         cores, letras e o desenho de cada tela
 │   └── src/fotos/           fotos das peças e o crédito de cada uma

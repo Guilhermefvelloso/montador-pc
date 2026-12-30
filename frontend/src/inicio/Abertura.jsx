@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { movimentoReduzido } from '../componentes/aparencia'
 import Credito from '../componentes/Credito'
 import Foto from '../componentes/Foto'
 import Topo from '../componentes/Topo'
@@ -14,11 +15,9 @@ const ESPERA = 700 // antes da primeira peça, em ms
 const PASSO = 400 // entre uma peça e outra
 let jaMontou = false // a cena passa uma vez por visita
 
-const semMovimento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
 // Quantas peças já entraram. Depois da última vem mais um passo, que liga o PC.
 function useMontando(total) {
-  const [passo, setPasso] = useState(() => (jaMontou || semMovimento() ? Infinity : 0))
+  const [passo, setPasso] = useState(() => (jaMontou || movimentoReduzido() ? Infinity : 0))
   useEffect(() => {
     if (!total) return undefined
     if (passo > total) {

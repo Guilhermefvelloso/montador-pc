@@ -44,7 +44,9 @@ class Seguranca {
     SecurityFilterChain filtros(HttpSecurity http, CsrfTokenRepository csrf, ErrosDeSeguranca erros) {
         return http
                 .authorizeHttpRequests(pedidos -> pedidos
-                        .requestMatchers("/api/montagens/**", "/api/conta/exclusao").authenticated()
+                        // criar a conta é de quem ainda não entrou; o resto dela, só de quem entrou
+                        .requestMatchers(HttpMethod.POST, "/api/conta", "/api/conta/confirmacao").permitAll()
+                        .requestMatchers("/api/montagens/**", "/api/conta/**").authenticated()
                         .anyRequest().permitAll())
                 .csrf(c -> c.spa().csrfTokenRepository(csrf))
                 .exceptionHandling(e -> e.authenticationEntryPoint(erros).accessDeniedHandler(erros))

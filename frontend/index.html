@@ -6,6 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="Escolha as peças do seu PC e veja na hora se elas encaixam, quanto ele consome e quanto custa." />
+    <script>
+      // Antes de a página desenhar: a mesma regra de src/componentes/aparencia.js
+      (function (raiz) {
+        var escolha = {}
+        try { escolha = JSON.parse(localStorage.getItem('aparencia')) || {} } catch (e) { /* vale o do sistema */ }
+        raiz.dataset.movimento = escolha.movimento || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduzido' : 'ligado')
+      })(document.documentElement)
+    </script>
     <title>Montador de PC</title>
   </head>
   <body>

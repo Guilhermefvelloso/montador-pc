@@ -16,7 +16,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 class Paginas implements WebMvcConfigurer {
 
     static final List<String> TELAS = List.of("/montador", "/montador/{tipo}", "/montador/{tipo}/{codigo}",
-            "/por-orcamento", "/entrar", "/criar-conta", "/minhas-montagens", "/creditos");
+            "/por-orcamento", "/entrar", "/criar-conta", "/minhas-montagens", "/configuracoes", "/creditos");
 
     @Override
     public void addViewControllers(ViewControllerRegistry enderecos) {

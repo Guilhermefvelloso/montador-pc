@@ -35,7 +35,7 @@ final class Cartas {
     /** Vai no lugar do código quando alguém tenta usar um e-mail que já é de uma conta. */
     static Carta jaTemConta(String email) {
         return montar(email, "Você já tem uma conta", null, null, List.of(
-                "Alguém tentou usar este e-mail em uma conta nova do Montador de PC, mas ele já tem uma.",
+                "Alguém tentou usar este e-mail em outra conta do Montador de PC, mas ele já tem uma.",
                 "Se foi você, entre com a senha dela. Não lembra? Na tela de entrar, use \"Esqueci minha senha\".",
                 "Se não foi você, ignore este e-mail. Nada mudou na sua conta."));
     }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router'
+import { Link, Navigate } from 'react-router'
 import { buscar, enviar } from '../api/http'
 import Campo from '../componentes/Campo'
 import Foto from '../componentes/Foto'
@@ -8,7 +8,6 @@ import Rodape from '../componentes/Rodape'
 import Topo from '../componentes/Topo'
 import { useTitulo } from '../componentes/useTitulo'
 import Vaga from '../componentes/Vaga'
-import ApagarConta from '../conta/ApagarConta'
 import { avisoDeFora } from '../conta/avisoDeFora'
 import { LoginCancelado, useConta } from '../conta/conta'
 import PcMontado from '../montador/componentes/PcMontado'
@@ -30,20 +29,18 @@ export default function MinhasMontagens() {
       <Topo />
       <main id="conteudo" tabIndex={-1} className="pagina">
         <h1>Minhas montagens</h1>
-        {conta ? <Lista conta={conta} /> : <Esperando />}
+        {conta ? <Lista /> : <Esperando />}
       </main>
       <Rodape />
     </>
   )
 }
 
-function Lista({ conta }) {
+function Lista() {
   const { comLogin } = useConta()
-  const navigate = useNavigate()
   const [lista, setLista] = useState(null)
   const [erro, setErro] = useState(null)
   const [tentativa, setTentativa] = useState(0)
-  const [apagandoConta, setApagandoConta] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -95,15 +92,6 @@ function Lista({ conta }) {
             <Salva key={m.id} salva={m} onRenomear={nome => renomear(m.id, nome)} onApagar={() => apagar(m.id, m.nome)} />
           ))}
         </ul>
-      )}
-      <section className="sua-conta" aria-labelledby="sua-conta">
-        <h2 id="sua-conta">Sua conta</h2>
-        <p>{conta.nome}, {conta.email}</p>
-        <button type="button" className="link" onClick={() => setApagandoConta(true)}>Apagar minha conta</button>
-      </section>
-      {apagandoConta && (
-        <ApagarConta onFechar={() => setApagandoConta(false)}
-          onPronto={() => { avisar('Conta apagada, com todas as montagens.'); navigate('/') }} />
       )}
     </>
   )

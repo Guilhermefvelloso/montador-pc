@@ -223,6 +223,12 @@ O caminho é um passo por vez, sempre no mesmo lugar: formulário, código do e-
 
 Uma linha larga por montagem. Primeiro o PC dela, aceso no que já tem: dá para ver de longe o que falta. Depois nome, data, total, situação e ações e, ao lado, as peças, com a vaga das que faltam. Vazia, a tela mostra o PC desligado e leva para o montador.
 
+### Configurações, `/configuracoes`
+
+A engrenagem fica na ponta do topo, também no celular, fora do menu. A página é uma lista só: o nome de cada parte à esquerda, o que dá para mudar à direita e uma linha fina entre elas. Quem não entrou vê só a aparência. E-mail e senha mostram um botão, e o formulário abre no mesmo lugar. Apagar a conta é a última parte e a única em vermelho.
+
+Escolha entre duas ou três opções fica toda à vista, em uma caixa dividida, com a escolhida em Tinta.
+
 ### Janelas, erros, carregamento e vazio
 
 - Janela: folha branca, canto de 4 px, título expandido, fundo preto a 70%.

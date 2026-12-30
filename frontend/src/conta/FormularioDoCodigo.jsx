@@ -3,9 +3,11 @@ import { useConta } from './conta'
 import CampoDoCodigo from './CampoDoCodigo'
 import SenhaNova from './SenhaNova'
 
+const SAIDA = { CADASTRO: 'Trocar e-mail', LOGIN: 'Voltar', SENHA: 'Trocar e-mail', EMAIL: 'Cancelar' }
+
 // A tela do código. Na senha esquecida, a senha nova vai junto com ele.
 export default function FormularioDoCodigo({ onPronto, onVoltar, onSenhaTrocada }) {
-  const { codigo, confirmarCodigo, trocarSenhaEsquecida, reenviarCodigo } = useConta()
+  const { codigo, confirmarCodigo, confirmarEmailNovo, trocarSenhaEsquecida, reenviarCodigo } = useConta()
   const [numeros, setNumeros] = useState('')
   const [erro, setErro] = useState(null)
   const [enviando, setEnviando] = useState(false)
@@ -30,7 +32,7 @@ export default function FormularioDoCodigo({ onPronto, onVoltar, onSenhaTrocada 
         await trocarSenhaEsquecida(numeros, senha)
         onSenhaTrocada()
       } else {
-        await confirmarCodigo(numeros)
+        await (codigo.para === 'EMAIL' ? confirmarEmailNovo : confirmarCodigo)(numeros)
         onPronto()
       }
     } catch (falha) {
@@ -66,7 +68,7 @@ export default function FormularioDoCodigo({ onPronto, onVoltar, onSenhaTrocada 
       </button>
       <div className="codigo-saidas">
         <Reenviar liberadoEm={codigo.liberadoEm} onReenviar={reenviar} />
-        <button type="button" className="link" onClick={onVoltar}>{codigo.para === 'LOGIN' ? 'Voltar' : 'Trocar e-mail'}</button>
+        <button type="button" className="link" onClick={onVoltar}>{SAIDA[codigo.para]}</button>
       </div>
     </form>
   )

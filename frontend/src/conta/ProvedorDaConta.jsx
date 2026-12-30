@@ -41,6 +41,11 @@ export default function ProvedorDaConta({ children }) {
 
   const confirmarCodigo = useCallback(async numeros =>
     mudarSessao(await enviar('POST', '/conta/confirmacao', { codigo: numeros })), [mudarSessao])
+  const confirmarEmailNovo = useCallback(async numeros =>
+    mudarSessao(await enviar('POST', '/conta/email/confirmacao', { codigo: numeros })), [mudarSessao])
+  const trocarNome = useCallback(async nome => mudarSessao(await enviar('PATCH', '/conta', { nome })), [mudarSessao])
+  const pedirEmailNovo = useCallback(async dados => mudarSessao(await enviar('POST', '/conta/email', dados)), [mudarSessao])
+  const trocarSenha = useCallback(async dados => mudarSessao(await enviar('PUT', '/conta/senha', dados)), [mudarSessao])
   const reenviarCodigo = useCallback(async () => mudarSessao(await enviar('POST', '/codigo')), [mudarSessao])
 
   const desistirDoCodigo = useCallback(async () => {
@@ -88,9 +93,9 @@ export default function ProvedorDaConta({ children }) {
 
   const valor = useMemo(() => ({
     conta, codigo, cadastro, entrar, pedirConta, esqueciASenha, confirmarCodigo, reenviarCodigo, desistirDoCodigo,
-    trocarSenhaEsquecida, sair, apagarConta, comLogin,
+    trocarSenhaEsquecida, confirmarEmailNovo, trocarNome, pedirEmailNovo, trocarSenha, sair, apagarConta, comLogin,
   }), [conta, codigo, cadastro, entrar, pedirConta, esqueciASenha, confirmarCodigo, reenviarCodigo, desistirDoCodigo,
-    trocarSenhaEsquecida, sair, apagarConta, comLogin])
+    trocarSenhaEsquecida, confirmarEmailNovo, trocarNome, pedirEmailNovo, trocarSenha, sair, apagarConta, comLogin])
 
   return (
     <ContextoDaConta value={valor}>

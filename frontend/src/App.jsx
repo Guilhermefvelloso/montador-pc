@@ -5,6 +5,7 @@ import Bancada from './montador/Bancada'
 import Montador from './montador/Montador'
 import PaginaDaPeca from './montador/PaginaDaPeca'
 import Vitrine from './montador/Vitrine'
+import Configuracoes from './paginas/Configuracoes'
 import Creditos from './paginas/Creditos'
 import Entrar from './paginas/Entrar'
 import Inicio from './paginas/Inicio'
@@ -32,6 +33,7 @@ export const roteador = createBrowserRouter([
       { path: '/entrar', element: <Entrar /> },
       { path: '/criar-conta', element: <Entrar criando /> },
       { path: '/minhas-montagens', element: <MinhasMontagens /> },
+      { path: '/configuracoes', element: <Configuracoes /> },
       { path: '/creditos', element: <Creditos /> },
       { path: '*', element: <NaoEncontrada /> },
     ],

@@ -104,6 +104,10 @@ public class Navegador {
         return sessao == null ? null : sessao.getValue();
     }
 
+    public Cookie cookieDaSessao() {
+        return sessao;
+    }
+
     /** Outra aba do mesmo navegador. */
     public void usarSessao(String id) {
         sessao = new Cookie(COOKIE, id);

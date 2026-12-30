@@ -4,6 +4,7 @@ import { Bloom, EffectComposer, ToneMapping, Vignette } from '@react-three/postp
 import { ToneMappingMode } from 'postprocessing'
 import { useContext, useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { movimentoReduzido, useMovimentoReduzido } from '../../componentes/aparencia'
 import { useModoLeve } from '../hooks/useModoLeve'
 import { espec, estadoDaPeca, numero, TIPOS } from '../tipos'
 import Cabo from './Cabos'
@@ -18,7 +19,7 @@ const PLACA = [-2.1, 4.55, -0.74]
 const naPlaca = (x, y, z = 0) => [PLACA[0] + x, PLACA[1] - y, PLACA[2] + z]
 
 export default function Cena({ montagem, ligado, cor, aberto, onAbrir, estreito }) {
-  const parado = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, [])
+  const parado = useMovimentoReduzido()
   const [leve, aliviar] = useModoLeve()
   const girando = ligado && !parado && !leve
   const etiquetas = useRef({})
@@ -251,7 +252,7 @@ function Lugar({ peca, estado, de, c, t, aberto, onAbrir, children }) {
 // A peça chega de fora e assenta no lugar
 function Encaixar({ de, children }) {
   const ref = useRef()
-  const direto = useContext(Leve) || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const direto = useContext(Leve) || movimentoReduzido()
   const t = useRef(direto ? 1 : 0)
   useFrame(({ invalidate }, delta) => {
     if (!ref.current || t.current > 1) return

@@ -11,7 +11,11 @@ public record CadastroRequest(
         @SenhaValida String senha) {
 
     public CadastroRequest {
-        nome = nome == null ? null : nome.strip().replaceAll("\\s+", " ");
+        nome = arrumar(nome);
         email = ContaService.normalizar(email);
+    }
+
+    static String arrumar(String nome) {
+        return nome == null ? null : nome.strip().replaceAll("\\s+", " ");
     }
 }

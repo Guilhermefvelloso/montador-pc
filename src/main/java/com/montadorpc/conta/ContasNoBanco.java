@@ -42,6 +42,16 @@ class ContasNoBanco {
                 .param("senhaHash", senhaHash).param("id", id).update();
     }
 
+    void trocarNome(Long id, String nome) {
+        banco.sql("update usuarios set nome = :nome where id = :id").param("nome", nome).param("id", id).update();
+    }
+
+    /** O e-mail novo também já chega confirmado pelo código. */
+    void trocarEmail(Long id, String email) throws DuplicateKeyException {
+        banco.sql("update usuarios set email = :email, email_confirmado_em = :agora where id = :id")
+                .param("email", email).param("agora", agora()).param("id", id).update();
+    }
+
     private OffsetDateTime agora() {
         return relogio.instant().atOffset(ZoneOffset.UTC);
     }

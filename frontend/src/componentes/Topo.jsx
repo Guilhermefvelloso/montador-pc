@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { useConta } from '../conta/conta'
 import { caminhoDoMontador } from '../montador/ultimaMontagem'
+import Engrenagem from './Engrenagem'
 import Marca from './Marca'
 import { avisar } from './recado'
 
@@ -44,6 +45,7 @@ export default function Topo({ sobreFoto = false, children }) {
           )}
         </div>
       </div>
+      <NavLink to="/configuracoes" className="topo-engrenagem" aria-label="Configurações" title="Configurações"><Engrenagem /></NavLink>
     </header>
   )
 }

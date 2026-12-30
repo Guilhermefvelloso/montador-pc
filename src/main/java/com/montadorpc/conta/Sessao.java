@@ -1,5 +1,9 @@
 package com.montadorpc.conta;
 
+import java.util.List;
+import java.util.stream.Stream;
+
+import com.montadorpc.conta.Correspondencia.Navegador;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -61,6 +65,27 @@ class Sessao {
     void fecharTodas(String email, HttpServletRequest req, HttpServletResponse res) {
         fechar(req, res);
         guardadas.findByPrincipalName(email).keySet().forEach(guardadas::deleteById);
+    }
+
+    /** Quantos outros navegadores estão nesta conta agora. */
+    long outras(String email, HttpServletRequest req) {
+        return idsDasOutras(email, req).count();
+    }
+
+    long fecharOutras(String email, HttpServletRequest req) {
+        List<String> ids = idsDasOutras(email, req).toList();
+        ids.forEach(guardadas::deleteById);
+        return ids.size();
+    }
+
+    private Stream<String> idsDasOutras(String email, HttpServletRequest req) {
+        HttpSession esta = req.getSession(false);
+        return guardadas.findByPrincipalName(email).values().stream().filter(s -> !s.isExpired()).map(Session::getId)
+                .filter(id -> esta == null || !id.equals(esta.getId()));
+    }
+
+    Navegador navegador(HttpServletRequest req) {
+        return new Navegador(req.getRemoteAddr(), codigo(req));
     }
 
     /** O código em andamento vale só para o navegador que tem esta sessão. */
