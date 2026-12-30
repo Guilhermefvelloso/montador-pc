@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <b>Site no ar:</b> em breve
+  <b>Site no ar:</b> <a href="https://montador-pc-taupe.vercel.app">montador-pc-taupe.vercel.app</a>
 </p>
 
 <p align="center">
