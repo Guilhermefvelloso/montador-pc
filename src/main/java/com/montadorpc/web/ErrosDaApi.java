@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import com.montadorpc.conta.MuitasTentativasException;
+import org.apache.catalina.connector.ClientAbortException;
 import org.springframework.beans.TypeMismatchException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -81,6 +82,14 @@ class ErrosDaApi extends ResponseEntityExceptionHandler {
         return responder(e, HttpStatus.TOO_MANY_REQUESTS,
                 "Muitas tentativas seguidas. Espere %d %s e tente de novo."
                         .formatted(minutos, minutos == 1 ? "minuto" : "minutos"), cabecalhos, pedido);
+    }
+
+    /**
+     * A pessoa trocou de página antes de a resposta terminar: não é erro, e não há mais para quem responder.
+     * Só esta exceção serve de sinal. A mensagem dela ("Broken pipe") também aparece quando é o banco que cai.
+     */
+    @ExceptionHandler
+    void foiEmbora(ClientAbortException e) {
     }
 
     @ExceptionHandler({Exception.class, AuthenticationServiceException.class})
