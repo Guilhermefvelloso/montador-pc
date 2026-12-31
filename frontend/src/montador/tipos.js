@@ -117,10 +117,13 @@ export const naoServe = opcao => opcao.situacao === 'INCOMPATIVEL'
 export const emOrdem = (opcoes, ordem = 'menor') => [...opcoes]
   .sort((a, b) => naoServe(a) - naoServe(b) || (a.peca.preco - b.peca.preco) * (ordem === 'menor' ? 1 : -1))
 
+// Fonte fraca é problema da fonte: o processador e a placa de vídeo só entram na conta
+export const culpadas = problema => (problema.pecas.includes('FONTE') ? ['FONTE'] : problema.pecas)
+
 // "vazio", "ok", "aviso" ou "erro"
 export function estadoDaPeca(montagem, tipo) {
   if (!pecaDe(montagem, tipo)) return 'vazio'
-  const meus = montagem.problemas.filter(p => p.pecas.includes(tipo))
+  const meus = montagem.problemas.filter(p => culpadas(p).includes(tipo))
   if (meus.some(p => p.nivel === 'ERRO')) return 'erro'
   return meus.length > 0 ? 'aviso' : 'ok'
 }

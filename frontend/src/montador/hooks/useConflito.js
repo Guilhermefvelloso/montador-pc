@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { culpadas } from '../tipos'
 
 const DURACAO = 1500
 const vistos = { bancada: new Set(), lista: new Set() }
@@ -15,7 +16,7 @@ export function useConflito(montagem, onde) {
       setTipos(antes => (antes.length ? [] : antes))
       return undefined
     }
-    setTipos(novos.flatMap(p => p.pecas))
+    setTipos(novos.flatMap(culpadas))
     const relogio = setTimeout(() => {
       novos.forEach(p => vistos[onde].add(p.mensagem))
       setTipos([])

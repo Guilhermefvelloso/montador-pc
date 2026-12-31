@@ -83,7 +83,7 @@ A força de processadores e placas de vídeo vem de médias públicas do PassMar
 | Tipo de memória | DDR4 ou DDR5, conforme a placa-mãe | Erro |
 | Slots | A quantidade de pentes cabe na placa-mãe | Erro |
 | Capacidade | O total de memória respeita o limite da placa-mãe | Erro |
-| Fonte | A potência cobre o consumo com folga e o mínimo que a placa de vídeo pede | Erro ou aviso |
+| Fonte | A potência cobre o consumo com folga e o mínimo que a placa de vídeo pede. Com o consumo acima de 90% da fonte, já é erro | Erro ou aviso |
 | Velocidade do SSD | O slot M.2 acompanha a geração PCIe do SSD | Aviso |
 | Tamanho da placa-mãe | O formato (ATX, Micro-ATX) cabe no gabinete | Erro |
 | Comprimento do vídeo | A placa de vídeo cabe no gabinete | Erro |

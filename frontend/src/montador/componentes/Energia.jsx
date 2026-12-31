@@ -1,5 +1,5 @@
 import Contado from '../../componentes/Contado'
-import { numero, pecaDe } from '../tipos'
+import { estadoDaPeca, numero, pecaDe } from '../tipos'
 
 const watts = w => `${w} W`
 
@@ -9,7 +9,7 @@ export default function Energia({ montagem }) {
   const fonte = numero(pecaDe(montagem, 'FONTE'), 'Potência')
   const maximo = Math.max(consumo, recomendada, fonte)
   const parte = w => ({ '--parte': w / maximo })
-  const nivel = !fonte ? '' : fonte < consumo ? 'erro' : fonte < recomendada ? 'aviso' : 'ok'
+  const nivel = fonte ? estadoDaPeca(montagem, 'FONTE') : '' // quem decide é a API
   return (
     <div className={`energia ${nivel}`}>
       <dl>

@@ -73,13 +73,16 @@ class RegrasTest {
     }
 
     @Test
-    void fonteEhErroAbaixoDoConsumoEAvisoSemFolga() {
+    void fonteEhErroAbaixoOuColadaNoConsumoEAvisoSemFolga() {
         // 76 (processador) + 160 (vídeo) + 75 (resto) = 311 W; com folga, 450 W
         assertThat(completa().consumoWatts()).isEqualTo(311);
         assertThat(completa().fonteRecomendadaWatts()).isEqualTo(450);
 
         assertUnico(completa().com(fonte(310)), Nivel.ERRO, "A fonte é fraca demais");
-        assertUnico(completa().com(fonte(311)), Nivel.AVISO, "A fonte está no limite");
+        // 311 W passam de 90% de uma fonte de 345 W, mas não de uma de 346 W
+        assertUnico(completa().com(fonte(345)), Nivel.ERRO, "A fonte é fraca demais");
+        assertThat(verificador.verificar(completa().com(fonte(345))).getFirst().mensagem()).contains("quase tudo");
+        assertUnico(completa().com(fonte(346)), Nivel.AVISO, "A fonte está no limite");
         assertThat(verificador.verificar(completa().com(fonte(450)))).isEmpty();
     }
 
