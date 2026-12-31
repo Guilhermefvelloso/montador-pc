@@ -13,9 +13,9 @@ const Erro = ({ children }) => children && <p className="faixa erro" role="alert
 
 export function Perfil() {
   const { conta, trocarNome } = useConta()
-  const { form, enviar, enviando, campos, erro } = useEnvio(({ nome }) => trocarNome(nome), () => avisar('Nome trocado.'))
+  const { form, enviar, aoDigitar, enviando, campos, erro } = useEnvio(({ nome }) => trocarNome(nome), () => avisar('Nome trocado.'))
   return (
-    <form ref={form} className="formulario" onSubmit={enviar} noValidate>
+    <form ref={form} className="formulario" onSubmit={enviar} onInput={aoDigitar} noValidate>
       <Erro>{erro}</Erro>
       <Campo rotulo="Nome" name="nome" autoComplete="name" maxLength={80} defaultValue={conta.nome} erro={campos.nome} />
       <button type="submit" className="botao segundo" disabled={enviando}>Salvar nome</button>
@@ -47,9 +47,9 @@ export function Email() {
 
 function TrocarEmail({ onCancelar }) {
   const { pedirEmailNovo } = useConta()
-  const { form, enviar, enviando, campos, erro } = useEnvio(pedirEmailNovo, () => {})
+  const { form, enviar, aoDigitar, enviando, campos, erro } = useEnvio(pedirEmailNovo, () => {})
   return (
-    <form ref={form} className="formulario" onSubmit={enviar} noValidate>
+    <form ref={form} className="formulario" onSubmit={enviar} onInput={aoDigitar} noValidate>
       <Erro>{erro}</Erro>
       <Campo rotulo="E-mail novo" name="email" type="email" inputMode="email" autoComplete="email" erro={campos.email} autoFocus />
       <Campo rotulo="Senha atual" name="senha" type="password" autoComplete="current-password" erro={campos.senha} />
@@ -86,12 +86,12 @@ export function Senha() {
 
 function TrocarSenha({ onFechar }) {
   const { conta, trocarSenha } = useConta()
-  const { form, enviar, enviando, campos, erro } = useEnvio(trocarSenha, () => {
+  const { form, enviar, aoDigitar, enviando, campos, erro } = useEnvio(trocarSenha, () => {
     onFechar()
     avisar('Senha trocada. Os outros aparelhos saíram da conta.')
   })
   return (
-    <form ref={form} className="formulario" onSubmit={enviar} noValidate>
+    <form ref={form} className="formulario" onSubmit={enviar} onInput={aoDigitar} noValidate>
       <Erro>{erro}</Erro>
       {/* Diz ao gerenciador de senhas de qual conta é a senha nova */}
       <input type="text" autoComplete="username" value={conta.email} readOnly hidden />

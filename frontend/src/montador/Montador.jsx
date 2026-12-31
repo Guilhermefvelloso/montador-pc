@@ -7,6 +7,7 @@ import { avisoDeFora } from '../conta/avisoDeFora'
 import PcMontado from './componentes/PcMontado'
 import Resumo from './componentes/Resumo'
 import Salvar from './componentes/Salvar'
+import { useAdiantado } from './hooks/useAdiantado'
 import { useBusca } from './hooks/useBusca'
 import { useMontagemSalva } from './hooks/useMontagemSalva'
 import { useSelecao } from './hooks/useSelecao'
@@ -17,6 +18,7 @@ export default function Montador() {
   const { selecao, query, endereco, salvaId, escolher, mudarKits, abrir, marcarSalva } = useSelecao()
   const montagem = useBusca(`/montagem?${query}`)
   const [pulados, setPulados] = useState([])
+  useAdiantado(montagem.dados && !montagem.atualizando && proximoPasso(montagem.dados, pulados)?.id, query)
   const [salvando, setSalvando] = useState(false)
   const [salva, setSalva] = useMontagemSalva(salvaId)
   const { comLogin } = useConta()

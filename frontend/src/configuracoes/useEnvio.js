@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { semErroDe } from '../componentes/semErroDe'
 import { LoginCancelado, useConta } from '../conta/conta'
 
 // O que todo formulário daqui faz: envia, mostra o erro no campo certo e, se a sessão venceu, pede o login e continua.
@@ -31,6 +32,8 @@ export function useEnvio(acao, onPronto) {
     }
   }
 
+  const aoDigitar = ({ target: { name } }) => setErro(atual => semErroDe(atual, name))
+
   const campos = erro?.campos ?? {}
-  return { form, enviar, enviando, campos, erro: erro && Object.keys(campos).length === 0 ? erro.message : null }
+  return { form, enviar, aoDigitar, enviando, campos, erro: erro && Object.keys(campos).length === 0 ? erro.message : null }
 }

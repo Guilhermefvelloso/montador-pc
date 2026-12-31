@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import Campo from '../componentes/Campo'
+import { semErroDe } from '../componentes/semErroDe'
 import { useConta } from './conta'
 import SenhaNova from './SenhaNova'
 
@@ -18,6 +19,12 @@ export default function FormularioDaConta({ tela, inicial, recado, onMudarTela, 
   const ler = () => {
     const { nome = digitado.nome, email } = Object.fromEntries(new FormData(form.current))
     return { nome, email: email.trim() }
+  }
+
+  function aoDigitar(e) {
+    const { name } = e.target
+    setErro(atual => semErroDe(atual, name))
+    if (criando) setDigitado(ler())
   }
 
   async function enviar(e) {
@@ -43,7 +50,7 @@ export default function FormularioDaConta({ tela, inicial, recado, onMudarTela, 
   }
 
   return (
-    <form ref={form} className="formulario" onSubmit={enviar} onInput={() => criando && setDigitado(ler())} noValidate>
+    <form ref={form} className="formulario" onSubmit={enviar} onInput={aoDigitar} noValidate>
       {erro && Object.keys(campos).length === 0 && <p className="faixa erro" role="alert">{erro.message}{tela === 'entrar' && erro.status === 401 && ' Se ainda não tem conta, crie uma abaixo.'}</p>}
       {recado && !erro && <p className="faixa certo" role="status">{recado}</p>}
       {criando && <Campo rotulo="Nome" name="nome" autoComplete="name" maxLength={80} defaultValue={inicial.nome} erro={campos.nome} autoFocus={!inicial.nome} />}
@@ -53,7 +60,7 @@ export default function FormularioDaConta({ tela, inicial, recado, onMudarTela, 
         <Campo rotulo="Senha" name="senha" type="password" autoComplete="current-password" erro={campos.senha} autoFocus={Boolean(inicial.email)} />
       )}
       {criando && <SenhaNova nome={digitado.nome} email={digitado.email} erros={campos} />}
-      <button type="submit" className="botao" disabled={enviando}>{enviando ? 'Um momento...' : BOTAO[tela]}</button>
+      <button type="submit" className="botao" disabled={enviando}>{enviando ? (tela === 'entrar' ? 'Um momento...' : 'Enviando o código...') : BOTAO[tela]}</button>
       <div className="formulario-troca">
         {tela === 'entrar' && <button type="button" className="link" onClick={() => onMudarTela('esqueci', ler())}>Esqueci minha senha</button>}
         <p>

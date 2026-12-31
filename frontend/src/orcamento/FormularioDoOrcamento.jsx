@@ -1,15 +1,27 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import Campo from '../componentes/Campo'
-import { enderecoDoOrcamento, milhar, ORCAMENTO_MAXIMO, USOS, usoPorSlug } from './usos'
+import { enderecoDoOrcamento, milhar, ORCAMENTO_MAXIMO, USOS } from './usos'
 
 const soDigitos = texto => texto.replace(/\D/g, '')
 
 // Quanto gastar e para quê. O valor é o maior texto do formulário, e dá para escrever direto nele.
-export default function FormularioDoOrcamento({ orcamento = '5000', uso = USOS[0], onUso }) {
+// aoVivo: já existe uma sugestão na tela, e trocar o uso troca a sugestão sem apertar o botão.
+export default function FormularioDoOrcamento({ orcamento = '5000', uso = USOS[0], aoVivo, onUso }) {
   const navigate = useNavigate()
   const [valor, setValor] = useState(orcamento)
+  const [marcado, setMarcado] = useState(uso)
   const [erro, setErro] = useState(null)
+
+  // O endereço mudou, por exemplo no "voltar" do navegador: o formulário acompanha
+  const [visto, setVisto] = useState({ orcamento, uso })
+  if (visto.orcamento !== orcamento || visto.uso !== uso) {
+    setVisto({ orcamento, uso })
+    setValor(orcamento)
+    setMarcado(uso)
+    setErro(null)
+  }
+
   const campo = useRef(null)
   const depoisDoCursor = useRef(0)
 
@@ -31,17 +43,24 @@ export default function FormularioDoOrcamento({ orcamento = '5000', uso = USOS[0
     current.setSelectionRange(posicao, posicao)
   }, [valor])
 
+  const problemaDoValor = () => (!valor ? 'Diga quanto você quer gastar.'
+    : Number(valor) > ORCAMENTO_MAXIMO ? `O orçamento pode ir até R$ ${milhar(ORCAMENTO_MAXIMO)}.` : null)
+
+  function marcar(novo) {
+    setMarcado(novo)
+    onUso?.(novo)
+    if (aoVivo && !problemaDoValor()) navigate(enderecoDoOrcamento(valor, novo), { replace: true, preventScrollReset: true })
+  }
+
   function pedir(e) {
     e.preventDefault()
-    const problema = !valor ? 'Diga quanto você quer gastar.'
-      : Number(valor) > ORCAMENTO_MAXIMO ? `O orçamento pode ir até R$ ${milhar(ORCAMENTO_MAXIMO)}.` : null
+    const problema = problemaDoValor()
     if (problema) {
       setErro(problema)
       campo.current.focus()
       return
     }
-    const escolhido = usoPorSlug(new FormData(e.currentTarget).get('uso'))
-    navigate(enderecoDoOrcamento(valor, escolhido), { state: { mostrar: true } })
+    navigate(enderecoDoOrcamento(valor, marcado), { state: { mostrar: true } })
   }
 
   return (
@@ -53,7 +72,7 @@ export default function FormularioDoOrcamento({ orcamento = '5000', uso = USOS[0
         <div>
           {USOS.map(u => (
             <label key={u.id}>
-              <input type="radio" name="uso" value={u.slug} defaultChecked={u === uso} onChange={() => onUso?.(u)} />
+              <input type="radio" name="uso" value={u.slug} checked={u === marcado} onChange={() => marcar(u)} />
               <span><strong>{u.nome}</strong><small>{u.exemplo}</small></span>
             </label>
           ))}

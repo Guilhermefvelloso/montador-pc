@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { movimentoReduzido } from '../componentes/aparencia'
+import { semErroDe } from '../componentes/semErroDe'
 import { useConta } from './conta'
 import CampoDoCodigo from './CampoDoCodigo'
 import SenhaNova from './SenhaNova'
@@ -66,7 +67,8 @@ export default function FormularioDoCodigo({ onPronto, onVoltar, onSenhaTrocada 
   }
 
   return (
-    <form ref={form} className="formulario" onSubmit={enviar} noValidate>
+    <form ref={form} className="formulario" onSubmit={enviar} noValidate
+      onInput={({ target: { name } }) => setErro(atual => semErroDe(atual, name))}>
       {erro && Object.keys(campos).length === 0 && <p className="faixa erro" role="alert">{erro.message}</p>}
       <p className={recado ? 'faixa certo' : 'so-leitor'} role="status">{recado}</p>
       <CampoDoCodigo erro={campos.codigo} valor={numeros} certo={certo} onMudar={setNumeros} />

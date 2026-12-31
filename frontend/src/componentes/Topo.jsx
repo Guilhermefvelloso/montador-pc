@@ -21,7 +21,10 @@ export default function Topo({ sobreFoto = false, children }) {
   }, [])
 
   // Quem entra no meio de uma montagem volta para ela com as peças
-  const estado = pathname.startsWith('/montador') ? { voltar: pathname + search } : undefined
+  const noMontador = pathname.startsWith('/montador')
+  const estado = noMontador ? { voltar: pathname + search } : undefined
+  // Dentro do montador vale o endereço de agora: a cópia guardada só muda depois de a tela desenhar
+  const montador = noMontador ? `/montador${search}` : caminhoDoMontador()
 
   return (
     <header className={`topo ${sobreFoto ? 'sobre-foto' : ''}`}>
@@ -31,7 +34,7 @@ export default function Topo({ sobreFoto = false, children }) {
       </button>
       <div id="menu" className={`menu ${aberto ? 'aberto' : ''}`}>
         <nav aria-label="Principal">
-          <NavLink to={caminhoDoMontador()}>Montador</NavLink>
+          <NavLink to={montador}>Montador</NavLink>
           <NavLink to="/por-orcamento">Por orçamento</NavLink>
           <Link to="/#prontas" onClick={() => setAberto(false)}>Montagens prontas</Link>
           {conta && <NavLink to="/minhas-montagens">Minhas montagens</NavLink>}

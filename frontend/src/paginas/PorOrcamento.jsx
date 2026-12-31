@@ -30,7 +30,7 @@ export default function PorOrcamento() {
           <section className="pergunta">
             <div>
               <h1>Quanto você quer gastar?</h1>
-              <FormularioDoOrcamento key={params.toString()} orcamento={orcamento} uso={uso} onUso={setMarcado} />
+              <FormularioDoOrcamento orcamento={orcamento} uso={uso} aoVivo={Boolean(orcamento && uso)} onUso={setMarcado} />
               <p className="pergunta-nota">O valor é só do PC. Monitor, teclado, mouse e Windows ficam de fora.</p>
             </div>
           </section>

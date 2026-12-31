@@ -124,7 +124,7 @@ function Salva({ salva, onRenomear, onApagar }) {
 
   async function renomear(e) {
     e.preventDefault()
-    if (await onRenomear(new FormData(e.currentTarget).get('montagem'))) setModo(null)
+    if (await onRenomear(e.currentTarget.querySelector('input').value)) setModo(null)
   }
 
   return (
@@ -133,7 +133,7 @@ function Salva({ salva, onRenomear, onApagar }) {
       <div className="salva-dados">
         {modo === 'renomear' ? (
           <form onSubmit={renomear} noValidate>
-            <Campo rotulo="Novo nome" name="montagem" autoComplete="nome-da-montagem" defaultValue={nome} maxLength={80} autoFocus />
+            <Campo rotulo="Novo nome" name="montagem" semSugestao autoComplete="nome-da-montagem" defaultValue={nome} maxLength={80} autoFocus />
             <button type="submit" className="botao pequeno">Salvar nome</button>
             <button type="button" className="link" onClick={() => setModo(null)}>Cancelar</button>
           </form>
