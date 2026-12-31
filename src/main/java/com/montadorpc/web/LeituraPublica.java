@@ -42,6 +42,7 @@ class LeituraPublica implements WebMvcConfigurer {
         arquivos.addResourceHandler(ARQUIVOS).addResourceLocations("classpath:/static/assets/")
                 .setCacheControl(CacheControl.maxAge(Duration.ofDays(365)).cachePublic().immutable());
         arquivos.addResourceHandler(FOTOS).addResourceLocations("classpath:/static/pecas/")
+                .setUseLastModified(false)
                 .setCacheControl(CacheControl.maxAge(Duration.ofDays(1)).cachePublic());
     }
 

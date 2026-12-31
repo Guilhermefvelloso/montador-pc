@@ -61,4 +61,13 @@ class LeituraPublicaTest {
                 .andReturn().getResponse().getHeader("CDN-Cache-Control");
         assertThat(regra).isIn(null, "no-store");
     }
+
+    /** Na Vercel, a data dos arquivos é a mesma em toda publicação: por ela, o navegador acharia que nada mudou. */
+    @ParameterizedTest
+    @ValueSource(strings = {"/", "/montador", "/criar-conta", "/pecas/teste.webp"})
+    void quemJaVisitouRecebeATelaNova(String endereco) throws Exception {
+        mvc.perform(get(endereco).header("If-Modified-Since", "Fri, 01 Jan 2100 00:00:00 GMT"))
+                .andExpect(status().isOk())
+                .andExpect(header().doesNotExist("Last-Modified"));
+    }
 }
