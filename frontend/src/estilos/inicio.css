@@ -10,6 +10,7 @@
 .capa-texto > * + * { margin-top: clamp(16px, 2.6svh, 28px); }
 .capa h1 { font-size: clamp(38px, 11.4cqi, 116px); line-height: .96; letter-spacing: -.035em; }
 .capa-texto > p:not(.acoes) { max-width: 38ch; font-size: clamp(18px, 1.35vw, 24px); line-height: 1.42; }
+.capa-conta { display: none; }
 .capa-pc { grid-area: 2 / 2; overflow: hidden; }
 .capa-credito { grid-area: 2 / 1; align-self: end; justify-self: start; padding: 0 var(--margem) 10px var(--borda); color: var(--grafite); }
 
@@ -111,13 +112,13 @@
 .conferencias dt { font-size: 18px; font-weight: 700; }
 .conferencias dd { margin-top: 2px; color: var(--grafite); }
 
-/* Tablet e celular: PC em cima, as peças logo embaixo dele e depois o texto */
+/* Tablet e celular: primeiro o que o site faz e o botão, depois o PC com as peças embaixo dele */
 @media (max-width: 960px) {
   .capa { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
   .capa > * { grid-area: auto; }
-  .capa-pc { height: min(72vw, 38svh); }
+  .capa-pc { height: min(72vw, 38svh); margin-top: 20px; }
   .capa-pc .pc { margin-top: -5%; }
-  .fileira { order: 1; min-height: 0; gap: 8px; grid-template-columns: minmax(0, 1fr); padding: 8px var(--margem) 12px; }
+  .fileira { min-height: 0; gap: 8px; grid-template-columns: minmax(0, 1fr); padding: 8px var(--margem) 12px; }
   .fileira ul { gap: 6px; }
   .fileira-foto { height: clamp(36px, 10vw, 84px); }
   .fileira-nome { display: none; }
@@ -126,10 +127,14 @@
   .fileira-conta p { grid-row: 2; margin: 0; font-size: 15px; }
   .fileira-conta .link { grid-area: 1 / 2 / span 2; }
   .fileira-conta .so-no-largo { display: none; }
-  .capa-texto { order: 2; align-self: auto; margin: 26px var(--margem) 0; }
+  .capa-texto { align-self: auto; margin: 16px var(--margem) 0; }
+  .capa-texto > * + * { margin-top: 14px; }
+  .capa-texto > p.capa-conta:not(.acoes) { display: block; max-width: none; font-size: 15px; }
+  .capa-conta.esperando { visibility: hidden; }
+  .capa-conta a { font-weight: 650; text-underline-offset: 4px; }
   .capa h1 { font-size: clamp(36px, 11.6cqi, 72px); }
-  .capa .botao { flex: 1 1 260px; }
-  .capa-credito { order: 3; padding: 20px var(--margem) 18px; }
+  .capa .acoes .botao { flex: 1 1 260px; }
+  .capa-credito { order: 1; padding: 14px var(--margem) 16px; }
 
   .pelo-valor { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .pelo-valor .formulario-orcamento { grid-template-columns: minmax(0, 1fr); }

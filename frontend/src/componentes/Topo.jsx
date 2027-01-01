@@ -6,6 +6,8 @@ import Engrenagem from './Engrenagem'
 import Marca from './Marca'
 import { avisar } from './recado'
 
+const DA_CONTA = ['/entrar', '/criar-conta'] // nessas telas, o botão Entrar não leva a lugar nenhum
+
 // Cabeçalho de todas as telas. No celular vira um menu; children são as ações da tela.
 export default function Topo({ sobreFoto = false, children }) {
   const { conta, sair } = useConta()
@@ -29,6 +31,9 @@ export default function Topo({ sobreFoto = false, children }) {
   return (
     <header className={`topo ${sobreFoto ? 'sobre-foto' : ''}`}>
       <Link to="/" className="marca"><Marca />Montador de PC</Link>
+      {/* Com o menu recolhido, a conta continua à vista */}
+      {conta === null && !DA_CONTA.includes(pathname) && <Link to="/entrar" state={estado} className="botao segundo pequeno topo-entrar">Entrar</Link>}
+      {conta && <Link to="/minhas-montagens" className="topo-entrar topo-nome" aria-label={`Minhas montagens, conta de ${conta.nome}`}>{conta.nome.split(' ')[0]}</Link>}
       <button type="button" className="topo-menu" aria-expanded={aberto} aria-controls="menu" onClick={() => setAberto(a => !a)}>
         {aberto ? 'Fechar' : 'Menu'}
       </button>
@@ -38,6 +43,7 @@ export default function Topo({ sobreFoto = false, children }) {
           <NavLink to="/por-orcamento">Por orçamento</NavLink>
           <Link to="/#prontas" onClick={() => setAberto(false)}>Montagens prontas</Link>
           {conta && <NavLink to="/minhas-montagens">Minhas montagens</NavLink>}
+          <NavLink to="/configuracoes" className="menu-configuracoes">Configurações</NavLink>
         </nav>
         {children && <div className="topo-acoes">{children}</div>}
         <div className="topo-conta">

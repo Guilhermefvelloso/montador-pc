@@ -6,6 +6,7 @@ import Credito from '../componentes/Credito'
 import Foto from '../componentes/Foto'
 import Topo from '../componentes/Topo'
 import Vaga from '../componentes/Vaga'
+import { useConta } from '../conta/conta'
 import PcMontado from '../montador/componentes/PcMontado'
 import { enderecoDe, selecaoDe } from '../montador/hooks/useSelecao'
 import { luzesDe } from '../montador/luz'
@@ -41,6 +42,7 @@ export default function Abertura({ pronta, falhou }) {
   const passo = useMontando(fotoChegou ? pecas.length : 0)
   const [mostrada, setMostrada] = useState(null)
   const { area, fundo } = useProfundidade()
+  const { conta } = useConta()
   const ligado = passo > pecas.length
   const luzes = montagem ? luzesDe({ ...montagem, pecas: pecas.slice(0, passo), completa: ligado }) : { acesas: [], ligado: falhou }
 
@@ -54,6 +56,7 @@ export default function Abertura({ pronta, falhou }) {
           <Link className="botao grande" to={caminhoDoMontador()}>{temMontagemAberta() ? 'Continuar minha montagem' : 'Montar meu PC'}</Link>
           <a className="link" href="#prontas">Ver montagens prontas</a>
         </p>
+        {!conta && <p className={`capa-conta ${conta === null ? '' : 'esperando'}`}>Para guardar suas montagens, <Link to="/entrar">entre</Link> ou <Link to="/criar-conta">crie uma conta</Link>.</p>}
       </main>
       <div className="capa-pc">
         <div ref={fundo}><PcMontado {...luzes} vivo quieto={passo === Infinity} so={ligado ? mostrada : null} onPronto={() => setFotoChegou(true)} tamanhos="(max-width: 960px) 100vw, 900px" /></div>

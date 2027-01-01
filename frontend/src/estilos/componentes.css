@@ -46,6 +46,9 @@
 .topo-engrenagem:hover svg { stroke-width: 2.1; }
 .topo-engrenagem.active { box-shadow: inset 0 -3px var(--verde); }
 
+/* O que só aparece com o menu recolhido */
+.topo-entrar, .menu .menu-configuracoes:not(.botao) { display: none; }
+
 /* Com a conta aberta, o montador é a tela com mais coisa no topo */
 @media (min-width: 1241px) and (max-width: 1440px) {
   .topo { gap: 28px; }
@@ -56,7 +59,10 @@
 @media (max-width: 1240px) {
   .topo { gap: 12px; }
   .topo-engrenagem { margin-left: -4px; }
-  .topo-menu { display: inline-flex; align-items: center; }
+  .topo-menu { display: inline-flex; align-items: center; margin-left: 0; }
+  .topo .marca { margin-right: auto; }
+  .topo-entrar { display: inline-flex; align-items: center; min-height: 44px; }
+  .topo-entrar.topo-nome { display: block; max-width: 9ch; padding: 0; font-size: 15px; line-height: 44px; text-decoration: none; }
   .menu { display: none; }
   .menu.aberto {
     position: absolute; inset: 100% 0 auto; display: grid; gap: 0; padding: 8px var(--margem) 24px;
@@ -69,6 +75,18 @@
   .topo-conta .botao { margin-top: 8px; }
   .topo-nome { max-width: none; padding: 12px 0 4px; font-size: 18px; }
 }
+
+/* No celular a engrenagem dá o lugar dela para a conta e vira um item do menu */
+@media (max-width: 620px) {
+  .topo { gap: 8px; }
+  .topo .marca { gap: 8px; font-size: clamp(13px, 4.1vw, 18px); }
+  .topo .marca-simbolo { width: 22px; height: 22px; }
+  .topo .botao.topo-entrar { padding: 0 11px; }
+  .topo-engrenagem { display: none; }
+  .menu .menu-configuracoes:not(.botao) { display: inline-flex; }
+}
+
+@media (max-width: 340px) { .topo .marca-simbolo { display: none; } }
 
 /* Rodapé */
 .rodape { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 48px; padding: 48px var(--borda); background: var(--folha); }
